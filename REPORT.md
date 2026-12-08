@@ -1,6 +1,6 @@
 # BTC prospective paper tournament
 
-Last observed quote: 2026-12-08T22:17:17+00:00 UTC (timestamp)
+Last observed quote: 2026-12-08T22:17:53+00:00 UTC (timestamp)
 
 All balances simulated; no real orders. Marks use observed bid/ask midpoint. Short funding is a stress proxy.
 
@@ -26,5 +26,5 @@ At least 30 daily return pairs required; annualized estimates are descriptive an
 
 ## Evidence
 
-Observed quotes: 7; gaps over 3 hours: 0.
+Observed quotes: 8; gaps over 3 hours: 0.
 No historical paper fills, no automatic live promotion. Full observed records: state.json.

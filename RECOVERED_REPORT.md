@@ -2,7 +2,7 @@
 
 Not original authenticated strategies. Spot-price proxy for UDS shorts; adverse funding estimate, no actual derivatives fills. OFAC uses observed quote entry and seven-day hold from observation, not historical opening mark.
 
-Last quote: 2026-12-08T22:17:24+00:00
+Last quote: 2026-12-08T22:17:53+00:00
 
 | Account | Equity | Return | Max observed DD | Target | Fills | Fees | Funding |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -14,6 +14,6 @@ Last quote: 2026-12-08T22:17:24+00:00
 ## Data status
 
 - weekly: verified cash
-- flow: verified cash; decision 2026-12-08T00:00:00+00:00
+- flow: latest daily signal evaluated; cash
 - direction: {'core': False, 'arm': False, 'cycle': False, 'bear': True}
 - targets: {'uds': -0.25, 'ofac': 0.0}
