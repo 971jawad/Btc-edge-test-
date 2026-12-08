@@ -1,0 +1,47 @@
+{
+  "strategy_id": "BACM-OFREV-SPOT-v1.0.0",
+  "status": "FROZEN_RESEARCH_BASELINE_NOT_LIVE_APPROVED",
+  "freeze_date_utc": "2026-12-07",
+  "change_policy": "Immutable baseline. Any change to inputs, rules, parameters, execution, sizing or costs requires a new strategy ID/version and separate evaluation; complementary modules must not modify this baseline's standalone ledger.",
+  "signal": {
+    "venue": "Binance USD-M perpetual futures",
+    "instrument": "BTCUSDT",
+    "bar_interval_hours": 1,
+    "timestamp": "UTC candle open time",
+    "volume_field": "quote asset volume (standard kline zero-based index 7)",
+    "taker_buy_field": "taker buy quote asset volume (standard kline zero-based index 10)",
+    "long_window": {"first_open_relative_hours": -168, "last_open_relative_hours": -2, "observations": 167},
+    "short_window": {"first_open_relative_hours": -24, "last_open_relative_hours": -2, "observations": 23},
+    "imbalance_formula": "2 * sum(taker_buy_quote_volume) / sum(quote_volume) - 1",
+    "entry_condition": "short_imbalance < 0 AND long_imbalance > 0",
+    "thresholds": {"short": 0, "long": 0, "strict_inequalities": true},
+    "weights": {"short_imbalance": "boolean gate", "long_imbalance": "boolean gate", "combination": "AND"},
+    "missing_data": "Do not infer or forward-fill. Mark signal unverifiable and stop historical replay at first missing required decision. Live missing-data policy not yet validated."
+  },
+  "execution": {
+    "venue": "Bitstamp", "instrument": "BTC/USD spot", "direction": "long or cash only",
+    "schedule": "Monday 00:00 UTC; previous backtests also evaluated at first observation of each independent evaluation window",
+    "price": "daily open at decision timestamp (simulation proxy, not a verified fill)",
+    "allocation_cap": 1.0, "cash_yield": 0, "leverage": 0, "shorts": false,
+    "one_way_cost_fraction": 0.004,
+    "target_quantity_when_true": "equity_before_order / (spot_open * (1 + one_way_cost_fraction))",
+    "target_quantity_when_false": 0,
+    "transaction_cost": "one_way_cost_fraction * abs(target_quantity - previous_quantity) * spot_open",
+    "between_decisions": "Hold quantity unchanged; mark to next daily open",
+    "exit": "At scheduled decision if either strict signal condition fails; otherwise recompute target quantity including fees",
+    "stop_loss": null, "take_profit": null, "trailing_stop": null, "max_holding_days": null,
+    "entry_count": "cash to positive quantity transition; rebalances of an existing position are not new entries",
+    "terminal_liquidation": "Historical evaluation convention only: optionally charge fee on terminal position; not an actual weekly signal or forced trading rule. Record explicitly for each report.",
+    "alternative_cost_scenarios": [0.002, 0.01],
+    "kelly": "None applied to frozen baseline; fractional allocations are separate experiments."
+  },
+  "provenance": {
+    "original_futures_archive": "https://github.com/wrightpt/proxmox-k8s-public/tree/main/services/xmr-market-data/seed-data/binance_perp",
+    "spot_archive": "https://github.com/daniegitx1/btc-price-history",
+    "recent_replay_futures_file": "https://github.com/farqab/binance_futures_bot/blob/main/data/cache/BTCUSDT_1h.json",
+    "recent_replay_futures_blob_sha": "c82968017e4012e04d02e486c7f2373a9fa5c2fb",
+    "recent_replay_coverage_end_utc": "2026-11-06T15:00:00Z",
+    "reported_recent_replay": {"october_2026_entries": 0, "october_2026_return": 0, "november_1_to_9_entries": 0, "november_1_to_9_return": 0, "full_november_verified": false},
+    "prior_reported_metrics": "Historical summaries were reported in chat; this freeze does not independently reproduce or certify them."
+  }
+}
