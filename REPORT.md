@@ -1,6 +1,6 @@
 # BTC prospective paper tournament
 
-Last observed quote: 2026-12-08T22:16:50+00:00 UTC (timestamp)
+Last observed quote: 2026-12-08T22:17:17+00:00 UTC (timestamp)
 
 All balances simulated; no real orders. Marks use observed bid/ask midpoint. Short funding is a stress proxy.
 
@@ -10,12 +10,12 @@ All balances simulated; no real orders. Marks use observed bid/ask midpoint. Sho
 | ARM50 | $10,000.00 | 0.00% | 0.00% | 0 | $0.00 | $0.00 | 0.0% | no |
 | Cycle50 | $10,000.00 | 0.00% | 0.00% | 0 | $0.00 | $0.00 | 0.0% | no |
 | Cash | $10,000.00 | 0.00% | 0.00% | 0 | $0.00 | $0.00 | 0.0% | no |
-| CA-LS25-R10-normal | $9,987.14 | -0.13% | 0.13% | 1 | $10.00 | $0.01 | -25.0% | no |
-| CA-LS25-R10 | $9,977.14 | -0.23% | 0.23% | 1 | $20.00 | $0.01 | -25.0% | no |
-| CA-LS25-no-band | $9,977.14 | -0.23% | 0.23% | 1 | $20.00 | $0.01 | -25.0% | no |
-| WCO-7-price-challenger | $9,977.14 | -0.23% | 0.23% | 1 | $20.00 | $0.01 | -25.0% | no |
-| Short25-calendar | $9,977.14 | -0.23% | 0.23% | 1 | $20.00 | $0.01 | -25.0% | no |
-| BTC-buy-hold | $9,931.40 | -0.69% | 0.97% | 1 | $80.00 | $0.00 | 100.0% | no |
+| CA-LS25-R10-normal | $9,987.33 | -0.13% | 0.13% | 1 | $10.00 | $0.01 | -25.0% | no |
+| CA-LS25-R10 | $9,977.33 | -0.23% | 0.23% | 1 | $20.00 | $0.01 | -25.0% | no |
+| CA-LS25-no-band | $9,977.33 | -0.23% | 0.23% | 1 | $20.00 | $0.01 | -25.0% | no |
+| WCO-7-price-challenger | $9,977.33 | -0.23% | 0.23% | 1 | $20.00 | $0.01 | -25.0% | no |
+| Short25-calendar | $9,977.33 | -0.23% | 0.23% | 1 | $20.00 | $0.01 | -25.0% | no |
+| BTC-buy-hold | $9,930.65 | -0.69% | 0.97% | 1 | $80.00 | $0.00 | 100.0% | no |
 
 ## Descriptive forward metrics
 
@@ -26,5 +26,5 @@ At least 30 daily return pairs required; annualized estimates are descriptive an
 
 ## Evidence
 
-Observed quotes: 6; gaps over 3 hours: 0.
+Observed quotes: 7; gaps over 3 hours: 0.
 No historical paper fills, no automatic live promotion. Full observed records: state.json.
