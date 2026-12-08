@@ -1,0 +1,23 @@
+{
+  "version": "BACM-v3-prospective-1",
+  "registered_as_of_utc_date": "2026-12-07",
+  "first_eligible_execution_utc_date": "2026-12-08",
+  "interim_evaluation_end_utc_date": "2027-12-07",
+  "primary_evaluation_end_utc_date": "2030-12-07",
+  "status": "protocol only; not externally timestamped, not running, no prospective results",
+  "primary": "cycle_unanimity_times_(0.5+0.25*macro+0.25*onchain)",
+  "comparators": ["buy_hold", "cycle_unanimity", "cycle_unanimity_times_macro", "halving_clock"],
+  "cycle_unanimity": {
+    "calendar": "UTC execution calendar year modulo 4 != 2",
+    "halving": "days since last known halving < 540 or >= 905",
+    "peak": "not (days since halving >= 540 AND observed price drawdown <= -0.20 AND days since most recent running all-time high < 364)",
+    "combination": "all three conditions true"
+  },
+  "macro": "US long interest rate <= value 3 months earlier OR CPI year-on-year inflation <= value 3 months earlier; use data from at least 2 calendar months before execution and actually published by signal time",
+  "onchain": "MVRV > 1 OR MVRV > MVRV 30 days earlier; use most recent daily observation available before execution, and record publication timestamp",
+  "execution": "signal calculated from actually available prior daily observation; execute at next predeclared daily mark; start each strategy in cash; never retroactively revise signals; no leverage; log actual simulated fill, fee, spread and slippage; 20, 40 and 100 bp per unit of turnover scenarios; zero cash interest for comparable historical baseline",
+  "missing_data": "if required primary data not available, do not invent it; log missing and use cash until available; this is prospective policy not historical test",
+  "reporting": "CAGR, Sharpe (365 days, zero RF), Sortino, Calmar, max daily drawdown, turnover, beta and Treynor versus buy-hold, paired relative log returns and drawdown. Report every comparator and all results. Do not retune or promote secondary results on the holdout.",
+  "decision_rule": "Research acceptance proposal: positive excess CAGR versus buy-hold at 40 bp, higher Sharpe than unanimity, lower maximum drawdown than unanimity, and report 95% paired block-bootstrap uncertainty. Interim not conclusive. No claim of all-weather reliability even if passed.",
+  "structural_risk": "Record security events separately; no backtested AI/quantum signal. If practical compromise or venue suspension occurs, flag as a structural event; report any risk-override portfolio separately rather than rewriting the frozen primary."
+}
