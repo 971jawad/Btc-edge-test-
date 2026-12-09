@@ -36,6 +36,27 @@ class Tests(unittest.TestCase):
         z,f2=c.trade(b,{n:0. for n in tar},q)
         self.assertEqual(z['CAO50-40bp']['btc'],0)
         self.assertEqual(z['CAO50-40bp']['closed_trades'],1)
+    def test_final_public_stream_requires_exact_hour_and_hash(self):
+        t=c.START; old=c.P; old_now=c.now
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                c.P=pathlib.Path(d); c.now=lambda:t+c.H+15
+                base=c.P/'cao50-feed';base.mkdir()
+                z={'e':'kline','s':'BTCUSDT','E':(t+c.H)*1000,'k':{'s':'BTCUSDT','i':'1h','x':True,'t':t*1000,'T':(t+c.H)*1000-1,'c':'100','q':'10','Q':'8'}}
+                raw=json.dumps(z)
+                item={'source':'wss://fstream.binance.com/market/ws/btcusdt@kline_1h','received_ts':t+c.H+1,'open_ts':t,'raw_sha256':c.sha(raw.encode()),'raw_message':raw,'received_utc':c.utc(t+c.H+1),'request_utc':c.utc(t+c.H-60)}
+                p=base/(str(t)+'.json');p.write_text(json.dumps(item))
+                rows={};ev=[]
+                self.assertTrue(c.stream_futures(t+c.H,ev,rows))
+                self.assertEqual(rows[t],[100,10,8])
+                self.assertEqual(len(ev),1)
+                z['k']['x']=False;raw=json.dumps(z)
+                item.update(raw_message=raw,raw_sha256=c.sha(raw.encode()))
+                p.write_text(json.dumps(item))
+                with self.assertRaises(ValueError):c.stream_futures(t+c.H,[],{})
+                p.unlink()
+                with self.assertRaises(ValueError):c.stream_futures(t+c.H,[],{})
+        finally:c.P=old;c.now=old_now
     def test_ledger_tamper(self):
         old=c.LEDGER
         try:
