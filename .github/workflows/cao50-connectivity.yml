@@ -4,6 +4,11 @@ on:
     paths:
       - '.github/workflows/cao50-connectivity.yml'
   workflow_dispatch:
+  schedule:
+    - cron: '7 * * * *'
+concurrency:
+  group: cao50-read-only-data-probe
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
