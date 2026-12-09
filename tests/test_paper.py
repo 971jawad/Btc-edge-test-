@@ -8,6 +8,22 @@ class PaperTests(unittest.TestCase):
     def observe(self,t,b=99.,a=101.,target=None): return paper.observe(self.s,t,b,a,target or self.targets)
     def test_accounting(self):
         self.observe(self.t); a=self.s['accounts']['CA-LS25-R10']; self.assertAlmostEqual(a['units'],50); self.assertAlmostEqual(a['cash'],4909.6); self.assertAlmostEqual(paper.equity(a,100),9909.6)
+    def test_spot_buy_hold_fully_cash_funded(self):
+        self.observe(self.t)
+        a=self.s['accounts']['BTC-buy-hold']
+        self.assertGreaterEqual(a['cash'],-1e-8)
+        self.assertAlmostEqual(a['units'],10000/(101*1.008))
+    def test_legacy_cash_repair_preserves_old_event(self):
+        self.observe(self.t)
+        a=self.s['accounts']['BTC-buy-hold']
+        a['cash']=-80.; a['units']=100.; a['target']=1.
+        before=list(self.s['events'])
+        self.observe(self.t+3600)
+        self.assertGreaterEqual(a['cash'],0)
+        self.assertLess(a['units'],100.)
+        self.assertEqual(self.s['events'][:len(before)],before)
+        self.assertTrue(a['legacy_accounting_repair']['prior_performance_not_valid_for_unlevered_benchmark'])
+        self.assertTrue(any(e.get('reason')=='legacy_cash_deficit_repair' for e in self.s['events']))
     def test_duplicate(self):
         self.assertTrue(self.observe(self.t)); n=len(self.s['events']); self.assertFalse(self.observe(self.t)); self.assertEqual(n,len(self.s['events']))
     def test_limit_no_same_tick(self):
