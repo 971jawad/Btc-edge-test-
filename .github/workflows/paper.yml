@@ -56,6 +56,10 @@ jobs:
         run: |
           mkdir -p site
           cp index.html performance.html state.json REPORT.md frozen_state.json FROZEN_REPORT.md recovered_state.json RECOVERED_REPORT.md analytics.json fills.csv closed_trades.csv ANALYTICS.md site/
+          # Keep independent CAO50 page visible across dashboard deployments.
+          for file in cao50.html cao50-summary.json cao50-ledger.jsonl; do
+            if [ -f "$file" ]; then cp "$file" site/; fi
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
