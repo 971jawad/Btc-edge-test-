@@ -42,6 +42,25 @@ def futures_signal(t):
     except Exception as e:
         provenance.append({'url':url,'error':str(e)[:180]})
     if set(bars)!=need:
+        # Transport only: the registered baseline.signal and its 23/167 windows,
+        # weekly decision, reference accounting and all BACM functions stay unchanged.
+        # Accept exact final official stream records actually received before t.
+        import cao50_forward as live_data
+        cached={}; evidence=[]
+        try:
+            live_data.stream_futures(t-HOUR,evidence,cached)
+            for z in evidence:
+                if dt.datetime.fromisoformat(z['received_utc']).timestamp()>t:
+                    raise ValueError('stream candle was not recorded before weekly decision')
+            for key,(close,v,b) in cached.items():
+                k=key*1000
+                if k not in need: continue
+                if k in bars and bars[k]!=(v,b): raise ValueError('REST/stream volume mismatch')
+                bars[k]=(v,b)
+            provenance.extend(evidence)
+        except Exception as e:
+            provenance.append({'transport':'official final public websocket cache','error':str(e)[:180]})
+    if set(bars)!=need:
         for d in sorted({utc(k/1000).date().isoformat() for k in need-set(bars)}):
             url='https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-'+d+'.zip'
             raw=request(url); checksum=request(url+'.CHECKSUM').decode().split()[0].lower()
