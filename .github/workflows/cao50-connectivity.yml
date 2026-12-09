@@ -120,6 +120,35 @@ jobs:
           (p/'recovery.json').write_text(json.dumps(result,indent=2))
           print(json.dumps(result,indent=2))
           PY
+      - name: Probe official public USD-M kline stream (no orders)
+        if: always()
+        shell: bash
+        run: |
+          python -m pip -q install websocket-client==1.8.0
+          python - <<'PY'
+          import websocket, json, datetime, pathlib, time
+          p=pathlib.Path('cao50-probe')
+          p.mkdir(exist_ok=True)
+          url='wss://fstream.binance.com/market/ws/btcusdt@kline_1h'
+          utc=lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()
+          result={'url':url,'request_utc':utc(),'status':'unavailable'}
+          t=time.monotonic()
+          try:
+              ws=websocket.create_connection(url,timeout=12)
+              try:
+                  z=json.loads(ws.recv())
+                  k=z['k']
+                  assert z['e']=='kline' and z['s']=='BTCUSDT' and k['i']=='1h'
+                  assert int(k['t'])%3600000==0 and int(k['T'])==int(k['t'])+3599999
+                  assert 0<=float(k['Q'])<=float(k['q']) and float(k['c'])>0
+                  result.update(status='public_stream_reachable',event_utc=utc(),event_time_ms=z['E'],open_ms=k['t'],closed=k['x'],quote_volume=k['q'],taker_buy_quote=k['Q'],note='Reachability test only; incomplete candle is not eligible.')
+                  (p/'binance_stream_sample.json').write_text(json.dumps(z))
+              finally: ws.close()
+          except Exception as e: result['error']=str(e)
+          result.update(received_utc=utc(),latency_s=time.monotonic()-t)
+          (p/'binance_stream_probe.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          PY
       - name: Preserve raw timestamped evidence
         if: always()
         uses: actions/upload-artifact@v4
