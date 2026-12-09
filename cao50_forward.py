@@ -57,7 +57,20 @@ def daily(today,ev):
     assert set(rows)==set(range(PEAK_START-D,today,D))
     path.write_text(json.dumps(rows,separators=(',',':'))+'\n')
     return rows
-def arm_cycle(rows,slot):
+def known_halving(slot,ev):
+    # Prior known block 840000; future halvings are accepted only after public chain verification.
+    last=dt.date(2024,4,20)
+    if dt.datetime.fromtimestamp(slot,UTC).year<2027: return last
+    base='https://blockstream.info/api/'
+    tip=int(req(base+'blocks/tip/height',ev).decode().strip())
+    for height in range(1050000,tip+1,210000):
+        block_hash=req(base+'block-height/'+str(height),ev).decode().strip()
+        block=json.loads(req(base+'block/'+block_hash,ev))
+        if block['height']!=height or block['id']!=block_hash: raise ValueError('halving block identity mismatch')
+        if int(block['timestamp'])<=slot:
+            last=dt.datetime.fromtimestamp(int(block['timestamp']),UTC).date()
+    return last
+def arm_cycle(rows,slot,ev=None):
     today=slot//D*D; last=today-D
     arm_last=last if slot>=today+H else last-D
     closes=[(t+D,r[3]) for t,r in sorted(rows.items()) if t<=last]
@@ -73,12 +86,11 @@ def arm_cycle(rows,slot):
     if m is None: raise ValueError('ARM warmup missing')
     peak=max(p for t,p in closes); peak_t=next(t for t,p in closes if p==peak)
     date=dt.datetime.fromtimestamp(today,UTC).date()
-    halving=dt.date(2024,4,20)
+    halving=known_halving(slot,ev if ev is not None else [])
     # Do not project an unobserved future halving.
     age=(date-halving).days
     dd=closes[-1][1]/peak-1; pkage=(today-peak_t)//D
     cycle=date.year%4!=2 and not 540<=age<905 and not(age>=540 and dd<=-.2 and pkage<364)
-    if date>=dt.date(2028,1,1): raise ValueError('future known-halving calendar must be verified; no invented date')
     return {'arm':active,'arm_close':prices[-1],'momentum':m,'sma90':sma,'arm_update_utc':utc(arm_last+D+H),'cycle':cycle,'halving_age_days':age,'daily_close':closes[-1][1],'daily_peak':peak,'daily_drawdown':dd,'peak_age_days':pkage}
 def add_futures(rows,items):
     for r in items:
@@ -180,7 +192,7 @@ def main():
     r={'protocol':VERSION,'slot':slot,'slot_utc':utc(slot),'attempt_utc':utc(t),'prev_sha256':prior.get('record_sha256'),'accounts':accounts,'fills':[],'sources':[],'errors':{},'prior_unrecorded_slots':max(0,(slot-prior.get('slot',START-H))//H-1),'status':'DATA_GAP_NO_FILL','code_sha256':sha(pathlib.Path(__file__).read_bytes()),'ofac_replay':prior.get('ofac_replay',{})}
     ev=r['sources']; today=slot//D*D; futures={}; live=False
     try:
-        rows=daily(today,ev); r['model']=arm_cycle(rows,slot)
+        rows=daily(today,ev); r['model']=arm_cycle(rows,slot,ev)
     except Exception as e: r['errors']['daily_arm_cycle']=str(e)
     try:
         r['spot_hourly']=bitstamp(H,slot-H,slot-H,ev)[slot-H]
@@ -203,7 +215,9 @@ def main():
             r['targets']=targets; r['accounts'],r['fills']=trade(accounts,targets,r['quote'])
             r['status']='RESUMED_AFTER_GAP' if not prior or prior['status']=='DATA_GAP_NO_FILL' or r['prior_unrecorded_slots'] else 'VERIFIED_OBSERVATION'
             r['observed_equity']={n:a['cash']+a['btc']*r['quote']['mid'] for n,a in r['accounts'].items()}
-        except Exception as e: r['errors']['execution']=str(e)
+        except Exception as e:
+            r['accounts']=accounts; r['fills']=[]; r['status']='DATA_GAP_NO_FILL'; r.pop('observed_equity',None)
+            r['errors']['execution']=str(e)
     if r['status']=='DATA_GAP_NO_FILL' and 'quote' in r:
         r['diagnostic_mark_only']={n:a['cash']+a['btc']*r['quote']['mid'] for n,a in accounts.items()}
     r['completed_utc']=utc(now()); r['record_sha256']=sha(canonical(r))
