@@ -196,13 +196,24 @@ def main():
     if os.getenv('TRADING_MODE','paper')!='paper': raise ValueError('paper only')
     t=now(); slot=int(t)//H*H; old=history()
     if slot<START: raise ValueError('before registration')
-    if old and old[-1]['slot']>=slot:
-        print('Slot already recorded; no duplicate or backfill'); return
     prior=old[-1] if old else {}
-    # Preserve original audit chain. Earlier adapter records do not establish conforming holdings.
     strict_rows=[x for x in old if x.get('registered_protocol_sha256')==spec_sha and x.get('strict_required_sources') is True]
     anchor=next((x for x in reversed(strict_rows) if x['status'] in ('VERIFIED_OBSERVATION','RESUMED_AFTER_GAP')), {})
     accounts=copy.deepcopy(anchor.get('accounts',initial()))
+    if old and prior['slot']>=slot:
+        # Audit-only refresh. Never create a second observation in a previously recorded hour.
+        if prior.get('registered_protocol_sha256')!=spec_sha or prior.get('strict_required_sources') is not True:
+            display=copy.deepcopy(prior)
+            display['status']='PRIOR_ADAPTER_RECORD_EXCLUDED'
+            display['accounts']=accounts
+            display['fills']=[]
+            display.pop('observed_equity',None)
+            display['audit_only']=True
+            verified=sum(x['status'] in ('VERIFIED_OBSERVATION','RESUMED_AFTER_GAP') for x in strict_rows)
+            eligible=(prior['slot']-START)//H+1
+            s={'protocol':VERSION,'latest':display,'eligible_slots':eligible,'ledger_records':len(old),'verified_slots':verified,'unverified_slots':eligible-verified,'coverage':verified/eligible,'ledger_chain_verified':True,'registered_protocol_sha256':spec_sha,'prior_nonconforming_adapter_records':len(old)-len(strict_rows),'audit_note':'Earlier adapter records are immutable and excluded from verification; nonconforming comparator fills are not carried forward. Display is an audit, not a new observation. Original standalone OFAC-7 not authenticated.','performance':'Inconclusive. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.','pre_migration_continuity_verified':False,'initial_capital_usd_per_account':10000}
+            SUMMARY.write_text(json.dumps(s,indent=2,allow_nan=False)+'\n')
+        print('Slot already recorded; audit only; no duplicate or backfill'); return
     r={'protocol':VERSION,'registered_protocol_sha256':spec_sha,'strict_required_sources':True,'slot':slot,'slot_utc':utc(slot),'attempt_utc':utc(t),'prev_sha256':prior.get('record_sha256'),'accounts':accounts,'fills':[],'sources':[],'errors':{},'prior_unrecorded_slots':max(0,(slot-prior.get('slot',START-H))//H-1),'status':'DATA_GAP_NO_FILL','code_sha256':sha(pathlib.Path(__file__).read_bytes()),'ofac_replay':(strict_rows[-1].get('ofac_replay',{}) if strict_rows else {})}
     ev=r['sources']; today=slot//D*D; futures={}; live=False
     try:
