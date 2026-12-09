@@ -1,0 +1,65 @@
+name: CAO50 independent prospective paper observer
+on:
+  push:
+    paths:
+      - '.github/workflows/cao50-paper.yml'
+      - 'cao50_forward.py'
+      - 'cao50_tests.py'
+      - 'cao50.html'
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: btc-paper-state
+  cancel-in-progress: false
+jobs:
+  observe:
+    # Optional approved self-hosted runner for legally accessible real-time market data.
+    runs-on: ${{ vars.CAO50_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 12
+    env:
+      TRADING_MODE: paper
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test frozen observer and ledger
+        run: python -m unittest cao50_tests -v
+      - name: Record actual observation or explicit no-fill gap
+        run: python cao50_forward.py
+      - name: Persist independent ledger without editing other strategies
+        run: |
+          git config user.name 'cao50-paper-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for file in cao50-ledger.jsonl cao50-summary.json cao50-daily.json; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'CAO50: append observed market evidence'
+          git push
+      - name: Package existing website and independent CAO50 page
+        run: |
+          mkdir -p site
+          for file in index.html performance.html state.json REPORT.md frozen_state.json FROZEN_REPORT.md recovered_state.json RECOVERED_REPORT.md analytics.json fills.csv closed_trades.csv ANALYTICS.md cao50.html cao50-summary.json cao50-ledger.jsonl; do
+            if [ -f "$file" ]; then cp "$file" site/; fi
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  pages:
+    needs: observe
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
