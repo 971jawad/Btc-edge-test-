@@ -56,6 +56,65 @@ jobs:
           (out/'summary.json').write_text(json.dumps(summary,indent=2))
           print(json.dumps(summary,indent=2))
           PY
+      - name: Recover official published futures candles and verify indicator inputs
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv, datetime as d, io, json, math, pathlib, statistics, time, urllib.request, zipfile, hashlib
+          p=pathlib.Path('cao50-probe'); UTC=d.timezone.utc
+          now=lambda: d.datetime.now(UTC)
+          boundary=now().replace(hour=0,minute=0,second=0,microsecond=0)
+          H=d.timedelta(hours=1); day=d.timedelta(days=1)
+          ms=lambda t:int(t.timestamp()*1000)
+          rows={}; result={'mode':'read-only indicator reconstruction; no fills','decision_boundary_utc':boundary.isoformat(),'archives':[]}
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'CAO50-public-data/1'}),timeout=20) as r: return r.read()
+          needed=[boundary-i*day for i in range(1,8)]
+          for dt in needed:
+              name='BTCUSDT-1h-'+dt.strftime('%Y-%m-%d')+'.zip'
+              url='https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/'+name
+              a={'url':url,'requested_utc':now().isoformat()}; start=time.monotonic()
+              try:
+                  raw=get(url); checksum=get(url+'.CHECKSUM').decode().split()[0]
+                  assert hashlib.sha256(raw).hexdigest()==checksum.lower(), 'archive checksum mismatch'
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      assert len(z.namelist())==1
+                      data=list(csv.reader(io.StringIO(z.read(z.namelist()[0]).decode())))
+                  batch={}
+                  for r in data:
+                      if not r[0].isdigit(): continue
+                      t=int(r[0]); assert len(r)>=11 and t%3600000==0
+                      assert ms(dt)<=t<ms(dt+day) and t not in batch
+                      assert int(r[6])==t+3599999 and float(r[4])>0 and 0<=float(r[10])<=float(r[7])
+                      batch[t]=r
+                  assert len(batch)==24 and all(ms(dt+i*H) in batch for i in range(24))
+                  rows.update(batch); (p/name).write_bytes(raw)
+                  a.update(status='verified',rows=len(batch),sha256=checksum)
+              except Exception as e: a.update(status='unavailable',error=repr(e))
+              a.update(received_utc=now().isoformat(),seconds=time.monotonic()-start);result['archives'].append(a)
+          if (p/'binance_um_hourly.json').exists():
+              for r in json.loads((p/'binance_um_hourly.json').read_text()):
+                  if int(r[6])<ms(now()): rows[int(r[0])]=r
+          def flow(n):
+              return sum(2*float(rows[ms(boundary-i*H)][10])-float(rows[ms(boundary-i*H)][7]) for i in range(2,n+1))
+          try:
+              assert all(ms(boundary-i*H) in rows for i in range(2,74)), 'OFAC input candles missing'
+              f24,f72=flow(24),flow(72); c2=float(rows[ms(boundary-2*H)][4]); c73=float(rows[ms(boundary-73*H)][4])
+              result['ofac_boundary_condition']={'flow24':f24,'flow72':f72,'close_minus2h':c2,'close_minus73h':c73,'condition':f24>0 and f72>0 and c2<c73,'note':'boundary condition only; not seven-day holding state or evidence of availability at boundary'}
+          except Exception as e: result['ofac_error']=repr(e)
+          try:
+              a=json.loads((p/'bitstamp_daily.json').read_text())['data']['ohlc']
+              ds={int(r['timestamp']):float(r['close']) for r in a if int(r['timestamp'])+86400<=int(boundary.timestamp())}
+              closes=[ds[int((boundary-i*day).timestamp())] for i in range(90,0,-1)]
+              ret=[math.log(b/a) for a,b in zip(closes[-31:-1],closes[-30:])]
+              m=sum(ret)/(statistics.pstdev(ret)*math.sqrt(30)); sma=statistics.mean(closes)
+              result['arm_boundary_inputs']={'close':closes[-1],'sma90':sma,'momentum':m,'enter_condition':m>0.5 and closes[-1]>sma,'exit_condition':m<0 or closes[-1]<=sma,'note':'conditions only; not full historical hysteresis reconstruction'}
+          except Exception as e: result['arm_error']=repr(e)
+          result['completed_utc']=now().isoformat()
+          (p/'recovery.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          PY
       - name: Preserve raw timestamped evidence
         if: always()
         uses: actions/upload-artifact@v4
