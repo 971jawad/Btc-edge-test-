@@ -115,6 +115,25 @@ def live_futures(slot,ev,rows):
         if t in rows and rows[t]!=v: raise ValueError('live/archive candle conflict')
         rows[t]=v
     return True
+def stream_futures(slot,ev,rows):
+    """Read only actual final public-stream observations recorded before this decision."""
+    base=P/'cao50-feed'; received_now=now(); count=0
+    for t in range(slot-168*H,slot,H):
+        path=base/(str(t)+'.json')
+        if not path.exists(): continue
+        item=json.loads(path.read_text()); raw=item['raw_message']; z=json.loads(raw); k=z['k']
+        received=float(item['received_ts']); event=int(z['E'])
+        if item['source']!='wss://fstream.binance.com/market/ws/btcusdt@kline_1h' or sha(raw.encode())!=item['raw_sha256']: raise ValueError('stream provenance mismatch')
+        if z['e']!='kline' or z['s']!='BTCUSDT' or k['s']!='BTCUSDT' or k['i']!='1h' or k['x'] is not True: raise ValueError('unclosed or wrong stream candle')
+        if item['open_ts']!=t or int(k['t'])!=t*1000 or int(k['T'])!=(t+H)*1000-1 or not int(k['T'])<=event<=received*1000+5000 or received*1000-event>120000 or received>received_now: raise ValueError('invalid observed stream timestamps')
+        v=[float(k['c']),float(k['q']),float(k['Q'])]
+        if not all(math.isfinite(x) for x in v) or not v[0]>0 or not 0<=v[2]<=v[1]: raise ValueError('invalid stream data')
+        if t in rows and rows[t]!=v: raise ValueError('REST/stream candle conflict')
+        rows[t]=v; count+=1
+        ev.append({'url':item['source'],'transport':'final public websocket','candle_open_utc':utc(t),'exchange_event_utc':utc(event/1000),'request_utc':item['request_utc'],'received_utc':item['received_utc'],'sha256':item['raw_sha256']})
+    if slot-H not in rows: raise ValueError('latest completed hourly futures candle not observed on public stream')
+    if count==0: raise ValueError('no final stream evidence')
+    return True
 def archive(day,ev,rows):
     stamp=dt.datetime.fromtimestamp(day,UTC).date().isoformat()
     u='https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-'+stamp+'.zip'
@@ -223,13 +242,16 @@ def main():
         r['spot_hourly']=bitstamp(H,slot-H,slot-H,ev)[slot-H]
     except Exception as e: r['errors']['spot_hourly']=str(e)
     try:
-        live=live_futures(slot,ev,futures)
+        live=live_futures(slot,ev,futures); r['binance_live_transport']='official REST'
     except Exception as e:
-        r['binance_direct_rest_error']=str(e); r['errors']['binance_live']=str(e)
+        r['binance_direct_rest_error']=str(e)
+        try:
+            live=stream_futures(slot,ev,futures); r['binance_live_transport']='official final websocket'
+        except Exception as se: r['errors']['binance_live']=str(se)
     try:
         r['ofac_replay']=replay_ofac(slot,futures,ev,r['ofac_replay'])
         r['binance_signal_inputs_verified']=True
-        r['binance_input_mode']='live REST or checksum-verified archive' if live else 'checksum-verified official archive / previously verified frozen daily signal'
+        r['binance_input_mode']='official live final kline plus exact required historical windows' if live else 'checksum-verified official archive / previously verified frozen daily signal'
         r['binance_latest_hour_verified']=live
     except Exception as e: r['errors']['ofac_reconstruction']=str(e)
     r['decision_utc']=utc(now())
@@ -254,7 +276,7 @@ def main():
     r['completed_utc']=utc(now()); r['record_sha256']=sha(canonical(r))
     with LEDGER.open('a') as f: f.write(canonical(r).decode()+'\n'); f.flush(); os.fsync(f.fileno())
     obs=old+[r]; verified=sum(x.get('registered_protocol_sha256')==spec_sha and x.get('strict_required_sources') is True and x['status'] in ('VERIFIED_OBSERVATION','RESUMED_AFTER_GAP') for x in obs); eligible=(slot-START)//H+1
-    summary={'protocol':VERSION,'latest':r,'eligible_slots':eligible,'ledger_records':len(obs),'verified_slots':verified,'unverified_slots':eligible-verified,'coverage':verified/eligible,'ledger_chain_verified':True,'registered_protocol_sha256':spec_sha,'prior_nonconforming_adapter_records':sum(x.get('registered_protocol_sha256')!=spec_sha or x.get('strict_required_sources') is not True for x in obs),'audit_note':'Earlier adapter records remain immutable but are excluded from verified coverage; nonconforming comparator fills are not carried into exact protocol holdings. Original standalone OFAC-7 not authenticated.','hourly_derived_daily_closes':True,'pre_migration_continuity_verified':False,'direct_rest_required_for_fresh_unpublished_windows':True,'performance':'Inconclusive; no certification. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.','initial_capital_usd_per_account':10000}
+    summary={'protocol':VERSION,'latest':r,'eligible_slots':eligible,'ledger_records':len(obs),'verified_slots':verified,'unverified_slots':eligible-verified,'coverage':verified/eligible,'ledger_chain_verified':True,'registered_protocol_sha256':spec_sha,'prior_nonconforming_adapter_records':sum(x.get('registered_protocol_sha256')!=spec_sha or x.get('strict_required_sources') is not True for x in obs),'audit_note':'Earlier adapter records remain immutable but are excluded from verified coverage; nonconforming comparator fills are not carried into exact protocol holdings. Original standalone OFAC-7 not authenticated.','hourly_derived_daily_closes':True,'pre_migration_continuity_verified':False,'official_final_live_source_required':True,'performance':'Inconclusive; no certification. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.','initial_capital_usd_per_account':10000}
     SUMMARY.write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     print(json.dumps({'status':r['status'],'errors':r['errors'],'slot':r['slot_utc'],'records':len(obs),'verified':verified,'model':r.get('model'),'ofac':r.get('ofac_replay'),'hash':r['record_sha256']},indent=2))
 if __name__=='__main__': main()
