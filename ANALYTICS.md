@@ -1,20 +1,20 @@
 # Paper performance and reconciliation
 
-Quote timestamp: 2026-12-09T22:12:48+00:00
+Quote timestamp: 2026-12-09T22:32:14+00:00
 
 Accounts: 24; fills: 10; closed trades: 0; reconciled: True
 
 | Strategy | Net P&L | Realized net | Unrealized net | Closed | Win rate | PF | Reconciled |
 |---|---:|---:|---:|---:|---:|---:|---|
-| CA-LS25-R10 | -167.03 | -0.77 | -166.25 | 0 | — | — | True |
-| CA-LS25-R10-normal | -157.03 | -0.77 | -156.25 | 0 | — | — | True |
-| CA-LS25-no-band | -167.03 | -0.77 | -166.25 | 0 | — | — | True |
-| ETX-1-quote-challenger | -32.73 | -0.01 | -32.73 | 0 | — | — | True |
-| WCO-7-price-challenger | -167.03 | -0.77 | -166.25 | 0 | — | — | True |
+| CA-LS25-R10 | -167.05 | -0.78 | -166.27 | 0 | — | — | True |
+| CA-LS25-R10-normal | -157.05 | -0.78 | -156.27 | 0 | — | — | True |
+| CA-LS25-no-band | -167.05 | -0.78 | -166.27 | 0 | — | — | True |
+| ETX-1-quote-challenger | -32.76 | -0.02 | -32.74 | 0 | — | — | True |
+| WCO-7-price-challenger | -167.05 | -0.78 | -166.27 | 0 | — | — | True |
 | ARM50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | Cycle50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| Short25-calendar | -167.03 | -0.77 | -166.25 | 0 | — | — | True |
-| BTC-buy-hold | 504.30 | 3.14 | 501.17 | 0 | — | — | True |
+| Short25-calendar | -167.05 | -0.78 | -166.27 | 0 | — | — | True |
+| BTC-buy-hold | 504.36 | 3.14 | 501.22 | 0 | — | — | True |
 | Cash | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-20bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
@@ -26,8 +26,8 @@ Accounts: 24; fills: 10; closed trades: 0; reconciled: True
 | BACM-cycle-macro | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-halving | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-buy-hold | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-40bp | -154.05 | -0.76 | -153.29 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-80bp | -163.87 | -0.76 | -163.11 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-40bp | -154.07 | -0.77 | -153.30 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-80bp | -163.90 | -0.77 | -163.13 | 0 | — | — | True |
 | OFAC-7-Recovered-v1-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFAC-7-Recovered-v1-80bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 
