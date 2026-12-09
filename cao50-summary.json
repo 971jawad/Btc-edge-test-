@@ -1,193 +1,153 @@
 {
   "protocol": "BTC-CAO50-PROSPECTIVE-v1",
   "latest": {
-    "protocol": "BTC-CAO50-PROSPECTIVE-v1",
-    "slot": 1796853600,
-    "slot_utc": "2026-12-09T22:00:00+00:00",
-    "attempt_utc": "2026-12-09T22:01:10.362301+00:00",
-    "prev_sha256": "dd80c537a6c05467414c2a1b6b73256d122d4056d0d0f80305c7f25b9cf80c14",
     "accounts": {
       "CAO50-40bp": {
-        "btc": 0.0,
         "cash": 10000.0,
+        "btc": 0.0,
+        "target": 0.0,
+        "fills": 0,
+        "entries": 0,
         "closed_trades": 0,
         "cost": 0.0,
-        "entries": 0,
-        "fills": 0,
-        "max_dd": 0.0,
+        "turnover_usd": 0.0,
         "peak": 10000.0,
-        "target": 0.0,
-        "turnover_usd": 0.0
+        "max_dd": 0.0
       },
       "CAO50-80bp": {
-        "btc": 0.0,
         "cash": 10000.0,
+        "btc": 0.0,
+        "target": 0.0,
+        "fills": 0,
+        "entries": 0,
         "closed_trades": 0,
         "cost": 0.0,
-        "entries": 0,
-        "fills": 0,
-        "max_dd": 0.0,
+        "turnover_usd": 0.0,
         "peak": 10000.0,
-        "target": 0.0,
-        "turnover_usd": 0.0
-      },
-      "buy-hold-40bp": {
-        "btc": 0.19937973800900297,
-        "cash": 0.0,
-        "closed_trades": 0,
-        "cost": 39.8406374501992,
-        "entries": 1,
-        "fills": 1,
-        "max_dd": 0.003984063745019917,
-        "peak": 10000.0,
-        "target": 1.0,
-        "turnover_usd": 9960.1593625498
-      },
-      "buy-hold-80bp": {
-        "btc": 0.1985885485724593,
-        "cash": 0.0,
-        "closed_trades": 0,
-        "cost": 79.36507936507937,
-        "entries": 1,
-        "fills": 1,
-        "max_dd": 0.007936507936507908,
-        "peak": 10000.0,
-        "target": 1.0,
-        "turnover_usd": 9920.63492063492
-      },
-      "cash-40bp": {
-        "btc": 0.0,
-        "cash": 10000.0,
-        "closed_trades": 0,
-        "cost": 0.0,
-        "entries": 0,
-        "fills": 0,
-        "max_dd": 0.0,
-        "peak": 10000.0,
-        "target": 0.0,
-        "turnover_usd": 0.0
-      },
-      "cash-80bp": {
-        "btc": 0.0,
-        "cash": 10000.0,
-        "closed_trades": 0,
-        "cost": 0.0,
-        "entries": 0,
-        "fills": 0,
-        "max_dd": 0.0,
-        "peak": 10000.0,
-        "target": 0.0,
-        "turnover_usd": 0.0
+        "max_dd": 0.0
       },
       "core-only-40bp": {
-        "btc": 0.0,
         "cash": 10000.0,
+        "btc": 0.0,
+        "target": 0.0,
+        "fills": 0,
+        "entries": 0,
         "closed_trades": 0,
         "cost": 0.0,
-        "entries": 0,
-        "fills": 0,
-        "max_dd": 0.0,
+        "turnover_usd": 0.0,
         "peak": 10000.0,
-        "target": 0.0,
-        "turnover_usd": 0.0
+        "max_dd": 0.0
       },
       "core-only-80bp": {
-        "btc": 0.0,
         "cash": 10000.0,
+        "btc": 0.0,
+        "target": 0.0,
+        "fills": 0,
+        "entries": 0,
         "closed_trades": 0,
         "cost": 0.0,
-        "entries": 0,
-        "fills": 0,
-        "max_dd": 0.0,
+        "turnover_usd": 0.0,
         "peak": 10000.0,
-        "target": 0.0,
-        "turnover_usd": 0.0
+        "max_dd": 0.0
       },
       "cycle-only-40bp": {
-        "btc": 0.0,
         "cash": 10000.0,
+        "btc": 0.0,
+        "target": 0.0,
+        "fills": 0,
+        "entries": 0,
         "closed_trades": 0,
         "cost": 0.0,
-        "entries": 0,
-        "fills": 0,
-        "max_dd": 0.0,
+        "turnover_usd": 0.0,
         "peak": 10000.0,
-        "target": 0.0,
-        "turnover_usd": 0.0
+        "max_dd": 0.0
       },
       "cycle-only-80bp": {
-        "btc": 0.0,
         "cash": 10000.0,
+        "btc": 0.0,
+        "target": 0.0,
+        "fills": 0,
+        "entries": 0,
         "closed_trades": 0,
         "cost": 0.0,
-        "entries": 0,
-        "fills": 0,
-        "max_dd": 0.0,
+        "turnover_usd": 0.0,
         "peak": 10000.0,
+        "max_dd": 0.0
+      },
+      "buy-hold-40bp": {
+        "cash": 10000.0,
+        "btc": 0.0,
         "target": 0.0,
-        "turnover_usd": 0.0
+        "fills": 0,
+        "entries": 0,
+        "closed_trades": 0,
+        "cost": 0.0,
+        "turnover_usd": 0.0,
+        "peak": 10000.0,
+        "max_dd": 0.0
+      },
+      "buy-hold-80bp": {
+        "cash": 10000.0,
+        "btc": 0.0,
+        "target": 0.0,
+        "fills": 0,
+        "entries": 0,
+        "closed_trades": 0,
+        "cost": 0.0,
+        "turnover_usd": 0.0,
+        "peak": 10000.0,
+        "max_dd": 0.0
+      },
+      "cash-40bp": {
+        "cash": 10000.0,
+        "btc": 0.0,
+        "target": 0.0,
+        "fills": 0,
+        "entries": 0,
+        "closed_trades": 0,
+        "cost": 0.0,
+        "turnover_usd": 0.0,
+        "peak": 10000.0,
+        "max_dd": 0.0
+      },
+      "cash-80bp": {
+        "cash": 10000.0,
+        "btc": 0.0,
+        "target": 0.0,
+        "fills": 0,
+        "entries": 0,
+        "closed_trades": 0,
+        "cost": 0.0,
+        "turnover_usd": 0.0,
+        "peak": 10000.0,
+        "max_dd": 0.0
       }
     },
-    "fills": [
-      {
-        "account": "buy-hold-40bp",
-        "quote_utc": "2026-12-09T22:01:11.099946+00:00",
-        "units_delta": 0.19937973800900297,
-        "price": 49955.73,
-        "spread_cost_usd": 0.0009968986895227707,
-        "residual_cost_usd": 39.83964055150968,
-        "all_in_cost_usd": 39.8406374501992
-      },
-      {
-        "account": "buy-hold-80bp",
-        "quote_utc": "2026-12-09T22:01:11.099946+00:00",
-        "units_delta": 0.1985885485724593,
-        "price": 49955.73,
-        "spread_cost_usd": 0.0009929427423421248,
-        "residual_cost_usd": 79.36408642233702,
-        "all_in_cost_usd": 79.36507936507937
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=86400&limit=2&start=1796601600&end=1796774399&exclude_current_candle=true",
-        "request_utc": "2026-12-09T22:01:10.367456+00:00",
-        "received_utc": "2026-12-09T22:01:10.966362+00:00",
-        "latency_s": 0.5989105701446533,
-        "http_status": 200,
-        "sha256": "762ee75c85727c37e321c408c4f049e9c83f4fbd9094d4a5658cfb1c27583d38"
-      },
-      {
-        "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=3600&limit=1&start=1796850000&end=1796853599&exclude_current_candle=true",
-        "request_utc": "2026-12-09T22:01:11.225505+00:00",
-        "received_utc": "2026-12-09T22:01:11.603788+00:00",
-        "latency_s": 0.37828683853149414,
-        "http_status": 200,
-        "sha256": "61b934a69a43f42180e564bf3b87ee861da8f5ba0a0755b5db94c740f1c2d0b2"
-      },
-      {
-        "url": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&endTime=1796853599999&limit=200",
-        "request_utc": "2026-12-09T22:01:11.603884+00:00",
-        "received_utc": "2026-12-09T22:01:11.804746+00:00",
-        "latency_s": 0.20086669921875,
-        "error": "HTTP Error 451: "
-      },
-      {
-        "url": "https://www.bitstamp.net/api/v2/order_book/btcusd/",
-        "request_utc": "2026-12-09T22:01:11.804900+00:00",
-        "received_utc": "2026-12-09T22:01:11.838187+00:00",
-        "latency_s": 0.03329133987426758,
-        "http_status": 200,
-        "sha256": "e229192175267478460a7f20a4791ac57c0cfe72296cd3f2b98fe4ebc917b669"
-      }
-    ],
-    "errors": {},
-    "prior_unrecorded_slots": 0,
-    "status": "RESUMED_AFTER_GAP",
+    "attempt_utc": "2026-12-09T22:01:10.362301+00:00",
+    "binance_direct_rest_error": "HTTP Error 451: ",
+    "binance_input_mode": "checksum-verified official archive / previously verified frozen daily signal",
+    "binance_latest_hour_verified": false,
+    "binance_signal_inputs_verified": true,
     "code_sha256": "76458338a2bccd6772955062e8f0eea125f9d0f033a854b4a33e46dd5caecaa2",
+    "completed_utc": "2026-12-09T22:01:11.841228+00:00",
+    "decision_utc": "2026-12-09T22:01:11.841074+00:00",
+    "errors": {},
+    "fills": [],
+    "model": {
+      "arm": false,
+      "arm_close": 47287.13,
+      "arm_update_utc": "2026-12-09T01:00:00+00:00",
+      "cycle": false,
+      "daily_close": 47287.13,
+      "daily_drawdown": -0.620877990507344,
+      "daily_peak": 124728.0,
+      "halving_age_days": 963,
+      "momentum": -2.038998501381734,
+      "peak_age_days": 428,
+      "sma90": 74124.79077777777
+    },
     "ofac_replay": {
-      "last_day": 1796774400,
-      "until": 0,
+      "active": false,
       "last_condition": {
         "close_minus2h": 47542.2,
         "close_minus73h": 43061.4,
@@ -196,22 +156,60 @@
         "flow24": 193229214.7738001,
         "flow72": 931803507.3371001
       },
-      "active": false,
-      "reconstructed": true
+      "last_day": 1796774400,
+      "reconstructed": true,
+      "until": 0
     },
-    "model": {
-      "arm": false,
-      "arm_close": 47287.13,
-      "momentum": -2.038998501381734,
-      "sma90": 74124.79077777777,
-      "arm_update_utc": "2026-12-09T01:00:00+00:00",
-      "cycle": false,
-      "halving_age_days": 963,
-      "daily_close": 47287.13,
-      "daily_peak": 124728.0,
-      "daily_drawdown": -0.620877990507344,
-      "peak_age_days": 428
+    "prev_sha256": "dd80c537a6c05467414c2a1b6b73256d122d4056d0d0f80305c7f25b9cf80c14",
+    "prior_unrecorded_slots": 0,
+    "protocol": "BTC-CAO50-PROSPECTIVE-v1",
+    "quote": {
+      "ask": 49955.73,
+      "ask_size": 1.49008528,
+      "bid": 49955.72,
+      "bid_size": 0.05194319,
+      "mid": 49955.725000000006,
+      "quote_age_s": 0.7383928298950195,
+      "quote_ts": 1796853671.099946,
+      "quote_utc": "2026-12-09T22:01:11.099946+00:00",
+      "receipt_utc": "2026-12-09T22:01:11.838339+00:00",
+      "spread_bps": 0.0020017725700182043
     },
+    "slot": 1796853600,
+    "slot_utc": "2026-12-09T22:00:00+00:00",
+    "sources": [
+      {
+        "http_status": 200,
+        "latency_s": 0.5989105701446533,
+        "received_utc": "2026-12-09T22:01:10.966362+00:00",
+        "request_utc": "2026-12-09T22:01:10.367456+00:00",
+        "sha256": "762ee75c85727c37e321c408c4f049e9c83f4fbd9094d4a5658cfb1c27583d38",
+        "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=86400&limit=2&start=1796601600&end=1796774399&exclude_current_candle=true"
+      },
+      {
+        "http_status": 200,
+        "latency_s": 0.37828683853149414,
+        "received_utc": "2026-12-09T22:01:11.603788+00:00",
+        "request_utc": "2026-12-09T22:01:11.225505+00:00",
+        "sha256": "61b934a69a43f42180e564bf3b87ee861da8f5ba0a0755b5db94c740f1c2d0b2",
+        "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=3600&limit=1&start=1796850000&end=1796853599&exclude_current_candle=true"
+      },
+      {
+        "error": "HTTP Error 451: ",
+        "latency_s": 0.20086669921875,
+        "received_utc": "2026-12-09T22:01:11.804746+00:00",
+        "request_utc": "2026-12-09T22:01:11.603884+00:00",
+        "url": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&endTime=1796853599999&limit=200"
+      },
+      {
+        "http_status": 200,
+        "latency_s": 0.03329133987426758,
+        "received_utc": "2026-12-09T22:01:11.838187+00:00",
+        "request_utc": "2026-12-09T22:01:11.804900+00:00",
+        "sha256": "e229192175267478460a7f20a4791ac57c0cfe72296cd3f2b98fe4ebc917b669",
+        "url": "https://www.bitstamp.net/api/v2/order_book/btcusd/"
+      }
+    ],
     "spot_hourly": [
       50135.58,
       50359.09,
@@ -219,53 +217,27 @@
       50001.26,
       122.36266056
     ],
-    "binance_direct_rest_error": "HTTP Error 451: ",
-    "binance_signal_inputs_verified": true,
-    "binance_input_mode": "checksum-verified official archive / previously verified frozen daily signal",
-    "binance_latest_hour_verified": false,
-    "quote": {
-      "quote_utc": "2026-12-09T22:01:11.099946+00:00",
-      "quote_ts": 1796853671.099946,
-      "receipt_utc": "2026-12-09T22:01:11.838339+00:00",
-      "bid": 49955.72,
-      "ask": 49955.73,
-      "bid_size": 0.05194319,
-      "ask_size": 1.49008528,
-      "mid": 49955.725000000006,
-      "spread_bps": 0.0020017725700182043,
-      "quote_age_s": 0.7383928298950195
-    },
-    "decision_utc": "2026-12-09T22:01:11.841074+00:00",
+    "status": "PRIOR_ADAPTER_RECORD_EXCLUDED",
     "targets": {
       "CAO50": 0.0,
-      "core-only": 0.0,
-      "cycle-only": 0.0,
       "buy-hold": 1.0,
-      "cash": 0.0
+      "cash": 0.0,
+      "core-only": 0.0,
+      "cycle-only": 0.0
     },
-    "observed_equity": {
-      "CAO50-40bp": 10000.0,
-      "CAO50-80bp": 10000.0,
-      "buy-hold-40bp": 9960.1593625498,
-      "buy-hold-80bp": 9920.63492063492,
-      "cash-40bp": 10000.0,
-      "cash-80bp": 10000.0,
-      "core-only-40bp": 10000.0,
-      "core-only-80bp": 10000.0,
-      "cycle-only-40bp": 10000.0,
-      "cycle-only-80bp": 10000.0
-    },
-    "completed_utc": "2026-12-09T22:01:11.841228+00:00",
-    "record_sha256": "5b733aede4e50d0099b64d9fd25a42bd46dc135c23f5f27bb263cbde748c18d8"
+    "record_sha256": "5b733aede4e50d0099b64d9fd25a42bd46dc135c23f5f27bb263cbde748c18d8",
+    "audit_only": true
   },
   "eligible_slots": 23,
   "ledger_records": 2,
-  "verified_slots": 1,
-  "unverified_slots": 22,
-  "coverage": 0.043478260869565216,
+  "verified_slots": 0,
+  "unverified_slots": 23,
+  "coverage": 0.0,
   "ledger_chain_verified": true,
+  "registered_protocol_sha256": "17dfa53dd2b5fe96620db5875ef1447dffde0133eb28fc2ad6a8ae1f50fe3089",
+  "prior_nonconforming_adapter_records": 2,
+  "audit_note": "Earlier adapter records are immutable and excluded from verification; nonconforming comparator fills are not carried forward. Display is an audit, not a new observation. Original standalone OFAC-7 not authenticated.",
+  "performance": "Inconclusive. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.",
   "pre_migration_continuity_verified": false,
-  "direct_rest_required_for_fresh_unpublished_windows": true,
-  "performance": "Inconclusive; no certification. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.",
   "initial_capital_usd_per_account": 10000
 }
