@@ -42,20 +42,25 @@ def bitstamp(step,start,end,ev):
     if not need<=set(rows): raise ValueError('incomplete Bitstamp OHLC window')
     return {t:rows[t] for t in sorted(need)}
 def daily(today,ev):
-    path=P/'cao50-daily.json'
+    # Registered protocol: use hourly-derived UTC daily closing marks, not native daily candles.
+    path=P/'cao50-hourly-derived-daily.json'
     rows={int(k):v for k,v in json.loads(path.read_text()).items()} if path.exists() else {}
-    # Peak starts on the specified daily close date; the first candle opens one day before it.
-    start=PEAK_START-D
+    first=PEAK_START-D
     if rows:
-        assert set(rows)==set(range(start,max(rows)+D,D))
-        start=max(start,max(rows)-D)
-    for a in range(start,today,1000*D):
-        b=min(today-D,a+999*D)
-        for t,v in bitstamp(D,a,b,ev).items():
-            if t in rows and rows[t]!=v: raise ValueError('daily candle revision')
-            rows[t]=v
-    assert set(rows)==set(range(PEAK_START-D,today,D))
-    path.write_text(json.dumps(rows,separators=(',',':'))+'\n')
+        if set(rows)!=set(range(first,max(rows)+D,D)): raise ValueError('hourly-derived cache gap')
+        if max(rows)>=today: raise ValueError('future daily cache')
+    start=max(first,max(rows)-D) if rows else first
+    for a in range(start,today,40*D):
+        b=min(today,a+40*D)
+        hourly=bitstamp(H,a,b-H,ev)
+        for day in range(a,b,D):
+            candles=[hourly[t] for t in range(day,day+D,H)]
+            v=[candles[0][0],max(x[1] for x in candles),min(x[2] for x in candles),candles[-1][3],sum(x[4] for x in candles)]
+            if day in rows and rows[day]!=v: raise ValueError('hourly-derived daily revision')
+            rows[day]=v
+        # Persist only validated completed contiguous history.
+        path.write_text(json.dumps(rows,separators=(',',':'))+'\n')
+    if set(rows)!=set(range(first,today,D)): raise ValueError('incomplete hourly-derived daily history')
     return rows
 def known_halving(slot,ev):
     # Prior known block 840000; future halvings are accepted only after public chain verification.
@@ -183,13 +188,22 @@ def history():
         r['record_sha256']=h; rows.append(r); prev=h
     return rows
 def main():
+    spec_path=P/'frozen/cao50/forward_protocol.json'
+    spec_raw=spec_path.read_bytes()
+    spec=json.loads(spec_raw)
+    if spec['protocol_id']!=VERSION or spec['registered_utc_date']!='2026-12-08' or spec['first_eligible_utc']!='2026-12-09T00:00:00Z': raise ValueError('registered protocol mismatch')
+    spec_sha=sha(spec_raw)
     if os.getenv('TRADING_MODE','paper')!='paper': raise ValueError('paper only')
     t=now(); slot=int(t)//H*H; old=history()
     if slot<START: raise ValueError('before registration')
     if old and old[-1]['slot']>=slot:
         print('Slot already recorded; no duplicate or backfill'); return
-    prior=old[-1] if old else {}; accounts=copy.deepcopy(prior.get('accounts',initial()))
-    r={'protocol':VERSION,'slot':slot,'slot_utc':utc(slot),'attempt_utc':utc(t),'prev_sha256':prior.get('record_sha256'),'accounts':accounts,'fills':[],'sources':[],'errors':{},'prior_unrecorded_slots':max(0,(slot-prior.get('slot',START-H))//H-1),'status':'DATA_GAP_NO_FILL','code_sha256':sha(pathlib.Path(__file__).read_bytes()),'ofac_replay':prior.get('ofac_replay',{})}
+    prior=old[-1] if old else {}
+    # Preserve original audit chain. Earlier adapter records do not establish conforming holdings.
+    strict_rows=[x for x in old if x.get('registered_protocol_sha256')==spec_sha and x.get('strict_required_sources') is True]
+    anchor=next((x for x in reversed(strict_rows) if x['status'] in ('VERIFIED_OBSERVATION','RESUMED_AFTER_GAP')), {})
+    accounts=copy.deepcopy(anchor.get('accounts',initial()))
+    r={'protocol':VERSION,'registered_protocol_sha256':spec_sha,'strict_required_sources':True,'slot':slot,'slot_utc':utc(slot),'attempt_utc':utc(t),'prev_sha256':prior.get('record_sha256'),'accounts':accounts,'fills':[],'sources':[],'errors':{},'prior_unrecorded_slots':max(0,(slot-prior.get('slot',START-H))//H-1),'status':'DATA_GAP_NO_FILL','code_sha256':sha(pathlib.Path(__file__).read_bytes()),'ofac_replay':(strict_rows[-1].get('ofac_replay',{}) if strict_rows else {})}
     ev=r['sources']; today=slot//D*D; futures={}; live=False
     try:
         rows=daily(today,ev); r['model']=arm_cycle(rows,slot,ev)
@@ -199,27 +213,27 @@ def main():
     except Exception as e: r['errors']['spot_hourly']=str(e)
     try:
         live=live_futures(slot,ev,futures)
-    except Exception as e: r['binance_direct_rest_error']=str(e)
+    except Exception as e:
+        r['binance_direct_rest_error']=str(e); r['errors']['binance_live']=str(e)
     try:
         r['ofac_replay']=replay_ofac(slot,futures,ev,r['ofac_replay'])
         r['binance_signal_inputs_verified']=True
         r['binance_input_mode']='live REST or checksum-verified archive' if live else 'checksum-verified official archive / previously verified frozen daily signal'
         r['binance_latest_hour_verified']=live
     except Exception as e: r['errors']['ofac_reconstruction']=str(e)
+    r['decision_utc']=utc(now())
     try:
         r['quote']=quote(ev)
     except Exception as e: r['errors']['quote']=str(e)
-    r['decision_utc']=utc(now())
+    if 'quote' in r: r['decision_to_quote_receipt_s']=dt.datetime.fromisoformat(r['quote']['receipt_utc']).timestamp()-dt.datetime.fromisoformat(r['decision_utc']).timestamp()
     if int(now())//H*H!=slot: r['errors']['slot']='observation crossed hourly slot; no fill'
-    if not r['errors'] and r.get('binance_signal_inputs_verified'):
-        # All candle inputs actually required at this decision are now verified. An unavailable
-        # live REST call alone is not a missing signal input when official published candles
-        # cover the frozen windows. No historical slot or quote is filled.
+    if not r['errors'] and live and r.get('binance_signal_inputs_verified'):
+        # Fail closed on a missing required live source. Archive reconstruction is diagnostic only during gaps.
         try:
             z=r['model']; o=r['ofac_replay']['active']; w=.5 if z['cycle'] and z['arm'] else .125 if o else 0.
             targets={'CAO50':w,'core-only':.5 if z['cycle'] and z['arm'] else 0.,'cycle-only':.5 if z['cycle'] else 0.,'buy-hold':1.,'cash':0.}
             r['targets']=targets; r['accounts'],r['fills']=trade(accounts,targets,r['quote'])
-            r['status']='RESUMED_AFTER_GAP' if not prior or prior['status']=='DATA_GAP_NO_FILL' or r['prior_unrecorded_slots'] else 'VERIFIED_OBSERVATION'
+            r['status']='RESUMED_AFTER_GAP' if not strict_rows or not anchor or prior['status']=='DATA_GAP_NO_FILL' or r['prior_unrecorded_slots'] else 'VERIFIED_OBSERVATION'
             r['observed_equity']={n:a['cash']+a['btc']*r['quote']['mid'] for n,a in r['accounts'].items()}
         except Exception as e:
             r['accounts']=accounts; r['fills']=[]; r['status']='DATA_GAP_NO_FILL'; r.pop('observed_equity',None)
@@ -228,8 +242,8 @@ def main():
         r['diagnostic_mark_only']={n:a['cash']+a['btc']*r['quote']['mid'] for n,a in accounts.items()}
     r['completed_utc']=utc(now()); r['record_sha256']=sha(canonical(r))
     with LEDGER.open('a') as f: f.write(canonical(r).decode()+'\n'); f.flush(); os.fsync(f.fileno())
-    obs=old+[r]; verified=sum(x['status']!='DATA_GAP_NO_FILL' for x in obs); eligible=(slot-START)//H+1
-    summary={'protocol':VERSION,'latest':r,'eligible_slots':eligible,'ledger_records':len(obs),'verified_slots':verified,'unverified_slots':eligible-verified,'coverage':verified/eligible,'ledger_chain_verified':True,'pre_migration_continuity_verified':False,'direct_rest_required_for_fresh_unpublished_windows':True,'performance':'Inconclusive; no certification. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.','initial_capital_usd_per_account':10000}
+    obs=old+[r]; verified=sum(x.get('registered_protocol_sha256')==spec_sha and x.get('strict_required_sources') is True and x['status'] in ('VERIFIED_OBSERVATION','RESUMED_AFTER_GAP') for x in obs); eligible=(slot-START)//H+1
+    summary={'protocol':VERSION,'latest':r,'eligible_slots':eligible,'ledger_records':len(obs),'verified_slots':verified,'unverified_slots':eligible-verified,'coverage':verified/eligible,'ledger_chain_verified':True,'registered_protocol_sha256':spec_sha,'prior_nonconforming_adapter_records':sum(x.get('registered_protocol_sha256')!=spec_sha or x.get('strict_required_sources') is not True for x in obs),'audit_note':'Earlier adapter records remain immutable but are excluded from verified coverage; nonconforming comparator fills are not carried into exact protocol holdings. Original standalone OFAC-7 not authenticated.','hourly_derived_daily_closes':True,'pre_migration_continuity_verified':False,'direct_rest_required_for_fresh_unpublished_windows':True,'performance':'Inconclusive; no certification. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.','initial_capital_usd_per_account':10000}
     SUMMARY.write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     print(json.dumps({'status':r['status'],'errors':r['errors'],'slot':r['slot_utc'],'records':len(obs),'verified':verified,'model':r.get('model'),'ofac':r.get('ofac_replay'),'hash':r['record_sha256']},indent=2))
 if __name__=='__main__': main()
