@@ -1,20 +1,20 @@
 # Paper performance and reconciliation
 
-Quote timestamp: 2026-12-08T22:23:14+00:00
+Quote timestamp: 2026-12-09T06:48:46+00:00
 
 Accounts: 24; fills: 8; closed trades: 0; reconciled: True
 
 | Strategy | Net P&L | Realized net | Unrealized net | Closed | Win rate | PF | Reconciled |
 |---|---:|---:|---:|---:|---:|---:|---|
-| CA-LS25-R10 | -17.33 | -0.01 | -17.32 | 0 | — | — | True |
-| CA-LS25-R10-normal | -7.33 | -0.01 | -7.32 | 0 | — | — | True |
-| CA-LS25-no-band | -17.33 | -0.01 | -17.32 | 0 | — | — | True |
+| CA-LS25-R10 | -24.89 | -0.28 | -24.61 | 0 | — | — | True |
+| CA-LS25-R10-normal | -14.89 | -0.28 | -14.61 | 0 | — | — | True |
+| CA-LS25-no-band | -24.89 | -0.28 | -24.61 | 0 | — | — | True |
 | ETX-1-quote-challenger | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| WCO-7-price-challenger | -17.33 | -0.01 | -17.32 | 0 | — | — | True |
+| WCO-7-price-challenger | -24.89 | -0.28 | -24.61 | 0 | — | — | True |
 | ARM50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | Cycle50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| Short25-calendar | -17.33 | -0.01 | -17.32 | 0 | — | — | True |
-| BTC-buy-hold | -90.74 | 0.00 | -90.74 | 0 | — | — | True |
+| Short25-calendar | -24.89 | -0.28 | -24.61 | 0 | — | — | True |
+| BTC-buy-hold | -61.55 | 0.00 | -61.55 | 0 | — | — | True |
 | Cash | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-20bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
@@ -26,8 +26,8 @@ Accounts: 24; fills: 8; closed trades: 0; reconciled: True
 | BACM-cycle-macro | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-halving | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-buy-hold | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-40bp | -4.66 | -0.00 | -4.66 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-80bp | -14.63 | -0.00 | -14.63 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-40bp | -12.20 | -0.27 | -11.94 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-80bp | -22.17 | -0.27 | -21.90 | 0 | — | — | True |
 | OFAC-7-Recovered-v1-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFAC-7-Recovered-v1-80bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 
