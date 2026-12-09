@@ -51,7 +51,21 @@ jobs:
           git add state.json REPORT.md frozen_state.json FROZEN_REPORT.md recovered_state.json RECOVERED_REPORT.md analytics.json fills.csv closed_trades.csv ANALYTICS.md
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'paper: observed BTC market update'
+          git pull --rebase origin main
           git push
+      - name: Preserve uncommitted observed audit on failed publication
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-publication-failure-${{ github.run_id }}
+          path: |
+            state.json
+            frozen_state.json
+            recovered_state.json
+            REPORT.md
+            FROZEN_REPORT.md
+            RECOVERED_REPORT.md
+          retention-days: 30
       - name: Prepare public dashboard
         run: |
           mkdir -p site
