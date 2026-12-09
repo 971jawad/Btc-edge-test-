@@ -6,6 +6,7 @@ on:
       - 'cao50_forward.py'
       - 'cao50_tests.py'
       - 'cao50.html'
+      - 'frozen/cao50/forward_protocol.json'
   schedule:
     - cron: '7 * * * *'
   workflow_dispatch:
@@ -38,11 +39,12 @@ jobs:
         run: |
           git config user.name 'cao50-paper-bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for file in cao50-ledger.jsonl cao50-summary.json cao50-daily.json; do
+          for file in cao50-ledger.jsonl cao50-summary.json cao50-hourly-derived-daily.json; do
             if [ -f "$file" ]; then git add "$file"; fi
           done
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'CAO50: append observed market evidence'
+          git pull --rebase origin main
           git push
       - name: Package existing website and independent CAO50 page
         run: |
