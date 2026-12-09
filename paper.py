@@ -141,6 +141,9 @@ def new_account():
 def equity(a,mid): return a['cash']+a['units']*mid
 
 def fill(a,nu,bid,ask,fee,ts,why,events,name):
+    # Spot long purchases may never borrow cash for execution fees.
+    if a['units']>=0 and nu>a['units']:
+        nu=min(nu,a['units']+max(0.,a['cash'])/(ask*(1+fee)))
     delta=nu-a['units']; px=ask if delta>0 else bid; nt=abs(delta)*px
     if nt<1e-8:return
     cost=nt*fee; a['cash']-=delta*px+cost; a['units']=nu; a['fees']+=cost; a['fills']+=1
@@ -161,6 +164,12 @@ def observe(state,ts,bid,ask,targets):
         e=equity(a,mid)
         if e<=0: a['halted']=True; a['pending']=None
         if a['halted']: continue
+        if name=='BTC-buy-hold' and a['cash']<-1e-8 and a['units']>0:
+            # Correct legacy deficit at this actual observed bid, never at an old quote.
+            q=min(a['units'],(-a['cash']+1e-7)/(bid*(1-fee)))
+            before=a['cash']
+            fill(a,a['units']-q,bid,ask,fee,ts,'legacy_cash_deficit_repair',events,name)
+            a['legacy_accounting_repair']={'ts':ts,'prior_cash':before,'post_cash':a['cash'],'prior_performance_not_valid_for_unlevered_benchmark':True}
         old=a['target']; changed=old is None or desired!=old; daily=a['last_day']!=today
         if changed:
             if a['pending']: events.append({'ts':ts,'account':name,'kind':'cancel','reason':'target_changed'})
@@ -220,13 +229,23 @@ def report(state):
         if m is None: continue
         def fmt(v,i): return '—' if v is None else f'{v:.2%}' if i in (1,4,7) else str(v) if i==0 else f'{v:.3f}'
         lines.append('| '+n+' | '+' | '.join(fmt(v,i) for i,v in enumerate(m))+' |')
+    if state['accounts']['BTC-buy-hold'].get('legacy_accounting_repair'):
+        lines+=['','**Benchmark audit:** legacy negative cash was repaired at a newly observed bid. Pre-repair history is not a valid unlevered buy-and-hold benchmark; original events are preserved.','']
     lines+=['','## Evidence' ,'',f'Observed quotes: {len(state["marks"])}; gaps over 3 hours: {sum(e["kind"]=="observation_gap" for e in state["events"])}.', 'No historical paper fills, no automatic live promotion. Full observed records: state.json.','']
     return '\n'.join(lines)
+
+def migrate_accounting(state):
+    current=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if state['code_sha']==current: return
+    if state['code_sha']!='d2a62efb0f4139498dfb034c7e3048e0950d92aae077e899b94513e5dd880b44': raise ValueError('unknown previous code; no automatic migration')
+    state.setdefault('code_migrations',[]).append({'from':state['code_sha'],'to':current,'observed_utc':int(time.time()),'reason':'cash-funded spot purchase cap and observed-quote repair of legacy buy-hold deficit; historic fills and marks preserved'})
+    state['code_sha']=current
 
 def main():
     if os.environ.get('TRADING_MODE','paper')!='paper': raise SystemExit('Only paper mode is implemented')
     path=ROOT/'state.json'; state=json.loads(path.read_text()) if path.exists() else new_state()
-    if state['version']!=VERSION or state['code_sha']!=hashlib.sha256(Path(__file__).read_bytes()).hexdigest() or set(state['accounts'])!=set(MODELS): raise ValueError('protocol/code drift; start a new experiment')
+    if state['version']!=VERSION or set(state['accounts'])!=set(MODELS): raise ValueError('protocol/model drift; start a new experiment')
+    migrate_accounting(state)
     now=int(time.time()); state['bars']=refresh(state['bars'],now); targets=signals(state['bars'],now//DAY*DAY)
     ts,bid,ask=quote(int(time.time()))
     if ts//DAY!=now//DAY: raise ValueError('UTC day changed during refresh')
