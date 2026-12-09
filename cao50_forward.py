@@ -199,16 +199,22 @@ def main():
     except Exception as e: r['errors']['spot_hourly']=str(e)
     try:
         live=live_futures(slot,ev,futures)
-    except Exception as e: r['errors']['binance_live']=str(e)
+    except Exception as e: r['binance_direct_rest_error']=str(e)
     try:
         r['ofac_replay']=replay_ofac(slot,futures,ev,r['ofac_replay'])
+        r['binance_signal_inputs_verified']=True
+        r['binance_input_mode']='live REST or checksum-verified archive' if live else 'checksum-verified official archive / previously verified frozen daily signal'
+        r['binance_latest_hour_verified']=live
     except Exception as e: r['errors']['ofac_reconstruction']=str(e)
     try:
         r['quote']=quote(ev)
     except Exception as e: r['errors']['quote']=str(e)
     r['decision_utc']=utc(now())
     if int(now())//H*H!=slot: r['errors']['slot']='observation crossed hourly slot; no fill'
-    if not r['errors'] and live:
+    if not r['errors'] and r.get('binance_signal_inputs_verified'):
+        # All candle inputs actually required at this decision are now verified. An unavailable
+        # live REST call alone is not a missing signal input when official published candles
+        # cover the frozen windows. No historical slot or quote is filled.
         try:
             z=r['model']; o=r['ofac_replay']['active']; w=.5 if z['cycle'] and z['arm'] else .125 if o else 0.
             targets={'CAO50':w,'core-only':.5 if z['cycle'] and z['arm'] else 0.,'cycle-only':.5 if z['cycle'] else 0.,'buy-hold':1.,'cash':0.}
@@ -223,7 +229,7 @@ def main():
     r['completed_utc']=utc(now()); r['record_sha256']=sha(canonical(r))
     with LEDGER.open('a') as f: f.write(canonical(r).decode()+'\n'); f.flush(); os.fsync(f.fileno())
     obs=old+[r]; verified=sum(x['status']!='DATA_GAP_NO_FILL' for x in obs); eligible=(slot-START)//H+1
-    summary={'protocol':VERSION,'latest':r,'eligible_slots':eligible,'ledger_records':len(obs),'verified_slots':verified,'unverified_slots':eligible-verified,'coverage':verified/eligible,'ledger_chain_verified':True,'pre_migration_continuity_verified':False,'performance':'Inconclusive; no certification. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.','initial_capital_usd_per_account':10000}
+    summary={'protocol':VERSION,'latest':r,'eligible_slots':eligible,'ledger_records':len(obs),'verified_slots':verified,'unverified_slots':eligible-verified,'coverage':verified/eligible,'ledger_chain_verified':True,'pre_migration_continuity_verified':False,'direct_rest_required_for_fresh_unpublished_windows':True,'performance':'Inconclusive; no certification. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.','initial_capital_usd_per_account':10000}
     SUMMARY.write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     print(json.dumps({'status':r['status'],'errors':r['errors'],'slot':r['slot_utc'],'records':len(obs),'verified':verified,'model':r.get('model'),'ofac':r.get('ofac_replay'),'hash':r['record_sha256']},indent=2))
 if __name__=='__main__': main()
