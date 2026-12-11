@@ -1,0 +1,2448 @@
+{
+  "note": "Fixed library 12/24/48/120h state clocks, 30/5 and 90/15 day trend/asymmetry, symmetric long/short states, 12.5% tactical target, core context uses exact reconstructed noon control; scheduled/raw/margin/payoff/joint modes. Same target persists, one net quantity, funding actual archived with open price proxy, fees 40/80bp, terminal liquidation. Learned payoff labels use matured 730d/7d embargo, min20 pooled by change type and direction; approximate label costs before actual replay; no claim of untouched OOS. Capped combined target [-37.5%,62.5%]; carry not rerun. Regime daily stats are descriptive. Max-test 999 circular 30d blocks by split; global floor 1404 not exhaustive. No deployment.",
+  "count": 83,
+  "positive": [],
+  "timing_positive": [],
+  "shortlist": [
+    "120h-90d-cash-scheduled",
+    "120h-90d-cash-payoff",
+    "120h-90d-cash-joint",
+    "48h-90d-cash-margin",
+    "48h-90d-cash-joint",
+    "48h-90d-cash-scheduled",
+    "48h-90d-cash-payoff",
+    "48h-90d-cash-raw"
+  ],
+  "passes": [],
+  "reality": {
+    "dev": 0.802,
+    "validation": 0.52,
+    "recent": 0.894
+  },
+  "paired": {
+    "120h-90d-cash-joint": {
+      "dev": {
+        "annual_increment": 0.014259216876436009,
+        "incremental_alpha": 0.013716476783350922,
+        "hac30": 0.28621937349841253,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.07056265451161733,
+            0.11008644625055469
+          ],
+          "30": [
+            -0.07652703101391073,
+            0.1144728436924589
+          ]
+        }
+      },
+      "validation": {
+        "annual_increment": -0.010864409769790959,
+        "incremental_alpha": -0.06240727778450613,
+        "hac30": -1.781952091634451,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.08538899866365111,
+            0.06924662794720206
+          ],
+          "30": [
+            -0.10108527355815394,
+            0.0753694295792172
+          ]
+        }
+      },
+      "recent": {
+        "annual_increment": -0.011630328414002083,
+        "incremental_alpha": -0.01674348897158372,
+        "hac30": -0.5431221925641175,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.06874934146686441,
+            0.0533874399493624
+          ],
+          "30": [
+            -0.07371467542118502,
+            0.050478829671636055
+          ]
+        }
+      }
+    },
+    "120h-90d-cash-payoff": {
+      "dev": {
+        "annual_increment": 0.014259216876436009,
+        "incremental_alpha": 0.013716476783350922,
+        "hac30": 0.28621937349841253,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.07056265451161733,
+            0.11008644625055469
+          ],
+          "30": [
+            -0.07652703101391073,
+            0.1144728436924589
+          ]
+        }
+      },
+      "validation": {
+        "annual_increment": -0.013397155697805634,
+        "incremental_alpha": -0.06251316090589892,
+        "hac30": -1.7770926883641713,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.08800087114109303,
+            0.0657409368129748
+          ],
+          "30": [
+            -0.10391328888825567,
+            0.07311720471683908
+          ]
+        }
+      },
+      "recent": {
+        "annual_increment": -0.017948814526472998,
+        "incremental_alpha": -0.022926090213689812,
+        "hac30": -0.7240823495601995,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.07659901187680018,
+            0.04842487646625742
+          ],
+          "30": [
+            -0.08337181028305705,
+            0.04649587210844206
+          ]
+        }
+      }
+    },
+    "120h-90d-cash-scheduled": {
+      "dev": {
+        "annual_increment": 0.014345860784475556,
+        "incremental_alpha": 0.013813535786696213,
+        "hac30": 0.2883263939567165,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.07012119972623662,
+            0.1094980159382375
+          ],
+          "30": [
+            -0.07653222592258489,
+            0.11447814371691145
+          ]
+        }
+      },
+      "validation": {
+        "annual_increment": -0.013174207789872936,
+        "incremental_alpha": -0.06631845845488131,
+        "hac30": -1.882894803000669,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.0866532362474598,
+            0.06849960598249584
+          ],
+          "30": [
+            -0.10358523096104565,
+            0.07278202837906375
+          ]
+        }
+      },
+      "recent": {
+        "annual_increment": -0.007816502042986243,
+        "incremental_alpha": -0.013003518532160608,
+        "hac30": -0.4298443413544048,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.06268171468283239,
+            0.05572959216490373
+          ],
+          "30": [
+            -0.07042746726344085,
+            0.05277540221526325
+          ]
+        }
+      }
+    },
+    "48h-90d-cash-joint": {
+      "dev": {
+        "annual_increment": 0.0023058941167346247,
+        "incremental_alpha": -0.00013492254166836667,
+        "hac30": -0.002808473111448276,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.0776793829128752,
+            0.08922471789476907
+          ],
+          "30": [
+            -0.09288013778013031,
+            0.10045948404469948
+          ]
+        }
+      },
+      "validation": {
+        "annual_increment": -0.03193794306897781,
+        "incremental_alpha": -0.07125698933783907,
+        "hac30": -2.0246789330109807,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.10589237768734437,
+            0.056822867986987304
+          ],
+          "30": [
+            -0.11041645378853049,
+            0.05006991686612323
+          ]
+        }
+      },
+      "recent": {
+        "annual_increment": -0.015278336772178455,
+        "incremental_alpha": -0.019354121177910556,
+        "hac30": -0.6706382501746526,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.07145120465837243,
+            0.04294308053862994
+          ],
+          "30": [
+            -0.07499848832875931,
+            0.04430405186756335
+          ]
+        }
+      }
+    },
+    "48h-90d-cash-margin": {
+      "dev": {
+        "annual_increment": 0.004695287612679483,
+        "incremental_alpha": 0.003410259097262197,
+        "hac30": 0.07598094463286267,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.07476869442526525,
+            0.09226814461018737
+          ],
+          "30": [
+            -0.08794576532464256,
+            0.09892708468502584
+          ]
+        }
+      },
+      "validation": {
+        "annual_increment": -0.03115010643153562,
+        "incremental_alpha": -0.07172855529666497,
+        "hac30": -2.049184489383268,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.10723129294651482,
+            0.056699132765305846
+          ],
+          "30": [
+            -0.11363831079882938,
+            0.05621736356300829
+          ]
+        }
+      },
+      "recent": {
+        "annual_increment": -0.009741870519609046,
+        "incremental_alpha": -0.013858486529162276,
+        "hac30": -0.49002641627272486,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.06892295425591777,
+            0.05157075996020954
+          ],
+          "30": [
+            -0.06669171569452494,
+            0.05015678897273427
+          ]
+        }
+      }
+    },
+    "48h-90d-cash-payoff": {
+      "dev": {
+        "annual_increment": -0.0035239803060625745,
+        "incremental_alpha": -0.006275335831712627,
+        "hac30": -0.13226854341295613,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.08456364707441899,
+            0.08301081479365822
+          ],
+          "30": [
+            -0.0964815229089932,
+            0.09075241567942652
+          ]
+        }
+      },
+      "validation": {
+        "annual_increment": -0.031652837037982266,
+        "incremental_alpha": -0.07052695636158707,
+        "hac30": -2.063423596551014,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.10453128869842808,
+            0.05591028453466603
+          ],
+          "30": [
+            -0.10806158286541999,
+            0.052509373141190294
+          ]
+        }
+      },
+      "recent": {
+        "annual_increment": -0.016268963402671723,
+        "incremental_alpha": -0.020352440091115854,
+        "hac30": -0.7059981235768061,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.07200871972517844,
+            0.04190595170806247
+          ],
+          "30": [
+            -0.07702800109741606,
+            0.04392494077584969
+          ]
+        }
+      }
+    },
+    "48h-90d-cash-raw": {
+      "dev": {
+        "annual_increment": -0.004418382748367089,
+        "incremental_alpha": -0.006378357150712224,
+        "hac30": -0.14398335927216563,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.08455048410577526,
+            0.08417158733454365
+          ],
+          "30": [
+            -0.10082425459260078,
+            0.08741868929492559
+          ]
+        }
+      },
+      "validation": {
+        "annual_increment": -0.035675487715655915,
+        "incremental_alpha": -0.07630623173752388,
+        "hac30": -2.213992133968966,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.1137551962411236,
+            0.05262502277274231
+          ],
+          "30": [
+            -0.11532286501923124,
+            0.053563877348718536
+          ]
+        }
+      },
+      "recent": {
+        "annual_increment": -0.015367469159419537,
+        "incremental_alpha": -0.019527458964362674,
+        "hac30": -0.6747634933674828,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.07371173309863505,
+            0.04597788266936766
+          ],
+          "30": [
+            -0.07414811191995153,
+            0.04576468723434283
+          ]
+        }
+      }
+    },
+    "48h-90d-cash-scheduled": {
+      "dev": {
+        "annual_increment": -0.0019726619869151383,
+        "incremental_alpha": -0.004359499775401475,
+        "hac30": -0.09009954244221276,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.08225963968904809,
+            0.08583019685939788
+          ],
+          "30": [
+            -0.09720032687387441,
+            0.09659466559918978
+          ]
+        }
+      },
+      "validation": {
+        "annual_increment": -0.027609995741350504,
+        "incremental_alpha": -0.06357512633180272,
+        "hac30": -1.7527921159603441,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.10118719551901463,
+            0.05874683862601591
+          ],
+          "30": [
+            -0.1053642540749858,
+            0.05756607194532136
+          ]
+        }
+      },
+      "recent": {
+        "annual_increment": -0.015978667451323883,
+        "incremental_alpha": -0.02039139295843396,
+        "hac30": -0.7303242859801627,
+        "p_1404_floor": 1.0,
+        "ci": {
+          "7": [
+            -0.07058727698779141,
+            0.04121618834118041
+          ],
+          "30": [
+            -0.0742028654412969,
+            0.043307322822191026
+          ]
+        }
+      }
+    }
+  },
+  "selected": {
+    "dev": {
+      "120h-90d-cash-joint": {
+        "days": 876,
+        "cagr": 0.012049976350734237,
+        "alpha": 0.013716476783350922,
+        "beta": 0.0013025424252039097,
+        "max_dd": 0.123876002201186,
+        "sharpe": 0.21100682504775084,
+        "sortino": 0.31412922395484694,
+        "calmar": 0.09727450140959482,
+        "dd_aware_cagr": 0.010557273453786443,
+        "hac7": 0.30472483639017894,
+        "hac30": 0.28621937349841253,
+        "positive_days": 0.3287671232876712,
+        "annual_return": 0.014259216876436009,
+        "treynor": 10.947218762723805,
+        "total_return": 0.029164273706840715,
+        "positive_weeks": 0.3888888888888889,
+        "fees": 0.066286343222665,
+        "funding_paid": 0.0274090500610151,
+        "gross_price_pnl": 0.12285966699051912,
+        "turnover": 7.931038982438247,
+        "changes": 70,
+        "intrahour_dd_upper": 0.13063892579747738,
+        "mean_abs_exposure": 0.07519666554896,
+        "incremental_vs_anchor": 0.029164273706840715,
+        "incremental_vs_scheduled": -0.00022195104637634522,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": 0.00012816368782587285,
+            "incremental_vs_anchor": 0.00012816368782587285
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": -0.00043455072329571615,
+            "incremental_vs_anchor": -0.00043455072329571615
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.0002568531634774853,
+            "incremental_vs_anchor": 0.0002568531634774853
+          }
+        },
+        "early_events": 2,
+        "confirmed": 1
+      },
+      "120h-90d-cash-payoff": {
+        "days": 876,
+        "cagr": 0.012049976350734237,
+        "alpha": 0.013716476783350922,
+        "beta": 0.0013025424252039097,
+        "max_dd": 0.123876002201186,
+        "sharpe": 0.21100682504775084,
+        "sortino": 0.31412922395484694,
+        "calmar": 0.09727450140959482,
+        "dd_aware_cagr": 0.010557273453786443,
+        "hac7": 0.30472483639017894,
+        "hac30": 0.28621937349841253,
+        "positive_days": 0.3287671232876712,
+        "annual_return": 0.014259216876436009,
+        "treynor": 10.947218762723805,
+        "total_return": 0.029164273706840715,
+        "positive_weeks": 0.3888888888888889,
+        "fees": 0.066286343222665,
+        "funding_paid": 0.0274090500610151,
+        "gross_price_pnl": 0.12285966699051912,
+        "turnover": 7.931038982438247,
+        "changes": 70,
+        "intrahour_dd_upper": 0.13063892579747738,
+        "mean_abs_exposure": 0.07519666554896,
+        "incremental_vs_anchor": 0.029164273706840715,
+        "incremental_vs_scheduled": -0.00022195104637634522,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": 0.00012816368782587285,
+            "incremental_vs_anchor": 0.00012816368782587285
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": -0.00043455072329571615,
+            "incremental_vs_anchor": -0.00043455072329571615
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.0002568531634774853,
+            "incremental_vs_anchor": 0.0002568531634774853
+          }
+        },
+        "early_events": 2,
+        "confirmed": 1
+      },
+      "120h-90d-cash-scheduled": {
+        "days": 876,
+        "cagr": 0.012140912361208178,
+        "alpha": 0.013813535786696213,
+        "beta": 0.0012775468450521698,
+        "max_dd": 0.12368705604065999,
+        "sharpe": 0.21243859490922126,
+        "sortino": 0.3162292032599635,
+        "calmar": 0.09815830976862334,
+        "dd_aware_cagr": 0.010639238653602681,
+        "hac7": 0.3071584089809573,
+        "hac30": 0.2883263939567165,
+        "positive_days": 0.3287671232876712,
+        "annual_return": 0.014345860784475556,
+        "treynor": 11.22922485389546,
+        "total_return": 0.02938622475321706,
+        "positive_weeks": 0.3888888888888889,
+        "fees": 0.06522791441674315,
+        "funding_paid": 0.027321924389298414,
+        "gross_price_pnl": 0.12193606355925818,
+        "turnover": 7.803856653177661,
+        "changes": 68,
+        "intrahour_dd_upper": 0.13045143813877402,
+        "mean_abs_exposure": 0.07503044817011004,
+        "incremental_vs_anchor": 0.02938622475321706,
+        "incremental_vs_scheduled": 0.02938622475321706,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": 0.00012816368782586767,
+            "incremental_vs_anchor": 0.00012816368782586767
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": -0.0004345507232957228,
+            "incremental_vs_anchor": -0.0004345507232957228
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.00025746838649315997,
+            "incremental_vs_anchor": 0.00025746838649315997
+          }
+        }
+      },
+      "48h-90d-cash-joint": {
+        "days": 876,
+        "cagr": 0.0004470068297490748,
+        "alpha": -0.00013492254166836667,
+        "beta": 0.005857807982532714,
+        "max_dd": 0.14321526746872137,
+        "sharpe": 0.03779803683492059,
+        "sortino": 0.05539286155179289,
+        "calmar": 0.003121223300069613,
+        "dd_aware_cagr": 0.00038298862706621586,
+        "hac7": -0.0032118038780185867,
+        "hac30": -0.002808473111448276,
+        "positive_days": 0.2762557077625571,
+        "annual_return": 0.0023058941167346247,
+        "treynor": 0.39364453795865734,
+        "total_return": 0.0010731521007814049,
+        "positive_weeks": 0.35714285714285715,
+        "fees": 0.10123466111151268,
+        "funding_paid": 0.028466231548882264,
+        "gross_price_pnl": 0.13077404476118398,
+        "turnover": 11.714320925851945,
+        "changes": 110,
+        "intrahour_dd_upper": 0.14670355944566782,
+        "mean_abs_exposure": 0.060078660227636714,
+        "incremental_vs_anchor": 0.0010731521007814049,
+        "incremental_vs_scheduled": 0.010259161292276664,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": -8.685742574320696e-05,
+            "incremental_vs_anchor": -8.685742574320696e-05
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": -0.00017820970857701924,
+            "incremental_vs_anchor": -0.00017820970857701924
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.00021300453852695828,
+            "incremental_vs_anchor": 0.00021300453852695828
+          }
+        },
+        "early_events": 9,
+        "confirmed": 6
+      },
+      "48h-90d-cash-margin": {
+        "days": 876,
+        "cagr": 0.002760093773989558,
+        "alpha": 0.003410259097262197,
+        "beta": 0.0030839884140739294,
+        "max_dd": 0.1280649092932984,
+        "sharpe": 0.07534328599899763,
+        "sortino": 0.1129280776955982,
+        "calmar": 0.02155230335320273,
+        "dd_aware_cagr": 0.002406622615182588,
+        "hac7": 0.0828140034593189,
+        "hac30": 0.07598094463286267,
+        "positive_days": 0.2808219178082192,
+        "annual_return": 0.004695287612679483,
+        "treynor": 1.5224725200822131,
+        "total_return": 0.0066370282032488515,
+        "positive_weeks": 0.35714285714285715,
+        "fees": 0.11418515827805162,
+        "funding_paid": 0.02902612296550372,
+        "gross_price_pnl": 0.14984830944680302,
+        "turnover": 13.600684291953144,
+        "changes": 124,
+        "intrahour_dd_upper": 0.13837434646730773,
+        "mean_abs_exposure": 0.0628793035176233,
+        "incremental_vs_anchor": 0.0066370282032488515,
+        "incremental_vs_scheduled": 0.01582303739474411,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": -5.979478122291883e-05,
+            "incremental_vs_anchor": -5.979478122291883e-05
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": -0.0001829635227007001,
+            "incremental_vs_anchor": -0.0001829635227007001
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.00020722701398686935,
+            "incremental_vs_anchor": 0.00020722701398686935
+          }
+        },
+        "early_events": 60,
+        "confirmed": 48
+      },
+      "48h-90d-cash-payoff": {
+        "days": 876,
+        "cagr": -0.005349140556540566,
+        "alpha": -0.006275335831712627,
+        "beta": 0.006603081925654917,
+        "max_dd": 0.15633189083912502,
+        "sharpe": -0.05807166491730656,
+        "sortino": -0.08456959743334054,
+        "calmar": -0.03421656661240767,
+        "dd_aware_cagr": -0.0045128992989723294,
+        "hac7": -0.15134252190452446,
+        "hac30": -0.13226854341295613,
+        "positive_days": 0.273972602739726,
+        "annual_return": -0.0035239803060625745,
+        "treynor": -0.5336872002709635,
+        "total_return": -0.012789901296044182,
+        "positive_weeks": 0.35714285714285715,
+        "fees": 0.10517307754250411,
+        "funding_paid": 0.028503452125828454,
+        "gross_price_pnl": 0.12088662837229186,
+        "turnover": 12.225781498080044,
+        "changes": 114,
+        "intrahour_dd_upper": 0.15976678012303702,
+        "mean_abs_exposure": 0.05958845692154284,
+        "incremental_vs_anchor": -0.012789901296044182,
+        "incremental_vs_scheduled": -0.0036038921045489225,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": -0.00013054223784033427,
+            "incremental_vs_anchor": -0.00013054223784033427
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": -0.00017786336190775255,
+            "incremental_vs_anchor": -0.00017786336190775255
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.0002130045385269586,
+            "incremental_vs_anchor": 0.0002130045385269586
+          }
+        },
+        "early_events": 13,
+        "confirmed": 8
+      },
+      "48h-90d-cash-raw": {
+        "days": 876,
+        "cagr": -0.006316168019005586,
+        "alpha": -0.006378357150712224,
+        "beta": 0.00470381651161342,
+        "max_dd": 0.1306568946245531,
+        "sharpe": -0.07128932113812358,
+        "sortino": -0.10650371343853025,
+        "calmar": -0.048341635832960084,
+        "dd_aware_cagr": -0.0054909171197154005,
+        "hac7": -0.15639981083184945,
+        "hac30": -0.14398335927216563,
+        "positive_days": 0.2762557077625571,
+        "annual_return": -0.004418382748367089,
+        "treynor": -0.9393186867426455,
+        "total_return": -0.015091837858274615,
+        "positive_weeks": 0.373015873015873,
+        "fees": 0.12454239612803744,
+        "funding_paid": 0.028209691588152168,
+        "gross_price_pnl": 0.13766024985790892,
+        "turnover": 15.105960336252165,
+        "changes": 135,
+        "intrahour_dd_upper": 0.14093568512518806,
+        "mean_abs_exposure": 0.06231349587776569,
+        "incremental_vs_anchor": -0.015091837858274615,
+        "incremental_vs_scheduled": -0.005905828666779356,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": -0.00011444272880387677,
+            "incremental_vs_anchor": -0.00011444272880387677
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": -0.0001692826112194516,
+            "incremental_vs_anchor": -0.0001692826112194516
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.000185832793201683,
+            "incremental_vs_anchor": 0.000185832793201683
+          }
+        },
+        "early_events": 78,
+        "confirmed": 59
+      },
+      "48h-90d-cash-scheduled": {
+        "days": 876,
+        "cagr": -0.003837808693867517,
+        "alpha": -0.004359499775401475,
+        "beta": 0.005728262056173454,
+        "max_dd": 0.15199573745271122,
+        "sharpe": -0.03221893506402187,
+        "sortino": -0.047058572017829495,
+        "calmar": -0.025249449479210116,
+        "dd_aware_cagr": -0.0032544781312406974,
+        "hac7": -0.10324051878071552,
+        "hac30": -0.09009954244221276,
+        "positive_days": 0.2796803652968037,
+        "annual_return": -0.0019726619869151383,
+        "treynor": -0.34437355825737126,
+        "total_return": -0.009186009191495259,
+        "positive_weeks": 0.35714285714285715,
+        "fees": 0.09907629083302237,
+        "funding_paid": 0.028337117373863983,
+        "gross_price_pnl": 0.11822739901539461,
+        "turnover": 11.48406447359509,
+        "changes": 106,
+        "intrahour_dd_upper": 0.1554482808433022,
+        "mean_abs_exposure": 0.061380723616226214,
+        "incremental_vs_anchor": -0.009186009191495259,
+        "incremental_vs_scheduled": -0.009186009191495259,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": -0.00010579012414028607,
+            "incremental_vs_anchor": -0.00010579012414028607
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": -0.00019588945331056298,
+            "incremental_vs_anchor": -0.00019588945331056298
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.00021195903289839463,
+            "incremental_vs_anchor": 0.00021195903289839463
+          }
+        }
+      },
+      "cash": {
+        "days": 876,
+        "cagr": 0.0,
+        "alpha": 0.0,
+        "beta": 0.0,
+        "max_dd": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "calmar": null,
+        "dd_aware_cagr": 0.0,
+        "hac7": null,
+        "hac30": null,
+        "positive_days": 0.0,
+        "annual_return": 0.0,
+        "treynor": null,
+        "total_return": 0.0,
+        "positive_weeks": 0.0,
+        "fees": 0.0,
+        "funding_paid": 0.0,
+        "gross_price_pnl": 0.0,
+        "turnover": 0.0,
+        "changes": 0,
+        "intrahour_dd_upper": 0.0,
+        "mean_abs_exposure": 0.0,
+        "incremental_vs_anchor": 0.0,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          }
+        }
+      },
+      "core": {
+        "days": 876,
+        "cagr": 0.2090248173957141,
+        "alpha": 0.19015525353870444,
+        "beta": 0.03802220562134227,
+        "max_dd": 0.203582930727638,
+        "sharpe": 1.1454024889037175,
+        "sortino": 1.770169178421606,
+        "calmar": 1.0267305645351794,
+        "dd_aware_cagr": 0.16647093247548525,
+        "hac7": 1.647224336202728,
+        "hac30": 1.5318903988068364,
+        "positive_days": 0.3493150684931507,
+        "annual_return": 0.20599825029560231,
+        "treynor": 5.417840625741429,
+        "total_return": 0.5770465675002743,
+        "positive_weeks": 0.38095238095238093,
+        "fees": 0.17146536453821862,
+        "funding_paid": 0.133236499548906,
+        "gross_price_pnl": 0.8817484315873948,
+        "turnover": 16.311155557165645,
+        "changes": 44,
+        "intrahour_dd_upper": 0.2475410333925704,
+        "mean_abs_exposure": 0.19961510111441594,
+        "incremental_vs_anchor": 0.0,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": 0.0002269826290552342,
+            "incremental_vs_anchor": 0.0
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": -0.00023076110691995293,
+            "incremental_vs_anchor": 0.0
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.0013939402167111538,
+            "incremental_vs_anchor": 0.0
+          }
+        }
+      },
+      "noon": {
+        "days": 876,
+        "cagr": 0.2238850556430183,
+        "alpha": 0.2017851123332249,
+        "beta": 0.0404113251395889,
+        "max_dd": 0.19189877937514432,
+        "sharpe": 1.2008391751589547,
+        "sortino": 1.8525430410347794,
+        "calmar": 1.1666830626647384,
+        "dd_aware_cagr": 0.18092178674478682,
+        "hac7": 1.7500786177784085,
+        "hac30": 1.6175717769176179,
+        "positive_days": 0.3515981735159817,
+        "annual_return": 0.21862360138629242,
+        "treynor": 5.4099587338727995,
+        "total_return": 0.6239681835555748,
+        "positive_weeks": 0.38095238095238093,
+        "fees": 0.1876519712530216,
+        "funding_paid": 0.13314564331501758,
+        "gross_price_pnl": 0.9447657981236186,
+        "turnover": 17.37129336347591,
+        "changes": 48,
+        "intrahour_dd_upper": 0.23649491234570397,
+        "mean_abs_exposure": 0.20095573557339,
+        "incremental_vs_anchor": 0.04692161605530054,
+        "incremental_vs_scheduled": 0.04692161605530054,
+        "regimes": {
+          "-1": {
+            "days": 322,
+            "mean_daily_return": 0.0001962055840534578,
+            "incremental_vs_anchor": -3.077704500177641e-05
+          },
+          "0": {
+            "days": 216,
+            "mean_daily_return": -0.00023293768499102629,
+            "incremental_vs_anchor": -2.1765780710733435e-06
+          },
+          "1": {
+            "days": 338,
+            "mean_daily_return": 0.0015142987728400889,
+            "incremental_vs_anchor": 0.00012035855612893505
+          }
+        }
+      }
+    },
+    "validation": {
+      "120h-90d-cash-joint": {
+        "days": 717,
+        "cagr": -0.012188483430319974,
+        "alpha": -0.06240727778450613,
+        "beta": 0.050661690448253256,
+        "max_dd": 0.09747942474742888,
+        "sharpe": -0.2052897133051208,
+        "sortino": -0.3058123078816023,
+        "calmar": -0.12503647269052495,
+        "dd_aware_cagr": -0.011000357076988815,
+        "hac7": -1.868993022195577,
+        "hac30": -1.781952091634451,
+        "positive_days": 0.3193863319386332,
+        "annual_return": -0.010864409769790959,
+        "treynor": -0.21445020238493737,
+        "total_return": -0.023802119431446278,
+        "positive_weeks": 0.34951456310679613,
+        "fees": 0.061250180915175895,
+        "funding_paid": 0.014561146057715014,
+        "gross_price_pnl": 0.05200920754144557,
+        "turnover": 7.766148708454458,
+        "changes": 62,
+        "intrahour_dd_upper": 0.10100539292604527,
+        "mean_abs_exposure": 0.07979919360361044,
+        "incremental_vs_anchor": -0.023802119431446278,
+        "incremental_vs_scheduled": 0.004504169482497988,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": -0.000489607824773605,
+            "incremental_vs_anchor": -0.000489607824773605
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": -0.00017575194203830932,
+            "incremental_vs_anchor": -0.00017575194203830932
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.0001878551633225722,
+            "incremental_vs_anchor": 0.0001878551633225722
+          }
+        },
+        "early_events": 3,
+        "confirmed": 3
+      },
+      "120h-90d-cash-payoff": {
+        "days": 717,
+        "cagr": -0.014644069377509505,
+        "alpha": -0.06251316090589892,
+        "beta": 0.048276317320891465,
+        "max_dd": 0.10188135900438633,
+        "sharpe": -0.2572253177265427,
+        "sortino": -0.38005826038701696,
+        "calmar": -0.1437364942970483,
+        "dd_aware_cagr": -0.01315211168797432,
+        "hac7": -1.8630073941264713,
+        "hac30": -1.7770926883641713,
+        "positive_days": 0.31520223152022314,
+        "annual_return": -0.013397155697805634,
+        "treynor": -0.2775098939041907,
+        "total_return": -0.028563405777566553,
+        "positive_weeks": 0.33980582524271846,
+        "fees": 0.06313037753050348,
+        "funding_paid": 0.014238144312523706,
+        "gross_price_pnl": 0.04880511606545938,
+        "turnover": 8.01209031844415,
+        "changes": 64,
+        "intrahour_dd_upper": 0.1053901297023686,
+        "mean_abs_exposure": 0.07833414434228066,
+        "incremental_vs_anchor": -0.028563405777566553,
+        "incremental_vs_scheduled": -0.0002571168636222865,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": -0.0004840003196810257,
+            "incremental_vs_anchor": -0.0004840003196810257
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": -0.00017549713885781329,
+            "incremental_vs_anchor": -0.00017549713885781329
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.00017321591555196074,
+            "incremental_vs_anchor": 0.00017321591555196074
+          }
+        },
+        "early_events": 6,
+        "confirmed": 5
+      },
+      "120h-90d-cash-scheduled": {
+        "days": 717,
+        "cagr": -0.014511313201896692,
+        "alpha": -0.06631845845488131,
+        "beta": 0.05223569583916777,
+        "max_dd": 0.10164364771215506,
+        "sharpe": -0.24510339752797108,
+        "sortino": -0.36126525862568787,
+        "calmar": -0.14276655283949785,
+        "dd_aware_cagr": -0.01303633039496236,
+        "hac7": -1.994952391221289,
+        "hac30": -1.882894803000669,
+        "positive_days": 0.32217573221757323,
+        "annual_return": -0.013174207789872936,
+        "treynor": -0.2522069932874246,
+        "total_return": -0.028306288913944266,
+        "positive_weeks": 0.3592233009708738,
+        "fees": 0.06116606733687787,
+        "funding_paid": 0.01496028712289852,
+        "gross_price_pnl": 0.04782006554582931,
+        "turnover": 7.759597089945025,
+        "changes": 62,
+        "intrahour_dd_upper": 0.10629251634516856,
+        "mean_abs_exposure": 0.08110468329306891,
+        "incremental_vs_anchor": -0.028306288913944266,
+        "incremental_vs_scheduled": -0.028306288913944266,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": -0.0005410541666982324,
+            "incremental_vs_anchor": -0.0005410541666982324
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": -0.00016828152056231957,
+            "incremental_vs_anchor": -0.00016828152056231957
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.00018744085050686202,
+            "incremental_vs_anchor": 0.00018744085050686202
+          }
+        }
+      },
+      "48h-90d-cash-joint": {
+        "days": 717,
+        "cagr": -0.0326948926245908,
+        "alpha": -0.07125698933783907,
+        "beta": 0.03864684732376361,
+        "max_dd": 0.11227586570587766,
+        "sharpe": -0.6255923446986617,
+        "sortino": -0.9172587330498425,
+        "calmar": -0.2912014297911507,
+        "dd_aware_cagr": -0.029024045251004153,
+        "hac7": -1.9638366343136566,
+        "hac30": -2.0246789330109807,
+        "positive_days": 0.26638772663877264,
+        "annual_return": -0.03193794306897781,
+        "treynor": -0.8264048759635679,
+        "total_return": -0.0632123878321299,
+        "positive_weeks": 0.32038834951456313,
+        "fees": 0.08670066274039852,
+        "funding_paid": 0.012705579817665867,
+        "gross_price_pnl": 0.03619385472593358,
+        "turnover": 11.265279158102336,
+        "changes": 87,
+        "intrahour_dd_upper": 0.11706910318551889,
+        "mean_abs_exposure": 0.07454619189223143,
+        "incremental_vs_anchor": -0.0632123878321299,
+        "incremental_vs_scheduled": -0.007923159169301197,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": -0.0006628764268822872,
+            "incremental_vs_anchor": -0.0006628764268822872
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": -0.00015854805970923457,
+            "incremental_vs_anchor": -0.00015854805970923457
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.00012352070071906077,
+            "incremental_vs_anchor": 0.00012352070071906077
+          }
+        },
+        "early_events": 14,
+        "confirmed": 11
+      },
+      "48h-90d-cash-margin": {
+        "days": 717,
+        "cagr": -0.03191867893892508,
+        "alpha": -0.07172855529666497,
+        "beta": 0.039884719156267116,
+        "max_dd": 0.11952167190699581,
+        "sharpe": -0.6135024828423897,
+        "sortino": -0.9033856980589129,
+        "calmar": -0.267053484356897,
+        "dd_aware_cagr": -0.02810370506708214,
+        "hac7": -1.9454463942721922,
+        "hac30": -2.049184489383268,
+        "positive_days": 0.2733612273361227,
+        "annual_return": -0.03115010643153562,
+        "treynor": -0.7810035294341788,
+        "total_return": -0.061735140363035734,
+        "positive_weeks": 0.3300970873786408,
+        "fees": 0.09429218371197907,
+        "funding_paid": 0.012459253920142382,
+        "gross_price_pnl": 0.045016297269085084,
+        "turnover": 12.166123896641071,
+        "changes": 98,
+        "intrahour_dd_upper": 0.12477679817126708,
+        "mean_abs_exposure": 0.07538399724445694,
+        "incremental_vs_anchor": -0.061735140363035734,
+        "incremental_vs_scheduled": -0.00644591170020703,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": -0.0006900682489861684,
+            "incremental_vs_anchor": -0.0006900682489861684
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": -0.0001340439225807538,
+            "incremental_vs_anchor": -0.0001340439225807538
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.00012218689529518457,
+            "incremental_vs_anchor": 0.00012218689529518457
+          }
+        },
+        "early_events": 49,
+        "confirmed": 40
+      },
+      "48h-90d-cash-payoff": {
+        "days": 717,
+        "cagr": -0.03240046462319479,
+        "alpha": -0.07052695636158707,
+        "beta": 0.03820952685556162,
+        "max_dd": 0.11174500120533204,
+        "sharpe": -0.624625145070409,
+        "sortino": -0.9172320193282969,
+        "calmar": -0.2899500136355877,
+        "dd_aware_cagr": -0.028779874664822572,
+        "hac7": -1.9635154213995638,
+        "hac30": -2.063423596551014,
+        "positive_days": 0.26359832635983266,
+        "annual_return": -0.031652837037982266,
+        "treynor": -0.8284017009065635,
+        "total_return": -0.0626521830695922,
+        "positive_weeks": 0.3106796116504854,
+        "fees": 0.08878767065368066,
+        "funding_paid": 0.012663705269103908,
+        "gross_price_pnl": 0.038799192853190216,
+        "turnover": 11.505762165155003,
+        "changes": 90,
+        "intrahour_dd_upper": 0.1165411050705134,
+        "mean_abs_exposure": 0.07366495153308701,
+        "incremental_vs_anchor": -0.0626521830695922,
+        "incremental_vs_scheduled": -0.007362954406763489,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": -0.0006220303809869416,
+            "incremental_vs_anchor": -0.0006220303809869416
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": -0.00014935436815960773,
+            "incremental_vs_anchor": -0.00014935436815960773
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.0001077053913806138,
+            "incremental_vs_anchor": 0.0001077053913806138
+          }
+        },
+        "early_events": 19,
+        "confirmed": 14
+      },
+      "48h-90d-cash-raw": {
+        "days": 717,
+        "cagr": -0.0362706556211857,
+        "alpha": -0.07630623173752388,
+        "beta": 0.03993612027430108,
+        "max_dd": 0.1271122430722612,
+        "sharpe": -0.7082014867324258,
+        "sortino": -1.0416418565944836,
+        "calmar": -0.28534352588339135,
+        "dd_aware_cagr": -0.03166021122747527,
+        "hac7": -2.087515304953402,
+        "hac30": -2.213992133968966,
+        "positive_days": 0.2705718270571827,
+        "annual_return": -0.035675487715655915,
+        "treynor": -0.8933138089183169,
+        "total_return": -0.07000282646227418,
+        "positive_weeks": 0.30097087378640774,
+        "fees": 0.10160917766598113,
+        "funding_paid": 0.012424800194074366,
+        "gross_price_pnl": 0.04403115139778218,
+        "turnover": 13.164937582936238,
+        "changes": 107,
+        "intrahour_dd_upper": 0.13232206508698952,
+        "mean_abs_exposure": 0.0747279618392956,
+        "incremental_vs_anchor": -0.07000282646227418,
+        "incremental_vs_scheduled": -0.014713597799445477,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": -0.000711087926267603,
+            "incremental_vs_anchor": -0.000711087926267603
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": -0.0001356281234991507,
+            "incremental_vs_anchor": -0.0001356281234991507
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.0001064295054899484,
+            "incremental_vs_anchor": 0.0001064295054899484
+          }
+        },
+        "early_events": 61,
+        "confirmed": 47
+      },
+      "48h-90d-cash-scheduled": {
+        "days": 717,
+        "cagr": -0.02853870037784234,
+        "alpha": -0.06357512633180272,
+        "beta": 0.03535027023300893,
+        "max_dd": 0.10493082325818659,
+        "sharpe": -0.5325926236638349,
+        "sortino": -0.7756170933053725,
+        "calmar": -0.27197633156486056,
+        "dd_aware_cagr": -0.025544111052476625,
+        "hac7": -1.6831224680503434,
+        "hac30": -1.7527921159603441,
+        "positive_days": 0.2691771269177127,
+        "annual_return": -0.027609995741350504,
+        "treynor": -0.7810405849618991,
+        "total_return": -0.055289228662828704,
+        "positive_weeks": 0.33980582524271846,
+        "fees": 0.08309708523287986,
+        "funding_paid": 0.012935505852727723,
+        "gross_price_pnl": 0.040743362422780996,
+        "turnover": 10.793979269934924,
+        "changes": 82,
+        "intrahour_dd_upper": 0.11103757121537283,
+        "mean_abs_exposure": 0.07531634325438684,
+        "incremental_vs_anchor": -0.055289228662828704,
+        "incremental_vs_scheduled": -0.055289228662828704,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": -0.0006843865204885215,
+            "incremental_vs_anchor": -0.0006843865204885215
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": -0.00017165917230960666,
+            "incremental_vs_anchor": -0.00017165917230960666
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.00015906087192590071,
+            "incremental_vs_anchor": 0.00015906087192590071
+          }
+        }
+      },
+      "cash": {
+        "days": 717,
+        "cagr": 0.0,
+        "alpha": 0.0,
+        "beta": 0.0,
+        "max_dd": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "calmar": null,
+        "dd_aware_cagr": 0.0,
+        "hac7": null,
+        "hac30": null,
+        "positive_days": 0.0,
+        "annual_return": 0.0,
+        "treynor": null,
+        "total_return": 0.0,
+        "positive_weeks": 0.0,
+        "fees": 0.0,
+        "funding_paid": 0.0,
+        "gross_price_pnl": 0.0,
+        "turnover": 0.0,
+        "changes": 0,
+        "intrahour_dd_upper": 0.0,
+        "mean_abs_exposure": 0.0,
+        "incremental_vs_anchor": 0.0,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          }
+        }
+      },
+      "core": {
+        "days": 717,
+        "cagr": 0.2090792405537294,
+        "alpha": -0.06697540067716007,
+        "beta": 0.26999247512341323,
+        "max_dd": 0.19983790662861534,
+        "sharpe": 1.0966718237814808,
+        "sortino": 1.8332346830878892,
+        "calmar": 1.0462441489756418,
+        "dd_aware_cagr": 0.16729728280197143,
+        "hac7": -0.6390204389035854,
+        "hac30": -0.6595725174737594,
+        "positive_days": 0.2301255230125523,
+        "annual_return": 0.20771315367470458,
+        "treynor": 0.7693294177171388,
+        "total_return": 0.4520206209778863,
+        "positive_weeks": 0.2912621359223301,
+        "fees": 0.18263709709904227,
+        "funding_paid": 0.09246667596909891,
+        "gross_price_pnl": 0.7271243940460274,
+        "turnover": 17.838109263059586,
+        "changes": 36,
+        "intrahour_dd_upper": 0.2105715471854136,
+        "mean_abs_exposure": 0.24845429291585905,
+        "incremental_vs_anchor": 0.0,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": -3.442443208325265e-05,
+            "incremental_vs_anchor": 0.0
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": 3.5320954677465805e-05,
+            "incremental_vs_anchor": 0.0
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.0010425210705957387,
+            "incremental_vs_anchor": 0.0
+          }
+        }
+      },
+      "noon": {
+        "days": 717,
+        "cagr": 0.214323483497193,
+        "alpha": -0.06332740026609607,
+        "beta": 0.270675405565358,
+        "max_dd": 0.20023906020234783,
+        "sharpe": 1.11920421041002,
+        "sortino": 1.8718572277460197,
+        "calmar": 1.0703380413422456,
+        "dd_aware_cagr": 0.17140755058242166,
+        "hac7": -0.6154000820655946,
+        "hac30": -0.6637032760929922,
+        "positive_days": 0.2301255230125523,
+        "annual_return": 0.21205596299010918,
+        "treynor": 0.7834326969869657,
+        "total_return": 0.4644181297433756,
+        "positive_weeks": 0.2815533980582524,
+        "fees": 0.1919015488546593,
+        "funding_paid": 0.09229776480255679,
+        "gross_price_pnl": 0.7486174434005888,
+        "turnover": 18.84853024992244,
+        "changes": 38,
+        "intrahour_dd_upper": 0.21096731955163395,
+        "mean_abs_exposure": 0.24743420237101257,
+        "incremental_vs_anchor": 0.012397508765489285,
+        "incremental_vs_scheduled": 0.012397508765489285,
+        "regimes": {
+          "-1": {
+            "days": 116,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 3.442443208325265e-05
+          },
+          "0": {
+            "days": 213,
+            "mean_daily_return": -3.310869926033847e-05,
+            "incremental_vs_anchor": -6.842965393780428e-05
+          },
+          "1": {
+            "days": 388,
+            "mean_daily_return": 0.0010917819607958147,
+            "incremental_vs_anchor": 4.926089020007602e-05
+          }
+        }
+      }
+    },
+    "recent": {
+      "120h-90d-cash-joint": {
+        "days": 692,
+        "cagr": -0.012515572657015639,
+        "alpha": -0.01674348897158372,
+        "beta": -0.031219192057029076,
+        "max_dd": 0.07563025894831588,
+        "sharpe": -0.26477584976791246,
+        "sortino": -0.39196383516265365,
+        "calmar": -0.16548366792672914,
+        "dd_aware_cagr": -0.011569016656079085,
+        "hac7": -0.5663947359404365,
+        "hac30": -0.5431221925641175,
+        "positive_days": 0.33236994219653176,
+        "annual_return": -0.011630328414002083,
+        "treynor": 0.3725377771710619,
+        "total_return": -0.023595069278091074,
+        "positive_weeks": 0.37373737373737376,
+        "fees": 0.058646227712660336,
+        "funding_paid": -0.000193324578795433,
+        "gross_price_pnl": 0.03485783385577263,
+        "turnover": 7.6151052452428205,
+        "changes": 57,
+        "intrahour_dd_upper": 0.08275231868520883,
+        "mean_abs_exposure": 0.08173243595994366,
+        "incremental_vs_anchor": -0.023595069278091074,
+        "incremental_vs_scheduled": -0.007100034444758596,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 0.00011871300952818335,
+            "incremental_vs_anchor": 0.00011871300952818335
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": -0.00010556766282782171,
+            "incremental_vs_anchor": -0.00010556766282782171
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": -0.0001115695867441183,
+            "incremental_vs_anchor": -0.0001115695867441183
+          }
+        },
+        "early_events": 5,
+        "confirmed": 4
+      },
+      "120h-90d-cash-payoff": {
+        "days": 692,
+        "cagr": -0.0187271800508213,
+        "alpha": -0.022926090213689812,
+        "beta": -0.03038952597911307,
+        "max_dd": 0.07563025894831588,
+        "sharpe": -0.410451545544268,
+        "sortino": -0.6031330067860665,
+        "calmar": -0.24761491380875822,
+        "dd_aware_cagr": -0.017310838574205952,
+        "hac7": -0.7656641441993887,
+        "hac30": -0.7240823495601995,
+        "positive_days": 0.32803468208092484,
+        "annual_return": -0.017948814526472998,
+        "treynor": 0.5906250245169781,
+        "total_return": -0.03520664659829098,
+        "positive_weeks": 0.36363636363636365,
+        "fees": 0.06041187676576737,
+        "funding_paid": -0.00019879140125319655,
+        "gross_price_pnl": 0.025006438766219875,
+        "turnover": 7.87638921703786,
+        "changes": 59,
+        "intrahour_dd_upper": 0.08275231868520883,
+        "mean_abs_exposure": 0.08131616831347382,
+        "incremental_vs_anchor": -0.03520664659829098,
+        "incremental_vs_scheduled": -0.018711611764958502,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 0.00011830802102233453,
+            "incremental_vs_anchor": 0.00011830802102233453
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": -0.00015310684247000816,
+            "incremental_vs_anchor": -0.00015310684247000816
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": -0.00011156958674412414,
+            "incremental_vs_anchor": -0.00011156958674412414
+          }
+        },
+        "early_events": 6,
+        "confirmed": 4
+      },
+      "120h-90d-cash-scheduled": {
+        "days": 692,
+        "cagr": -0.0087346013565347,
+        "alpha": -0.013003518532160608,
+        "beta": -0.0316701308622902,
+        "max_dd": 0.0681212038848884,
+        "sharpe": -0.17865775874652426,
+        "sortino": -0.265971202742848,
+        "calmar": -0.1282214766975416,
+        "dd_aware_cagr": -0.008139589796672977,
+        "hac7": -0.4450768169327453,
+        "hac30": -0.4298443413544048,
+        "positive_days": 0.33236994219653176,
+        "annual_return": -0.007816502042986243,
+        "treynor": 0.24680990669013605,
+        "total_return": -0.016495034833332478,
+        "positive_weeks": 0.37373737373737376,
+        "fees": 0.05703694731687672,
+        "funding_paid": -0.0002466133278707675,
+        "gross_price_pnl": 0.040295299155671455,
+        "turnover": 7.371134726759412,
+        "changes": 55,
+        "intrahour_dd_upper": 0.07530111919229066,
+        "mean_abs_exposure": 0.08179683421604347,
+        "incremental_vs_anchor": -0.016495034833332478,
+        "incremental_vs_scheduled": -0.016495034833332478,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 0.00011461505758585152,
+            "incremental_vs_anchor": 0.00011461505758585152
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": -7.857537518668334e-05,
+            "incremental_vs_anchor": -7.857537518668334e-05
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": -0.00010469232483909508,
+            "incremental_vs_anchor": -0.00010469232483909508
+          }
+        }
+      },
+      "48h-90d-cash-joint": {
+        "days": 692,
+        "cagr": -0.015971208583231866,
+        "alpha": -0.019354121177910556,
+        "beta": -0.02488533162858013,
+        "max_dd": 0.07215841282867386,
+        "sharpe": -0.3768354297969139,
+        "sortino": -0.5507642255361404,
+        "calmar": -0.2213353641958894,
+        "dd_aware_cagr": -0.014818751520910162,
+        "hac7": -0.6689537420494839,
+        "hac30": -0.6706382501746526,
+        "positive_days": 0.30057803468208094,
+        "annual_return": -0.015278336772178455,
+        "treynor": 0.6139494944335682,
+        "total_return": -0.03006291305636266,
+        "positive_weeks": 0.36363636363636365,
+        "fees": 0.07409586761174272,
+        "funding_paid": 0.0008438926737732564,
+        "gross_price_pnl": 0.04487684722915745,
+        "turnover": 9.607378153101234,
+        "changes": 76,
+        "intrahour_dd_upper": 0.08531725971957005,
+        "mean_abs_exposure": 0.07405466474734237,
+        "incremental_vs_anchor": -0.03006291305636266,
+        "incremental_vs_scheduled": 0.0012525861329520938,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 9.19959995788431e-06,
+            "incremental_vs_anchor": 9.19959995788431e-06
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": -4.772006652645322e-05,
+            "incremental_vs_anchor": -4.772006652645322e-05
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": -9.17681451691277e-05,
+            "incremental_vs_anchor": -9.17681451691277e-05
+          }
+        },
+        "early_events": 11,
+        "confirmed": 9
+      },
+      "48h-90d-cash-margin": {
+        "days": 692,
+        "cagr": -0.010512995430355554,
+        "alpha": -0.013858486529162276,
+        "beta": -0.025134635296503925,
+        "max_dd": 0.06991403583546152,
+        "sharpe": -0.2395175682008615,
+        "sortino": -0.3531283505825531,
+        "calmar": -0.15037031269511114,
+        "dd_aware_cagr": -0.009777989491099632,
+        "hac7": -0.47570351262255745,
+        "hac30": -0.49002641627272486,
+        "positive_days": 0.3078034682080925,
+        "annual_return": -0.009741870519609046,
+        "treynor": 0.3875875024518093,
+        "total_return": -0.019837590608382083,
+        "positive_weeks": 0.37373737373737376,
+        "fees": 0.07649944056769098,
+        "funding_paid": 0.0008525396545995356,
+        "gross_price_pnl": 0.057514389613907,
+        "turnover": 9.85409041524162,
+        "changes": 79,
+        "intrahour_dd_upper": 0.08404314290771298,
+        "mean_abs_exposure": 0.07429438810232164,
+        "incremental_vs_anchor": -0.019837590608382083,
+        "incremental_vs_scheduled": 0.011477908580932672,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 4.759273076836878e-05,
+            "incremental_vs_anchor": 4.759273076836878e-05
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": -6.905288582506542e-05,
+            "incremental_vs_anchor": -6.905288582506542e-05
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": -5.8829682850208604e-05,
+            "incremental_vs_anchor": -5.8829682850208604e-05
+          }
+        },
+        "early_events": 40,
+        "confirmed": 36
+      },
+      "48h-90d-cash-payoff": {
+        "days": 692,
+        "cagr": -0.016945312766276643,
+        "alpha": -0.020352440091115854,
+        "beta": -0.024932298049571533,
+        "max_dd": 0.07215841282867386,
+        "sharpe": -0.40133362762709096,
+        "sortino": -0.586421391103411,
+        "calmar": -0.2348348876036118,
+        "dd_aware_cagr": -0.015722565892176656,
+        "hac7": -0.7043483981384284,
+        "hac30": -0.7059981235768061,
+        "positive_days": 0.2976878612716763,
+        "annual_return": -0.016268963402671723,
+        "treynor": 0.6525256264113732,
+        "total_return": -0.03188245374163701,
+        "positive_weeks": 0.36363636363636365,
+        "fees": 0.07597029906370355,
+        "funding_paid": 0.0008143244129242197,
+        "gross_price_pnl": 0.044902169734993204,
+        "turnover": 9.85757823450329,
+        "changes": 78,
+        "intrahour_dd_upper": 0.08531725971957005,
+        "mean_abs_exposure": 0.0736711747872856,
+        "incremental_vs_anchor": -0.03188245374163701,
+        "incremental_vs_scheduled": -0.0005669545523222519,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 9.199599957894317e-06,
+            "incremental_vs_anchor": 9.199599957894317e-06
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": -4.6283603263359565e-05,
+            "incremental_vs_anchor": -4.6283603263359565e-05
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": -0.00010247262050581889,
+            "incremental_vs_anchor": -0.00010247262050581889
+          }
+        },
+        "early_events": 13,
+        "confirmed": 10
+      },
+      "48h-90d-cash-raw": {
+        "days": 692,
+        "cagr": -0.016065957012525223,
+        "alpha": -0.019527458964362674,
+        "beta": -0.025399460707963346,
+        "max_dd": 0.07396965329411553,
+        "sharpe": -0.3773859420843077,
+        "sortino": -0.5534691717898897,
+        "calmar": -0.21719659748362385,
+        "dd_aware_cagr": -0.014877563742470568,
+        "hac7": -0.6633379125102368,
+        "hac30": -0.6747634933674828,
+        "positive_days": 0.3020231213872832,
+        "annual_return": -0.015367469159419537,
+        "treynor": 0.6050313168500252,
+        "total_return": -0.03023996564348408,
+        "positive_weeks": 0.35353535353535354,
+        "fees": 0.08569851676297939,
+        "funding_paid": 0.0007967655815508468,
+        "gross_price_pnl": 0.05625531670104357,
+        "turnover": 11.103809136924776,
+        "changes": 89,
+        "intrahour_dd_upper": 0.08334011812840025,
+        "mean_abs_exposure": 0.07335468053624689,
+        "incremental_vs_anchor": -0.03023996564348408,
+        "incremental_vs_scheduled": 0.0010755335458306758,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 5.38357548862562e-05,
+            "incremental_vs_anchor": 5.38357548862562e-05
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": -8.079810136259668e-05,
+            "incremental_vs_anchor": -8.079810136259668e-05
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": -0.00010277149745406084,
+            "incremental_vs_anchor": -0.00010277149745406084
+          }
+        },
+        "early_events": 55,
+        "confirmed": 46
+      },
+      "48h-90d-cash-scheduled": {
+        "days": 692,
+        "cagr": -0.016641696856811272,
+        "alpha": -0.02039139295843396,
+        "beta": -0.026942577599514628,
+        "max_dd": 0.07215841282867386,
+        "sharpe": -0.3987056479869307,
+        "sortino": -0.5786330769133451,
+        "calmar": -0.23062725750805732,
+        "dd_aware_cagr": -0.015440858424847841,
+        "hac7": -0.740446200066935,
+        "hac30": -0.7303242859801627,
+        "positive_days": 0.30057803468208094,
+        "annual_return": -0.015978667451323883,
+        "treynor": 0.5930637999391617,
+        "total_return": -0.031315499189314755,
+        "positive_weeks": 0.36363636363636365,
+        "fees": 0.0701394198444023,
+        "funding_paid": 0.000839733788524859,
+        "gross_price_pnl": 0.03966365444361657,
+        "turnover": 9.10544162985321,
+        "changes": 72,
+        "intrahour_dd_upper": 0.08531725971957005,
+        "mean_abs_exposure": 0.07294745510536446,
+        "incremental_vs_anchor": -0.031315499189314755,
+        "incremental_vs_scheduled": -0.031315499189314755,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 1.8653318080824766e-06,
+            "incremental_vs_anchor": 1.8653318080824766e-06
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": -3.901470867261203e-05,
+            "incremental_vs_anchor": -3.901470867261203e-05
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": -0.0001003576437511785,
+            "incremental_vs_anchor": -0.0001003576437511785
+          }
+        }
+      },
+      "cash": {
+        "days": 692,
+        "cagr": 0.0,
+        "alpha": 0.0,
+        "beta": 0.0,
+        "max_dd": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "calmar": null,
+        "dd_aware_cagr": 0.0,
+        "hac7": null,
+        "hac30": null,
+        "positive_days": 0.0,
+        "annual_return": 0.0,
+        "treynor": null,
+        "total_return": 0.0,
+        "positive_weeks": 0.0,
+        "fees": 0.0,
+        "funding_paid": 0.0,
+        "gross_price_pnl": 0.0,
+        "turnover": 0.0,
+        "changes": 0,
+        "intrahour_dd_upper": 0.0,
+        "mean_abs_exposure": 0.0,
+        "incremental_vs_anchor": 0.0,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          }
+        }
+      },
+      "core": {
+        "days": 692,
+        "cagr": 0.059662606315733724,
+        "alpha": 0.04765063558984151,
+        "beta": -0.09010617708587698,
+        "max_dd": 0.09691029986724142,
+        "sharpe": 0.6609855368758947,
+        "sortino": 0.978866215350361,
+        "calmar": 0.6156477319486808,
+        "dd_aware_cagr": 0.053880685246814795,
+        "hac7": 0.7796081423498497,
+        "hac30": 0.7155075494143414,
+        "positive_days": 0.3208092485549133,
+        "annual_return": 0.06240845987396607,
+        "treynor": -0.6926102282031874,
+        "total_return": 0.11613063539226243,
+        "positive_weeks": 0.36363636363636365,
+        "fees": 0.0478466903354541,
+        "funding_paid": -0.0006217986356215081,
+        "gross_price_pnl": 0.16335552709209858,
+        "turnover": 5.712372766409618,
+        "changes": 13,
+        "intrahour_dd_upper": 0.10256755308248755,
+        "mean_abs_exposure": 0.1943886424039846,
+        "incremental_vs_anchor": 0.0,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 0.00043542315381960836,
+            "incremental_vs_anchor": 0.0
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": 3.201702932104755e-05,
+            "incremental_vs_anchor": 0.0
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": 4.2400710370981724e-05,
+            "incremental_vs_anchor": 0.0
+          }
+        }
+      },
+      "noon": {
+        "days": 692,
+        "cagr": 0.06065215375266986,
+        "alpha": 0.04870219130941969,
+        "beta": -0.08892366274537103,
+        "max_dd": 0.09562992341604337,
+        "sharpe": 0.6758263459730386,
+        "sortino": 1.0017083474586173,
+        "calmar": 0.634238234080762,
+        "dd_aware_cagr": 0.05485199293428395,
+        "hac7": 0.8048381124086431,
+        "hac30": 0.7413714523664819,
+        "positive_days": 0.3208092485549133,
+        "annual_return": 0.06326634031605453,
+        "treynor": -0.7114679980874709,
+        "total_return": 0.11810750894788624,
+        "positive_weeks": 0.36363636363636365,
+        "fees": 0.04779742053356882,
+        "funding_paid": -0.0006393220336479065,
+        "gross_price_pnl": 0.16526560744780808,
+        "turnover": 5.7084716419500205,
+        "changes": 13,
+        "intrahour_dd_upper": 0.10121651887978222,
+        "mean_abs_exposure": 0.192256002644301,
+        "incremental_vs_anchor": 0.001976873555623815,
+        "incremental_vs_scheduled": 0.001976873555623815,
+        "regimes": {
+          "-1": {
+            "days": 233,
+            "mean_daily_return": 0.00043361894584001333,
+            "incremental_vs_anchor": -1.8042079795950193e-06
+          },
+          "0": {
+            "days": 250,
+            "mean_daily_return": 6.8095904044986e-05,
+            "incremental_vs_anchor": 3.6078874723938447e-05
+          },
+          "1": {
+            "days": 209,
+            "mean_daily_return": 9.037595931583337e-06,
+            "incremental_vs_anchor": -3.3363114439398386e-05
+          }
+        }
+      }
+    },
+    "november": {
+      "120h-90d-cash-joint": {
+        "days": 30,
+        "cagr": 0.37815310658936285,
+        "alpha": -0.02191562672302235,
+        "beta": -0.11144806037590452,
+        "max_dd": 0.0069187536218294765,
+        "sharpe": 6.350385996416079,
+        "sortino": 14.392304390022957,
+        "calmar": 54.65624695700185,
+        "dd_aware_cagr": 0.3755367584135416,
+        "hac7": -0.7756742606425213,
+        "hac30": -1.5473591217014884,
+        "positive_days": 0.5,
+        "annual_return": 0.32216962125810655,
+        "treynor": -2.8907602354985515,
+        "total_return": 0.02671310874923316,
+        "positive_weeks": 0.8,
+        "fees": 0.001775957693124091,
+        "funding_paid": -0.0004837780828687623,
+        "gross_price_pnl": 0.028005288359488616,
+        "turnover": 0.21939975062348055,
+        "changes": 1,
+        "intrahour_dd_upper": 0.014852099449559564,
+        "mean_abs_exposure": 0.10038039828053087,
+        "incremental_vs_anchor": 0.02671310874923316,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0006861371834996474,
+            "incremental_vs_anchor": 0.0006861371834996474
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": 0.003633926879968219,
+            "incremental_vs_anchor": 0.003633926879968219
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        },
+        "early_events": 0,
+        "confirmed": 0
+      },
+      "120h-90d-cash-payoff": {
+        "days": 30,
+        "cagr": 0.37815310658936285,
+        "alpha": -0.02191562672302235,
+        "beta": -0.11144806037590452,
+        "max_dd": 0.0069187536218294765,
+        "sharpe": 6.350385996416079,
+        "sortino": 14.392304390022957,
+        "calmar": 54.65624695700185,
+        "dd_aware_cagr": 0.3755367584135416,
+        "hac7": -0.7756742606425213,
+        "hac30": -1.5473591217014884,
+        "positive_days": 0.5,
+        "annual_return": 0.32216962125810655,
+        "treynor": -2.8907602354985515,
+        "total_return": 0.02671310874923316,
+        "positive_weeks": 0.8,
+        "fees": 0.001775957693124091,
+        "funding_paid": -0.0004837780828687623,
+        "gross_price_pnl": 0.028005288359488616,
+        "turnover": 0.21939975062348055,
+        "changes": 1,
+        "intrahour_dd_upper": 0.014852099449559564,
+        "mean_abs_exposure": 0.10038039828053087,
+        "incremental_vs_anchor": 0.02671310874923316,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0006861371834996474,
+            "incremental_vs_anchor": 0.0006861371834996474
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": 0.003633926879968219,
+            "incremental_vs_anchor": 0.003633926879968219
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        },
+        "early_events": 0,
+        "confirmed": 0
+      },
+      "120h-90d-cash-scheduled": {
+        "days": 30,
+        "cagr": 0.37815310658936285,
+        "alpha": -0.02191562672302235,
+        "beta": -0.11144806037590452,
+        "max_dd": 0.0069187536218294765,
+        "sharpe": 6.350385996416079,
+        "sortino": 14.392304390022957,
+        "calmar": 54.65624695700185,
+        "dd_aware_cagr": 0.3755367584135416,
+        "hac7": -0.7756742606425213,
+        "hac30": -1.5473591217014884,
+        "positive_days": 0.5,
+        "annual_return": 0.32216962125810655,
+        "treynor": -2.8907602354985515,
+        "total_return": 0.02671310874923316,
+        "positive_weeks": 0.8,
+        "fees": 0.001775957693124091,
+        "funding_paid": -0.0004837780828687623,
+        "gross_price_pnl": 0.028005288359488616,
+        "turnover": 0.21939975062348055,
+        "changes": 1,
+        "intrahour_dd_upper": 0.014852099449559564,
+        "mean_abs_exposure": 0.10038039828053087,
+        "incremental_vs_anchor": 0.02671310874923316,
+        "incremental_vs_scheduled": 0.02671310874923316,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0006861371834996474,
+            "incremental_vs_anchor": 0.0006861371834996474
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": 0.003633926879968219,
+            "incremental_vs_anchor": 0.003633926879968219
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        }
+      },
+      "48h-90d-cash-joint": {
+        "days": 30,
+        "cagr": 0.18697120561870406,
+        "alpha": -0.10722731346371006,
+        "beta": -0.09062721190379011,
+        "max_dd": 0.011792053468099306,
+        "sharpe": 3.6267859784702496,
+        "sortino": 7.069410057903335,
+        "calmar": 15.855695203936426,
+        "dd_aware_cagr": 0.1847664311650533,
+        "hac7": -0.7365711245727521,
+        "hac30": -1.03871209563088,
+        "positive_days": 0.43333333333333335,
+        "annual_return": 0.17257555234279004,
+        "treynor": -1.9042354798026482,
+        "total_return": 0.014187774985582324,
+        "positive_weeks": 0.6,
+        "fees": 0.005814978391456936,
+        "funding_paid": -0.0004829040641801643,
+        "gross_price_pnl": 0.019519849312858783,
+        "turnover": 0.728871051598688,
+        "changes": 5,
+        "intrahour_dd_upper": 0.01501104278755283,
+        "mean_abs_exposure": 0.10123063900227296,
+        "incremental_vs_anchor": 0.014187774985582324,
+        "incremental_vs_scheduled": -0.004315216948485023,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0005798605636695629,
+            "incremental_vs_anchor": 0.0005798605636695629
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": -0.001025901904683879,
+            "incremental_vs_anchor": -0.001025901904683879
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        },
+        "early_events": 2,
+        "confirmed": 1
+      },
+      "48h-90d-cash-margin": {
+        "days": 30,
+        "cagr": 0.18697120561870406,
+        "alpha": -0.10722731346371006,
+        "beta": -0.09062721190379011,
+        "max_dd": 0.011792053468099306,
+        "sharpe": 3.6267859784702496,
+        "sortino": 7.069410057903335,
+        "calmar": 15.855695203936426,
+        "dd_aware_cagr": 0.1847664311650533,
+        "hac7": -0.7365711245727521,
+        "hac30": -1.03871209563088,
+        "positive_days": 0.43333333333333335,
+        "annual_return": 0.17257555234279004,
+        "treynor": -1.9042354798026482,
+        "total_return": 0.014187774985582324,
+        "positive_weeks": 0.6,
+        "fees": 0.005814978391456936,
+        "funding_paid": -0.0004829040641801643,
+        "gross_price_pnl": 0.019519849312858783,
+        "turnover": 0.728871051598688,
+        "changes": 5,
+        "intrahour_dd_upper": 0.01501104278755283,
+        "mean_abs_exposure": 0.10123063900227296,
+        "incremental_vs_anchor": 0.014187774985582324,
+        "incremental_vs_scheduled": -0.004315216948485023,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0005798605636695629,
+            "incremental_vs_anchor": 0.0005798605636695629
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": -0.001025901904683879,
+            "incremental_vs_anchor": -0.001025901904683879
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        },
+        "early_events": 2,
+        "confirmed": 1
+      },
+      "48h-90d-cash-payoff": {
+        "days": 30,
+        "cagr": 0.18697120561870406,
+        "alpha": -0.10722731346371006,
+        "beta": -0.09062721190379011,
+        "max_dd": 0.011792053468099306,
+        "sharpe": 3.6267859784702496,
+        "sortino": 7.069410057903335,
+        "calmar": 15.855695203936426,
+        "dd_aware_cagr": 0.1847664311650533,
+        "hac7": -0.7365711245727521,
+        "hac30": -1.03871209563088,
+        "positive_days": 0.43333333333333335,
+        "annual_return": 0.17257555234279004,
+        "treynor": -1.9042354798026482,
+        "total_return": 0.014187774985582324,
+        "positive_weeks": 0.6,
+        "fees": 0.005814978391456936,
+        "funding_paid": -0.0004829040641801643,
+        "gross_price_pnl": 0.019519849312858783,
+        "turnover": 0.728871051598688,
+        "changes": 5,
+        "intrahour_dd_upper": 0.01501104278755283,
+        "mean_abs_exposure": 0.10123063900227296,
+        "incremental_vs_anchor": 0.014187774985582324,
+        "incremental_vs_scheduled": -0.004315216948485023,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0005798605636695629,
+            "incremental_vs_anchor": 0.0005798605636695629
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": -0.001025901904683879,
+            "incremental_vs_anchor": -0.001025901904683879
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        },
+        "early_events": 2,
+        "confirmed": 1
+      },
+      "48h-90d-cash-raw": {
+        "days": 30,
+        "cagr": 0.18697120561870406,
+        "alpha": -0.10722731346371006,
+        "beta": -0.09062721190379011,
+        "max_dd": 0.011792053468099306,
+        "sharpe": 3.6267859784702496,
+        "sortino": 7.069410057903335,
+        "calmar": 15.855695203936426,
+        "dd_aware_cagr": 0.1847664311650533,
+        "hac7": -0.7365711245727521,
+        "hac30": -1.03871209563088,
+        "positive_days": 0.43333333333333335,
+        "annual_return": 0.17257555234279004,
+        "treynor": -1.9042354798026482,
+        "total_return": 0.014187774985582324,
+        "positive_weeks": 0.6,
+        "fees": 0.005814978391456936,
+        "funding_paid": -0.0004829040641801643,
+        "gross_price_pnl": 0.019519849312858783,
+        "turnover": 0.728871051598688,
+        "changes": 5,
+        "intrahour_dd_upper": 0.01501104278755283,
+        "mean_abs_exposure": 0.10123063900227296,
+        "incremental_vs_anchor": 0.014187774985582324,
+        "incremental_vs_scheduled": -0.004315216948485023,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0005798605636695629,
+            "incremental_vs_anchor": 0.0005798605636695629
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": -0.001025901904683879,
+            "incremental_vs_anchor": -0.001025901904683879
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        },
+        "early_events": 2,
+        "confirmed": 1
+      },
+      "48h-90d-cash-scheduled": {
+        "days": 30,
+        "cagr": 0.24989854031743075,
+        "alpha": -0.061115158657036414,
+        "beta": -0.09243004729589345,
+        "max_dd": 0.007916161174173597,
+        "sharpe": 4.727980746574778,
+        "sortino": 9.5666063552779,
+        "calmar": 31.5681470878489,
+        "dd_aware_cagr": 0.24792030319508726,
+        "hac7": -0.5757150084643597,
+        "hac30": -0.8999339632898931,
+        "positive_days": 0.4666666666666667,
+        "annual_return": 0.22425378933042514,
+        "treynor": -2.4262000928391654,
+        "total_return": 0.018502991934067348,
+        "positive_weeks": 0.6,
+        "fees": 0.0038121054526506805,
+        "funding_paid": -0.0004897885398886286,
+        "gross_price_pnl": 0.02182530884682886,
+        "turnover": 0.47622964042986965,
+        "changes": 3,
+        "intrahour_dd_upper": 0.015063180245153407,
+        "mean_abs_exposure": 0.10146454240466861,
+        "incremental_vs_anchor": 0.018502991934067348,
+        "incremental_vs_scheduled": 0.018502991934067348,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0006063648319578738,
+            "incremental_vs_anchor": 0.0006063648319578738
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": 0.0007268015031551833,
+            "incremental_vs_anchor": 0.0007268015031551833
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        }
+      },
+      "cash": {
+        "days": 30,
+        "cagr": 0.0,
+        "alpha": 0.0,
+        "beta": 0.0,
+        "max_dd": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "calmar": null,
+        "dd_aware_cagr": 0.0,
+        "hac7": null,
+        "hac30": null,
+        "positive_days": 0.0,
+        "annual_return": 0.0,
+        "treynor": null,
+        "total_return": 0.0,
+        "positive_weeks": 0.0,
+        "fees": 0.0,
+        "funding_paid": 0.0,
+        "gross_price_pnl": 0.0,
+        "turnover": 0.0,
+        "changes": 0,
+        "intrahour_dd_upper": 0.0,
+        "mean_abs_exposure": 0.0,
+        "incremental_vs_anchor": 0.0,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": 0.0,
+            "incremental_vs_anchor": 0.0
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        }
+      },
+      "core": {
+        "days": 30,
+        "cagr": 0.9272680486536549,
+        "alpha": -0.03270881837006932,
+        "beta": -0.22494306407105144,
+        "max_dd": 0.011695476714169706,
+        "sharpe": 6.548507562883315,
+        "sortino": 14.675718125580081,
+        "calmar": 79.28433114062116,
+        "dd_aware_cagr": 0.9164232067828325,
+        "hac7": -0.7856222972370368,
+        "hac30": -1.3656399274132944,
+        "positive_days": 0.5333333333333333,
+        "annual_return": 0.6617814196965303,
+        "treynor": -2.941995221899784,
+        "total_return": 0.055406830086851766,
+        "positive_weeks": 0.8,
+        "fees": 0.0035372755815723414,
+        "funding_paid": -0.0011035533649671183,
+        "gross_price_pnl": 0.05784055230345723,
+        "turnover": 0.4318066316525023,
+        "changes": 1,
+        "intrahour_dd_upper": 0.028422658089066966,
+        "mean_abs_exposure": 0.21259185619662813,
+        "incremental_vs_anchor": 0.0,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0012475669492236971,
+            "incremental_vs_anchor": 0.0
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": 0.009730559410725648,
+            "incremental_vs_anchor": 0.0
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        }
+      },
+      "noon": {
+        "days": 30,
+        "cagr": 0.9272680486536549,
+        "alpha": -0.03270881837006932,
+        "beta": -0.22494306407105144,
+        "max_dd": 0.011695476714169706,
+        "sharpe": 6.548507562883315,
+        "sortino": 14.675718125580081,
+        "calmar": 79.28433114062116,
+        "dd_aware_cagr": 0.9164232067828325,
+        "hac7": -0.7856222972370368,
+        "hac30": -1.3656399274132944,
+        "positive_days": 0.5333333333333333,
+        "annual_return": 0.6617814196965303,
+        "treynor": -2.941995221899784,
+        "total_return": 0.055406830086851766,
+        "positive_weeks": 0.8,
+        "fees": 0.0035372755815723414,
+        "funding_paid": -0.0011035533649671183,
+        "gross_price_pnl": 0.05784055230345723,
+        "turnover": 0.4318066316525023,
+        "changes": 1,
+        "intrahour_dd_upper": 0.028422658089066966,
+        "mean_abs_exposure": 0.21259185619662813,
+        "incremental_vs_anchor": 0.0,
+        "incremental_vs_scheduled": 0.0,
+        "regimes": {
+          "-1": {
+            "days": 28,
+            "mean_daily_return": 0.0012475669492236971,
+            "incremental_vs_anchor": 0.0
+          },
+          "0": {
+            "days": 2,
+            "mean_daily_return": 0.009730559410725648,
+            "incremental_vs_anchor": 0.0
+          },
+          "1": {
+            "days": 0,
+            "mean_daily_return": null,
+            "incremental_vs_anchor": null
+          }
+        }
+      }
+    }
+  },
+  "leaders": {
+    "dev": [
+      "120h-90d-cash-scheduled",
+      "120h-90d-cash-payoff",
+      "120h-90d-cash-joint",
+      "48h-90d-cash-margin",
+      "48h-90d-cash-joint"
+    ],
+    "validation": [
+      "12h-90d-cash-raw",
+      "12h-90d-cash-margin",
+      "12h-90d-core-raw",
+      "12h-90d-cash-scheduled",
+      "12h-90d-cash-payoff"
+    ],
+    "recent": [
+      "120h-90d-cash-margin",
+      "120h-90d-cash-scheduled",
+      "48h-90d-cash-margin",
+      "120h-90d-cash-raw",
+      "120h-90d-cash-joint"
+    ],
+    "november": [
+      "120h-30d-core-payoff",
+      "120h-30d-core-joint",
+      "120h-30d-core-scheduled",
+      "120h-90d-cash-margin",
+      "120h-90d-core-margin"
+    ]
+  }
+}
