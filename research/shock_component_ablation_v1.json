@@ -1,0 +1,74 @@
+{
+  "source_blob": "19c3b8da879f5a206560a38c51d80b520a6831c0",
+  "note": "Descriptive matched comparisons, each arm >=10 trades every period; correlated trial pairs, not independent inference.",
+  "effects": {
+    "delay": {
+      "pairs": 108,
+      "byPeriod": {
+        "dev": {
+          "gross_delta": 0.0001888945314396533,
+          "net_delta": 0.00004633269342768822
+        },
+        "validation": {
+          "gross_delta": 0.001616961664166691,
+          "net_delta": 0.0004016670282823564
+        },
+        "recent": {
+          "gross_delta": -0.0002877870394157132,
+          "net_delta": -0.00007277036979471556
+        }
+      }
+    },
+    "flow": {
+      "pairs": 80,
+      "byPeriod": {
+        "dev": {
+          "gross_delta": 0.000060737291445764635,
+          "net_delta": 0.00001613759501752261
+        },
+        "validation": {
+          "gross_delta": -0.0005708383557817976,
+          "net_delta": -0.00013752443135171951
+        },
+        "recent": {
+          "gross_delta": -0.00021633134847673868,
+          "net_delta": -0.000053569664816644534
+        }
+      }
+    },
+    "management": {
+      "pairs": 107,
+      "byPeriod": {
+        "dev": {
+          "gross_delta": 0.0005411746462140644,
+          "net_delta": 0.00013620702446651449
+        },
+        "validation": {
+          "gross_delta": -0.0004802184250784792,
+          "net_delta": -0.00011645303661123984
+        },
+        "recent": {
+          "gross_delta": -0.00023140915401671441,
+          "net_delta": -0.00005459548651724826
+        }
+      }
+    },
+    "trend": {
+      "pairs": 96,
+      "byPeriod": {
+        "dev": {
+          "gross_delta": -0.0008512846946088343,
+          "net_delta": -0.00022973870584924058
+        },
+        "validation": {
+          "gross_delta": 0.001308206257431204,
+          "net_delta": 0.0003207142336676808
+        },
+        "recent": {
+          "gross_delta": -0.0009080137760266441,
+          "net_delta": -0.0002252808295150196
+        }
+      }
+    }
+  }
+}
