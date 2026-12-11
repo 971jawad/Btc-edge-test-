@@ -2,12 +2,12 @@
 Only public market data. Every completed candle is published immediately.
 Runs exclusively on an ephemeral GitHub Actions checkout, never on user files.
 """
-import argparse, datetime as dt, hashlib, json, os, pathlib, subprocess, time
+import argparse, datetime as dt, hashlib, json, os, pathlib, subprocess, tempfile, time
 import websocket
 from cao50_capture import URL, valid, iso
 ROOT=pathlib.Path(__file__).resolve().parent
-def run_git(*args,check=True):
-    p=subprocess.run(['git',*args],cwd=ROOT,text=True,capture_output=True,timeout=35)
+def run_git(*args,check=True,stdin=None,env=None):
+    p=subprocess.run(['git',*args],cwd=ROOT,text=True,input=stdin,env=env,capture_output=True,timeout=35)
     if check and p.returncode: raise RuntimeError('git '+args[0]+': '+p.stderr[-600:])
     return p
 def make_record(raw,received,started):
@@ -28,18 +28,22 @@ def publish(r):
     for attempt in range(5):
         try:
             run_git('fetch','origin','main')
-            existing=run_git('show','origin/main:'+rel,check=False)
+            head=run_git('rev-parse','origin/main').stdout.strip()
+            existing=run_git('show',head+':'+rel,check=False)
             if existing.returncode==0:
                 if not equivalent(json.loads(existing.stdout),r):raise ValueError('conflicting final candle; never overwrite')
                 return 'already_present'
-            # Only the temporary Actions checkout is switched; original evidence is retained in runner temp.
-            run_git('checkout','--detach','origin/main')
-            path=ROOT/rel; path.parent.mkdir(exist_ok=True)
-            if path.exists():raise ValueError('untracked local evidence conflict')
-            with path.open('x') as f:json.dump(r,f,sort_keys=True);f.write('\n')
-            run_git('add','--',rel)
-            run_git('commit','-m','CAO50: append verified final Binance kline '+iso(r['open_ts']))
-            p=run_git('push','origin','HEAD:main',check=False)
+            # A private temporary index builds exactly one new path on the current remote tree.
+            # No checkout reset, no staged-file leakage, no force push.
+            body=json.dumps(r,sort_keys=True)+'\n'
+            blob=run_git('hash-object','-w','--stdin',stdin=body).stdout.strip()
+            with tempfile.TemporaryDirectory(prefix='cao50-index-') as d:
+                env=dict(os.environ,GIT_INDEX_FILE=str(pathlib.Path(d)/'index'))
+                run_git('read-tree',head,env=env)
+                run_git('update-index','--add','--cacheinfo','100644,'+blob+','+rel,env=env)
+                tree=run_git('write-tree',env=env).stdout.strip()
+            commit=run_git('commit-tree',tree,'-p',head,'-m','CAO50: append verified final Binance kline '+iso(r['open_ts'])).stdout.strip()
+            p=run_git('push','origin',commit+':refs/heads/main',check=False)
             if p.returncode==0:return 'published'
             print('Publication contention; retry against current remote head',flush=True)
         except ValueError:raise
