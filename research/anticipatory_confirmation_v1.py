@@ -68,11 +68,15 @@ def main():
         v=.5*(np.r_[1.,np.cumprod(1+a)]+np.r_[1.,np.cumprod(1+c)])
         return v[1:]/v[:-1]-1
     spot=acquire();bb=b[:np.searchsorted(t,stamp('2026-12-01'))];present=np.array([int(k) in spot for k in bb[:,0]]);sp=np.array([spot.get(int(k),(1.,1.,1.,1.,0.,0.)) for k in bb[:,0]])
-    R={};events_all={k:[] for k in ('base','vol')};raw={k:[] for k in ('base','vol')};benchmark=[]
+    R={};coverage={};events_all={k:[] for k in ('base','vol')};raw={k:[] for k in ('base','vol')};benchmark=[]
     for p,(s,e) in W.items():
         assert e>s and e<len(t)
         x=np.prod((o[s+1:e+1]/o[s:e]).reshape(-1,24),1)-1
-        ev=sorted(k for k in rates if t[s]<=k<t[e]);assert ev and ev[0]-t[s]<=86400 and t[e]-ev[-1]<=86400 and max(np.diff(ev))<=86400
+        ev=sorted(k for k in rates if t[s]<=k<t[e]);covered=bool(ev and ev[0]-t[s]<=86400 and t[e]-ev[-1]<=86400 and (len(ev)<2 or max(np.diff(ev))<=86400))
+        coverage[p]={'funding_events':len(ev),'coverage_pass':covered}
+        if not covered and p=='december_observed':
+            print('December skipped: missing complete funding archive',flush=True);continue
+        assert covered
         R[p]={}
         for fee in (.004,.008,.012,.016):
             z=str(round(fee*10000))+'bp';R[p][z]={}
@@ -104,6 +108,6 @@ def main():
         vals=np.array([a['terminal_log_wealth_influence'] for a in events])
         positive=int((vals>0).sum());negative=int((vals<0).sum());n=positive+negative
         pooled[k]={**compare(y,base,x),'events':len(events),'positive_influence':positive,'negative_influence':negative,'confirmed':sum(a['confirmed'] for a in events),'event_sign_p_descriptive':float(binomtest(positive,n,.5,alternative='greater').pvalue) if n else None,'sum_log_influence':float(vals.sum()),'largest_log_influence':float(vals.max()) if len(vals) else None,'pooled_log_wealth_advantage':float(np.log1p(y).sum()-np.log1p(base).sum()),'without_largest_log_influence':float(np.log1p(y).sum()-np.log1p(base).sum()-vals.max()) if len(vals) else None,'event_details':events}
-    out={'note':'Fixed noon rule (0.3% trend and 0.10 asymmetry margin), same original structural baseline, 0/1/2/4h fixed delays without signal recomputation, half and full exposure; 40/80/120/160bp per side, actual archived funding traded-open proxy. Historical windows independently reset; pooled series concatenates three nonoverlapping windows, not continuous holdings. 999 paired block resamples, paired HAC on incremental mean, 1404 historical trial floor not complete. Leave-one-event-out influences include persistent later sizing effects; sign test descriptive because events not independent. Carry exact archived spot paired sleeve, 50/50 initial split, original last-hour-open liquidation, retrospective gaps, no real collateral/fills. December1–9 archive observations previously accessible, not prospective; not enough duration for inference, no carry there. No tuning, no new frozen edits or deployment.','results':R,'pooled':pooled}
+    out={'note':'Fixed noon rule (0.3% trend and 0.10 asymmetry margin), same original structural baseline, 0/1/2/4h fixed delays without signal recomputation, half and full exposure; 40/80/120/160bp per side, actual archived funding traded-open proxy. Historical windows independently reset; pooled series concatenates three nonoverlapping windows, not continuous holdings. 999 paired block resamples, paired HAC on incremental mean, 1404 historical trial floor not complete. Leave-one-event-out influences include persistent later sizing effects; sign test descriptive because events not independent. Carry exact archived spot paired sleeve, 50/50 initial split, original last-hour-open liquidation, retrospective gaps, no real collateral/fills. December1–9 evaluation only if funding coverage passes; otherwise explicitly skipped. Not prospective, no carry there. No tuning, no new frozen edits or deployment.','results':R,'pooled':pooled,'coverage':coverage}
     (ROOT/'anticipatory_confirmation_v1.json').write_text(json.dumps(out,indent=2,allow_nan=False,default=lambda v:v.item() if isinstance(v,np.generic) else str(v))+'\n')
 if __name__=='__main__':main()
