@@ -74,6 +74,7 @@ jobs:
           for file in cao50.html cao50-summary.json cao50-ledger.jsonl; do
             if [ -f "$file" ]; then cp "$file" site/; fi
           done
+          if [ -d live-transition ]; then cp -r live-transition site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
