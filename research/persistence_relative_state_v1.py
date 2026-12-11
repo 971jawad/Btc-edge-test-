@@ -60,7 +60,7 @@ def directional(b,rate,p,reg,s,e,cadence,policy,fee,side):
         target=None
         if i==e-1:target=0.
         elif t[i]%(cadence*H)==0:
-            pred=p[i];d=np.sign(pred)
+            pred=p[i];raw_pred=pred;d=np.sign(pred)
             if (side=='long' and d<0) or (side=='short' and d>0):pred=0.
             # Matched naive forecast exposure: same sign, threshold and nominal size in all policies.
             base=.25*np.sign(pred) if abs(pred)>.001 else 0.
@@ -70,14 +70,14 @@ def directional(b,rate,p,reg,s,e,cadence,policy,fee,side):
             elif policy=='netted':target=base if base!=last else None
             elif policy=='hysteresis':
                 # Stay in direction through weak/zero forecasts; exit only on opposite evidence.
-                target=base if base and base!=last else None
+                target=base if base and base!=last else (0. if last*raw_pred<-.001*abs(last) else None)
             elif policy=='incremental':
                 # Target tiers; no adjustment for less than 12.5pp drift; weak signal retains.
-                if abs(pred)>.003:desired=.5*np.sign(pred)
-                elif abs(pred)>.001:desired=.25*np.sign(pred)
-                elif abs(pred)>.00025:desired=.125*np.sign(pred)
+                if abs(pred)>.003:desired=.25*np.sign(pred)
+                elif abs(pred)>.001:desired=.125*np.sign(pred)
+                elif abs(pred)>.00025:desired=.0625*np.sign(pred)
                 else:desired=0.
-                if abs(desired-w)>=.125-1e-10:target=desired
+                if abs(desired-w)>=.0625-1e-10 or (desired==0 and q!=0) or desired*w<0:target=desired
             if policy!='roundtrip' and target==last and policy!='incremental':target=None
         if target is not None:
             eq=cash+q*o[i];qnew=target*eq/o[i];delta=qnew-q
@@ -117,7 +117,7 @@ def pair(b,sp,present,rate,bas,carry,good,s,e,mode,threshold,policy,fee):
             elif q and exit_:qnew=0.
         if qnew!=q:
             delta=qnew-q;cost=abs(delta)*(p[i]+f[i])*fee
-            cash-=delta*(p[i]-f[i])+cost;turn+=abs(delta)*(p[i]+f[i])/pre;changes+=1;entries+=q==0 and qnew>0;q=qnew
+            cash-=delta*(p[i]-f[i])+cost;turn+=abs(delta)*(p[i]+f[i])/pre;changes+=1;entries+=int(q==0 and qnew>0);q=qnew
         # Worst unaligned leg extrema bound, intentionally conservative.
         upper=cash+q*(sp[i,1]-b[i,3]);lower=cash+q*(sp[i,2]-b[i,2]);peak=max(peak,pre,upper);bound=max(bound,1-lower/peak)
         if q:
@@ -169,7 +169,7 @@ def main():
         pairs=[(k,k.replace('-'+a+'-','-'+z+'-',1) if '-'+a+'-' in k else k[:-len(a)]+z) for k in results if '-'+a+'-' in k or k.endswith('-'+a)]
         pairs=[(k,v) for k,v in pairs if v in results]
         effects[label]={p:{'pairs':len(pairs),'alpha_delta':float(np.mean([results[v]['80bp'][p]['alpha']-results[k]['80bp'][p]['alpha'] for k,v in pairs])),'turnover_delta':float(np.mean([results[v]['80bp'][p]['turnover']-results[k]['80bp'][p]['turnover'] for k,v in pairs])),'active_fraction_delta':float(np.mean([results[v]['80bp'][p]['active_fraction']-results[k]['80bp'][p]['active_fraction'] for k,v in pairs])),'gross_alpha_delta':float(np.mean([results[v]['0bp'][p]['alpha']-results[k]['0bp'][p]['alpha'] for k,v in pairs]))} for p in W}
-    out={'note':'156 configs. 4/24h linear and nonlinear forecast, separate top/bottom/equal combination; monthly trailing 2y refit, 7d+horizon embargo. Roundtrip control vs netted, hysteresis and incremental exposure; can carry overnight. Fixed entry threshold 10bp, not proof of edge; incremental max 50% vs 25% in other policies, not risk-matched. Pair uses long spot and equal BTC-unit short perp; 25% max entry leg notional each, charges both legs, realized funding at traded open proxy. Historical missing spot days excluded with pre-gap flatten, uses availability known retrospectively; report missing days. 0/40/80bp per side per instrument. Hourly OHLC not actual simultaneous fills, no liquidation/margin model, not untouched OOS, within-batch multiplicity only. No deployment.','count':N,'hours':len(t),'missing_spot_hours':int((~present).sum()),'effects':effects,'passes':passes,'shortlist':shortlist,'bootstrap':ci,'reality':rc,'results':results}
+    out={'note':'156 configs. 4/24h linear and nonlinear forecast, separate top/bottom/equal combination; monthly trailing 2y refit, 7d+horizon embargo. Roundtrip control vs netted, hysteresis and incremental exposure; can carry overnight. Fixed entry threshold 10bp, not proof of edge; incremental max 25%, same nominal cap as other policies, tiers 6.25/12.5/25%, 6.25pp adjustment band; realized drift and active exposure differ. Pair uses long spot and equal BTC-unit short perp; 25% max entry leg notional each, charges both legs, realized funding at traded open proxy. Historical missing spot days excluded with pre-gap flatten, uses availability known retrospectively; report missing days. 0/40/80bp per side per instrument. Hourly OHLC not actual simultaneous fills, no liquidation/margin model, not untouched OOS, within-batch multiplicity only. No deployment.','count':N,'hours':len(t),'missing_spot_hours':int((~present).sum()),'effects':effects,'passes':passes,'shortlist':shortlist,'bootstrap':ci,'reality':rc,'results':results}
     (ROOT/'persistence_relative_state_v1.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
     summary={k:v for k,v in out.items() if k!='results'}
     summary['leaders']={family:[{'name':k,'metrics':results[k]['80bp']} for k in sorted([k for k in results if k.startswith(family) and results[k]['80bp']['recent']['entries']>=10],key=lambda k:results[k]['80bp']['recent']['alpha'],reverse=True)[:5]] for family in ('dir-','pair-')}
