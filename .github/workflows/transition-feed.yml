@@ -6,12 +6,16 @@ on:
   push:
     paths:
       - '.github/workflows/transition-feed.yml'
+      - 'transition_feed.py'
 permissions:
   contents: write
+  actions: write
 jobs:
   capture:
     runs-on: ubuntu-latest
     timeout-minutes: 195
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +27,7 @@ jobs:
       - run: |
           git config user.name 'transition-feed-bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python -u cao50_reliable_feed.py --hours 3
+          python -u transition_feed.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
