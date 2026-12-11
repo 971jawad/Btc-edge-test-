@@ -36,9 +36,12 @@ def acquire():
                 rows[ts]=b
         d=dt.date.fromisoformat(month+'-01');e=(d.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
         start=stamp(d.isoformat());end=stamp(e.isoformat())
-        if set(rows)!=set(range(start,end,H)):raise ValueError('spot gap '+month)
+        expected=set(range(start,end,H))
+        if not set(rows)<=expected:raise ValueError('out-of-window spot bar '+month)
+        missing=len(expected-set(rows))
+        if missing:print('spot gap',month,missing,flush=True)
         if not p.exists():p.write_bytes(raw)
-        if not meta.exists():meta.write_text(json.dumps({'url':url,'sha256':digest,'rows':len(rows)})+'\n')
+        if not meta.exists():meta.write_text(json.dumps({'url':url,'sha256':digest,'rows':len(rows),'missing_hours':missing})+'\n')
         return rows
     with cf.ThreadPoolExecutor(max_workers=8) as pool:
         allrows=list(pool.map(job,months))
@@ -48,8 +51,10 @@ def roll(x,n):
 def lag(x,k):
     y=np.zeros_like(x);y[k:]=x[:-k];return y
 def main():
-    spot=acquire();fut=ir.load();rates,_=funding();b=np.array([r for r in fut if r[0] in spot]);t=b[:,0].astype('int64');assert np.all(np.diff(t)==H)
-    sp=np.array([spot[int(x)] for x in t]);p=sp[:,3];f=b[:,4];basis=np.log(f/p)
+    spot=acquire();fut=ir.load();rates,_=funding();b=np.array([r for r in fut if stamp('2020-01-01')<=r[0]<stamp('2026-12-01')]);t=b[:,0].astype('int64');assert np.all(np.diff(t)==H)
+    present=np.array([int(x) in spot for x in t]);sp=np.array([spot.get(int(x),(1.,1.,1.,1.,0.,0.)) for x in t]);p=sp[:,3];f=b[:,4];basis=np.log(f/p)
+    # Placeholders are never eligible signal inputs. Require every hour in 90-day feature window.
+    valid=lag(roll(present.astype(float),2161),1)>=1.-1e-12;valid[:2162]=False
     z=(basis-roll(basis,168))/np.maximum(np.sqrt(np.maximum(roll(basis*basis,168)-roll(basis,168)**2,0)),.00015)
     ss=2*sp[:,5]-sp[:,4];fs=2*b[:,6]-b[:,5]
     def flow(x,v,k):return roll(x,k)/np.maximum(roll(v,k),1)
@@ -64,7 +69,7 @@ def main():
     'basis-flow-agree':np.where((abs(z)>1.5)&(np.sign(sf)==-np.sign(z)),-np.sign(z),0),
     'dual-market-impulse':np.where((abs(sf)>.08)&(abs(ff)>.08)&(np.sign(sf)==np.sign(ff))&(np.sign(r4)==np.sign(sf)),np.sign(sf),0),
     'perp-crowd-reversal':np.where((abs(ff)>.08)&(np.sign(ff)==np.sign(r4))&(np.sign(sf)!=np.sign(ff)),-np.sign(ff),0)}
-    raw={k:lag(v,1).astype(int) for k,v in raw.items()};reg=lag(reg,1)
+    raw={k:np.where(valid,lag(v,1),0).astype(int) for k,v in raw.items()};reg=np.where(valid,lag(reg,1),0)
     fr=np.array([rates.get(int(x),0.) for x in t]);o=b[:,1]
     windows={'dev':('2020-05-01','2022-12-25'),'validation':('2023-01-08','2024-12-25'),'recent':('2025-01-08','2026-11-30')}
     W={k:(np.searchsorted(t,stamp(l)),np.searchsorted(t,stamp(e))) for k,(l,e) in windows.items()}
@@ -105,6 +110,6 @@ def main():
         rc[p]=reality(np.array([v[p] for v in vectors.values()]),x)
         for k in shortlist:ci.setdefault(k,{})[p]=boot(vectors[k][p],x)
     passes=[k for k in shortlist if all(results[k]['80bp'][p]['entries']>=20 and results[k]['80bp'][p]['alpha']>0 and results[k]['80bp'][p]['cagr']>0 and results[k]['80bp'][p]['batch_bonferroni_p'] is not None and results[k]['80bp'][p]['batch_bonferroni_p']<.05 and ci[k][p]['30'][0]>0 for p in ('validation','recent'))]
-    out={'note':'36 cross-market hypotheses, checksum-verified Binance spot/futures hourly aligned by UTC. 4h entry grid, 4/12/24h holds, 25% long or short, independent windows, 0/40/80bp per side plus archived funding. No fees on informational spot feed; trades hypothetical perpetual next opens. No real fills or untouched holdout. Batch-only multiplicity.','source_hours':len(t),'spot_archives':83,'count':n,'windows':windows,'shortlist':shortlist,'within_batch_reality':rc,'bootstrap':ci,'passes':passes,'results':results}
+    out={'note':'36 cross-market hypotheses, checksum-verified Binance spot/futures hourly aligned by UTC. 4h entry grid, 4/12/24h holds, 25% long or short, independent windows, 0/40/80bp per side plus archived funding. No fees on informational spot feed; trades hypothetical perpetual next opens. No real fills or untouched holdout. Batch-only multiplicity.','source_hours':len(t),'missing_spot_hours':int((~present).sum()),'excluded_feature_hours':int((~valid).sum()),'spot_archives':83,'count':n,'windows':windows,'shortlist':shortlist,'within_batch_reality':rc,'bootstrap':ci,'passes':passes,'results':results}
     (ROOT/'cross_market_intraday_v1.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n');print(json.dumps({k:v for k,v in out.items() if k!='results'},indent=2))
 if __name__=='__main__':main()
