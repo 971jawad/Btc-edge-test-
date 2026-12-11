@@ -1,0 +1,919 @@
+{
+  "note": "576 fixed session/candle candidates. Official USD-M 5m archives, 15m derived, 25% notional, intraday flat, next-open proxy, adverse stop-first, actual funding rates with traded open mark proxy. 80bp per side throughout; 0/40bp diagnostics on dev shortlist and fixed controls. Missing days and 30-day feature windows excluded; missing benchmark day set zero. Daily close/open benchmark (intraday only, no overnight gaps). Adaptive monthly choices use past 365 days, 7-day embargo, prior day regime, heuristic t threshold; equal sleeves rebalanced daily, no overnight exposure. Reused history, no true untouched holdout, full project multiplicity, actual fills or Kelly. No deployment.",
+  "bars": 727488,
+  "missing_bars": 0,
+  "invalid_days": 0,
+  "count": 576,
+  "windows": {
+    "dev": [
+      121,
+      1089
+    ],
+    "validation": [
+      1103,
+      1820
+    ],
+    "recent": [
+      1834,
+      2526
+    ]
+  },
+  "shortlist": [],
+  "bootstrap": {},
+  "reality": {
+    "dev": {
+      "7": 1.0,
+      "30": 1.0
+    },
+    "validation": {
+      "7": 1.0,
+      "30": 1.0
+    },
+    "recent": {
+      "7": 1.0,
+      "30": 1.0
+    }
+  },
+  "passes": [],
+  "adaptive": {
+    "bottom": {
+      "validation": {
+        "days": 717,
+        "cagr": 0.0,
+        "alpha": 0.0,
+        "beta": 0.0,
+        "max_dd": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "calmar": null,
+        "dd_aware_cagr": 0.0,
+        "hac7": null,
+        "hac30": null,
+        "positive_days": 0.0,
+        "annual_return": 0.0,
+        "treynor": null,
+        "entries": 0,
+        "bootstrap": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "30": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "recent": {
+        "days": 692,
+        "cagr": 0.0,
+        "alpha": 0.0,
+        "beta": 0.0,
+        "max_dd": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "calmar": null,
+        "dd_aware_cagr": 0.0,
+        "hac7": null,
+        "hac30": null,
+        "positive_days": 0.0,
+        "annual_return": 0.0,
+        "treynor": null,
+        "entries": 0,
+        "bootstrap": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "30": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "top": {
+      "validation": {
+        "days": 717,
+        "cagr": 0.0,
+        "alpha": 0.0,
+        "beta": 0.0,
+        "max_dd": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "calmar": null,
+        "dd_aware_cagr": 0.0,
+        "hac7": null,
+        "hac30": null,
+        "positive_days": 0.0,
+        "annual_return": 0.0,
+        "treynor": null,
+        "entries": 0,
+        "bootstrap": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "30": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "recent": {
+        "days": 692,
+        "cagr": 0.0,
+        "alpha": 0.0,
+        "beta": 0.0,
+        "max_dd": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "calmar": null,
+        "dd_aware_cagr": 0.0,
+        "hac7": null,
+        "hac30": null,
+        "positive_days": 0.0,
+        "annual_return": 0.0,
+        "treynor": null,
+        "entries": 0,
+        "bootstrap": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "30": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "equal-sleeves": {
+      "validation": {
+        "days": 717,
+        "cagr": 0.0,
+        "alpha": 0.0,
+        "beta": 0.0,
+        "max_dd": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "calmar": null,
+        "dd_aware_cagr": 0.0,
+        "hac7": null,
+        "hac30": null,
+        "positive_days": 0.0,
+        "annual_return": 0.0,
+        "treynor": null,
+        "entries": 0,
+        "bootstrap": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "30": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "recent": {
+        "days": 692,
+        "cagr": 0.0,
+        "alpha": 0.0,
+        "beta": 0.0,
+        "max_dd": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "calmar": null,
+        "dd_aware_cagr": 0.0,
+        "hac7": null,
+        "hac30": null,
+        "positive_days": 0.0,
+        "annual_return": 0.0,
+        "treynor": null,
+        "entries": 0,
+        "bootstrap": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "30": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "shortlist_metrics": {},
+  "recent_active_leaders": [
+    {
+      "name": "15m-compression-break-8h-short-trend",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.07579530230215392,
+          "alpha": -0.07691656575102702,
+          "beta": -0.003010208655997092,
+          "max_dd": 0.18863678215505753,
+          "sharpe": -2.765145685971114,
+          "sortino": -2.7501786168995186,
+          "calmar": -0.40180553037557093,
+          "dd_aware_cagr": -0.061497520373405785,
+          "hac7": -4.220401835529742,
+          "hac30": -3.7463391995555693,
+          "positive_days": 0.002066115702479339,
+          "annual_return": -0.0784071336188082,
+          "treynor": 26.04707599342042,
+          "entries": 34,
+          "long_entries": 0,
+          "short_entries": 34,
+          "mean_gross_notional": -0.008442294625380882,
+          "mean_net_account": -0.006120400853967399,
+          "win_rate": 0.058823529411764705,
+          "intraday_dd_envelope": 0.18908031542118942,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.04982350430535509,
+          "alpha": -0.04988366202861813,
+          "beta": -0.001032024819351749,
+          "max_dd": 0.09551972799925645,
+          "sharpe": -2.765244937593772,
+          "sortino": -2.801975674789366,
+          "calmar": -0.5216043360774952,
+          "dd_aware_cagr": -0.04506437672613779,
+          "hac7": -3.967337886155221,
+          "hac30": -3.6290304146152756,
+          "positive_days": 0.005578800557880056,
+          "annual_return": -0.05093362054508276,
+          "treynor": 49.35309654381757,
+          "entries": 28,
+          "long_entries": 0,
+          "short_entries": 28,
+          "mean_gross_notional": 0.001638711785297358,
+          "mean_net_account": -0.0035736445367074245,
+          "win_rate": 0.14285714285714285,
+          "intraday_dd_envelope": 0.09611217978949671,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.05099263989375924,
+          "alpha": -0.052724603936857795,
+          "beta": -0.003990634915418505,
+          "max_dd": 0.09586978011462644,
+          "sharpe": -2.270274472107144,
+          "sortino": -2.4342424415004227,
+          "calmar": -0.5318948247590641,
+          "dd_aware_cagr": -0.04610398671968021,
+          "hac7": -3.20155408029367,
+          "hac30": -3.398588607359028,
+          "positive_days": 0.010115606936416185,
+          "annual_return": -0.052070792881216334,
+          "treynor": 13.048247706156197,
+          "entries": 34,
+          "long_entries": 0,
+          "short_entries": 34,
+          "mean_gross_notional": 0.004307518066432409,
+          "mean_net_account": -0.002904970564238478,
+          "win_rate": 0.20588235294117646,
+          "intraday_dd_envelope": 0.10091645469267307,
+          "batch_bonferroni_p": 1.0
+        }
+      }
+    },
+    {
+      "name": "15m-compression-break-asym-short-trend",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.05940999584620765,
+          "alpha": -0.05985527246049108,
+          "beta": -0.0023304331420615255,
+          "max_dd": 0.14992685816014995,
+          "sharpe": -2.8293273241950017,
+          "sortino": -2.879698560090995,
+          "calmar": -0.39625986014291487,
+          "dd_aware_cagr": -0.05050284182567818,
+          "hac7": -4.123497901410167,
+          "hac30": -3.7384188630280364,
+          "positive_days": 0.0030991735537190084,
+          "annual_return": -0.06100923524398412,
+          "treynor": 26.179354448252788,
+          "entries": 34,
+          "long_entries": 0,
+          "short_entries": 34,
+          "mean_gross_notional": -0.0030412436704117694,
+          "mean_net_account": -0.0047602697474953,
+          "win_rate": 0.08823529411764706,
+          "intraday_dd_envelope": 0.15039155228080858,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.0479614256304024,
+          "alpha": -0.0473662028227328,
+          "beta": -0.0015728556343515402,
+          "max_dd": 0.09203451503421167,
+          "sharpe": -2.584975215917652,
+          "sortino": -2.6969696933695895,
+          "calmar": -0.5211243370226253,
+          "dd_aware_cagr": -0.043547319082158906,
+          "hac7": -3.741503798215926,
+          "hac30": -3.517742099185585,
+          "positive_days": 0.005578800557880056,
+          "annual_return": -0.04896639027703656,
+          "treynor": 31.132158099954616,
+          "entries": 28,
+          "long_entries": 0,
+          "short_entries": 28,
+          "mean_gross_notional": 0.0022035813222778533,
+          "mean_net_account": -0.0034355619250843587,
+          "win_rate": 0.14285714285714285,
+          "intraday_dd_envelope": 0.09262924970526698,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.0524660279466006,
+          "alpha": -0.0539215856318218,
+          "beta": -0.0016470619201735712,
+          "max_dd": 0.09852921660095848,
+          "sharpe": -2.470147832266506,
+          "sortino": -2.6167119248851773,
+          "calmar": -0.5324920846482222,
+          "dd_aware_cagr": -0.04729659131485805,
+          "hac7": -3.394373960190312,
+          "hac30": -3.525755831791475,
+          "positive_days": 0.010115606936416185,
+          "annual_return": -0.05365173701986914,
+          "treynor": 32.57420766197739,
+          "entries": 34,
+          "long_entries": 0,
+          "short_entries": 34,
+          "mean_gross_notional": 0.003968869372392655,
+          "mean_net_account": -0.002993198947407665,
+          "win_rate": 0.20588235294117646,
+          "intraday_dd_envelope": 0.10322839881938739,
+          "batch_bonferroni_p": 1.0
+        }
+      }
+    },
+    {
+      "name": "15m-compression-break-4h-short-trend",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.06662810303718258,
+          "alpha": -0.06772826884970726,
+          "beta": -0.001862982419113039,
+          "max_dd": 0.16711799692131357,
+          "sharpe": -2.8398977385566604,
+          "sortino": -2.851372221116839,
+          "calmar": -0.3986889758411477,
+          "dd_aware_cagr": -0.05549334791894174,
+          "hac7": -4.31041038986716,
+          "hac30": -3.841563519052357,
+          "positive_days": 0.0010330578512396695,
+          "annual_return": -0.06865076361651981,
+          "treynor": 36.849925641920045,
+          "entries": 34,
+          "long_entries": 0,
+          "short_entries": 34,
+          "mean_gross_notional": -0.005398423228157554,
+          "mean_net_account": -0.005357996130588547,
+          "win_rate": 0.029411764705882353,
+          "intraday_dd_envelope": 0.16757329347284966,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.049040420232247306,
+          "alpha": -0.049190007584569394,
+          "beta": -0.0008667115125799676,
+          "max_dd": 0.09405484800159658,
+          "sharpe": -2.458074652145525,
+          "sortino": -2.5535456295945416,
+          "calmar": -0.521402365473121,
+          "dd_aware_cagr": -0.044427930961368864,
+          "hac7": -3.4515859191485356,
+          "hac30": -3.3238319023483878,
+          "positive_days": 0.005578800557880056,
+          "annual_return": -0.050071780112601126,
+          "treynor": 57.77214146325445,
+          "entries": 28,
+          "long_entries": 0,
+          "short_entries": 28,
+          "mean_gross_notional": 0.0018992178372542468,
+          "mean_net_account": -0.003514284068389131,
+          "win_rate": 0.14285714285714285,
+          "intraday_dd_envelope": 0.09612641056953897,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.053684714134333844,
+          "alpha": -0.055011751721519765,
+          "beta": -0.00034336847906863566,
+          "max_dd": 0.09932811147387766,
+          "sharpe": -2.6259045287288454,
+          "sortino": -2.7669567770600203,
+          "calmar": -0.5404785547387801,
+          "dd_aware_cagr": -0.04835231286435548,
+          "hac7": -3.6764098618564214,
+          "hac30": -3.632562261514335,
+          "positive_days": 0.008670520231213872,
+          "annual_return": -0.0549554954834694,
+          "treynor": 160.04816642614534,
+          "entries": 35,
+          "long_entries": 0,
+          "short_entries": 35,
+          "mean_gross_notional": 0.004030572094772933,
+          "mean_net_account": -0.0029787793332224565,
+          "win_rate": 0.17142857142857143,
+          "intraday_dd_envelope": 0.10232454425143611,
+          "batch_bonferroni_p": 1.0
+        }
+      }
+    },
+    {
+      "name": "15m-compression-break-8h-long-trend",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.08201505892531169,
+          "alpha": -0.08798713983433651,
+          "beta": 0.005994653347887863,
+          "max_dd": 0.20303754790897266,
+          "sharpe": -2.5788875007623386,
+          "sortino": -2.8511406683372407,
+          "calmar": -0.40394035374226106,
+          "dd_aware_cagr": -0.06536292246950651,
+          "hac7": -4.506622628791617,
+          "hac30": -4.250713573984407,
+          "positive_days": 0.01962809917355372,
+          "annual_return": -0.08501876166525284,
+          "treynor": -14.18243169894187,
+          "entries": 76,
+          "long_entries": 76,
+          "short_entries": 0,
+          "mean_gross_notional": 0.00437197336471621,
+          "mean_net_account": -0.002966681589433373,
+          "win_rate": 0.2631578947368421,
+          "intraday_dd_envelope": 0.20589235242566728,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.09269868927945535,
+          "alpha": -0.10121792814106904,
+          "beta": 0.004290391610955083,
+          "max_dd": 0.1739471835408234,
+          "sharpe": -3.369348771739016,
+          "sortino": -3.631230222802764,
+          "calmar": -0.5329128497081992,
+          "dd_aware_cagr": -0.07657401336136817,
+          "hac7": -4.876129273936929,
+          "hac30": -4.566656266743282,
+          "positive_days": 0.012552301255230125,
+          "annual_return": -0.09685298155604381,
+          "treynor": -22.574391882722193,
+          "entries": 63,
+          "long_entries": 63,
+          "short_entries": 0,
+          "mean_gross_notional": 0.004054040997736488,
+          "mean_net_account": -0.0030216981738871353,
+          "win_rate": 0.14285714285714285,
+          "intraday_dd_envelope": 0.17693812480195692,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.05395561487719358,
+          "alpha": -0.05508588800458326,
+          "beta": 0.001211173978632397,
+          "max_dd": 0.09981687465594158,
+          "sharpe": -2.9380490520033433,
+          "sortino": -3.269327987354394,
+          "calmar": -0.5405460255410018,
+          "dd_aware_cagr": -0.048569934030012495,
+          "hac7": -3.7963120182830776,
+          "hac30": -3.6257129206540744,
+          "positive_days": 0.0072254335260115606,
+          "annual_return": -0.055284322327521576,
+          "treynor": -45.64523619467629,
+          "entries": 39,
+          "long_entries": 39,
+          "short_entries": 0,
+          "mean_gross_notional": 0.00534125836593863,
+          "mean_net_account": -0.0026875132455669117,
+          "win_rate": 0.1282051282051282,
+          "intraday_dd_envelope": 0.10810919693667875,
+          "batch_bonferroni_p": 1.0
+        }
+      }
+    },
+    {
+      "name": "15m-compression-break-asym-long-trend",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.09157794868920976,
+          "alpha": -0.09693283439652657,
+          "beta": 0.0025581725436387296,
+          "max_dd": 0.22486631652906353,
+          "sharpe": -3.535071744154727,
+          "sortino": -3.654325459217625,
+          "calmar": -0.40725507538330447,
+          "dd_aware_cagr": -0.07098515269217959,
+          "hac7": -5.30891449536601,
+          "hac30": -4.8867442355622766,
+          "positive_days": 0.01652892561983471,
+          "annual_return": -0.09566610167811809,
+          "treynor": -37.39626629798911,
+          "entries": 76,
+          "long_entries": 76,
+          "short_entries": 0,
+          "mean_gross_notional": 0.0027649696743291714,
+          "mean_net_account": -0.0033382253937756247,
+          "win_rate": 0.2236842105263158,
+          "intraday_dd_envelope": 0.2276429280680501,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.09973726393507742,
+          "alpha": -0.10717428306220786,
+          "beta": 0.0024785763457042796,
+          "max_dd": 0.18648839608642942,
+          "sharpe": -3.703270184195962,
+          "sortino": -3.837304364891461,
+          "calmar": -0.5348175330375701,
+          "dd_aware_cagr": -0.08113742155377596,
+          "hac7": -5.358408743120565,
+          "hac30": -4.952576054929635,
+          "positive_days": 0.01394700139470014,
+          "annual_return": -0.10465263601062373,
+          "treynor": -42.22288177324109,
+          "entries": 63,
+          "long_entries": 63,
+          "short_entries": 0,
+          "mean_gross_notional": 0.0030435721757095815,
+          "mean_net_account": -0.0032644422249655087,
+          "win_rate": 0.15873015873015872,
+          "intraday_dd_envelope": 0.18804383097107125,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.05941968808947562,
+          "alpha": -0.06106830369569699,
+          "beta": 6.085357104726836e-05,
+          "max_dd": 0.11051845658879189,
+          "sharpe": -3.2708567007370224,
+          "sortino": -3.404597217354055,
+          "calmar": -0.5376449321090284,
+          "dd_aware_cagr": -0.052852715870839354,
+          "hac7": -4.2560568124254,
+          "hac30": -3.8816298949094445,
+          "positive_days": 0.0072254335260115606,
+          "annual_return": -0.06107827372261483,
+          "treynor": -1003.6925142021975,
+          "entries": 39,
+          "long_entries": 39,
+          "short_entries": 0,
+          "mean_gross_notional": 0.0041993691640524735,
+          "mean_net_account": -0.002969172140221255,
+          "win_rate": 0.1282051282051282,
+          "intraday_dd_envelope": 0.11546398406203884,
+          "batch_bonferroni_p": 1.0
+        }
+      }
+    }
+  ],
+  "positive_all_periods": [],
+  "gross_controls": {
+    "5m-opening-break-8h-both-none": {
+      "dev": {
+        "gross": -8.69542507996165e-05,
+        "net_normal": -0.002022083577976954,
+        "net_double": -0.004022704329422262,
+        "entries": 2423
+      },
+      "validation": {
+        "gross": -0.0008039892981067879,
+        "net_normal": -0.0022020895246173265,
+        "net_double": -0.004202772402025749,
+        "entries": 1820
+      },
+      "recent": {
+        "gross": -0.0003307361457941094,
+        "net_normal": -0.002082483871808879,
+        "net_double": -0.004082328811189707,
+        "entries": 1769
+      }
+    },
+    "5m-opening-failure-8h-both-none": {
+      "dev": {
+        "gross": 0.0002930928150980392,
+        "net_normal": -0.001927897269321726,
+        "net_double": -0.003928155830972526,
+        "entries": 2370
+      },
+      "validation": {
+        "gross": 0.0002501776586140271,
+        "net_normal": -0.0019384120558013768,
+        "net_double": -0.003939229354459075,
+        "entries": 1754
+      },
+      "recent": {
+        "gross": 0.00041435086210996487,
+        "net_normal": -0.0018966948358298563,
+        "net_double": -0.0038966163474765613,
+        "entries": 1742
+      }
+    },
+    "5m-prior-day-sweep-8h-both-none": {
+      "dev": {
+        "gross": 0.0005277646100411336,
+        "net_normal": -0.001859056167313248,
+        "net_double": -0.0038585936018391137,
+        "entries": 934
+      },
+      "validation": {
+        "gross": 0.00023102933472254506,
+        "net_normal": -0.0019423505997562488,
+        "net_double": -0.003943284822709797,
+        "entries": 651
+      },
+      "recent": {
+        "gross": 0.00013395288810277598,
+        "net_normal": -0.001966052190070217,
+        "net_double": -0.003966304897137616,
+        "entries": 697
+      }
+    },
+    "5m-two-step-reclaim-8h-both-none": {
+      "dev": {
+        "gross": -2.317719405447035e-05,
+        "net_normal": -0.0020078632916146074,
+        "net_double": -0.004008867382920135,
+        "entries": 1403
+      },
+      "validation": {
+        "gross": 0.00024186601725909764,
+        "net_normal": -0.001941282026745431,
+        "net_double": -0.003942452017482407,
+        "entries": 1072
+      },
+      "recent": {
+        "gross": 6.175575475901197e-05,
+        "net_normal": -0.001984579012530241,
+        "net_double": -0.003984744150560816,
+        "entries": 1094
+      }
+    },
+    "5m-absorption-8h-both-none": {
+      "dev": {
+        "gross": -9.2996330265736e-05,
+        "net_normal": -0.002031993687419561,
+        "net_double": -0.004031702510545541,
+        "entries": 1480
+      },
+      "validation": {
+        "gross": 0.0013979078097455567,
+        "net_normal": -0.0016535633240531834,
+        "net_double": -0.003654351837996222,
+        "entries": 1100
+      },
+      "recent": {
+        "gross": 0.00019341219755571903,
+        "net_normal": -0.001952212757131288,
+        "net_double": -0.0039528747042684685,
+        "entries": 1148
+      }
+    },
+    "5m-vwap-reclaim-8h-both-none": {
+      "dev": {
+        "gross": -7.53508282966758e-05,
+        "net_normal": -0.002013659879118314,
+        "net_double": -0.0040133020600709,
+        "entries": 1087
+      },
+      "validation": {
+        "gross": -1.7798148190232757e-05,
+        "net_normal": -0.0020033542844742993,
+        "net_double": -0.0040048200845413705,
+        "entries": 555
+      },
+      "recent": {
+        "gross": -0.00040548714558512816,
+        "net_normal": -0.0021016486890558534,
+        "net_double": -0.004101695484281872,
+        "entries": 485
+      }
+    },
+    "5m-compression-break-8h-both-none": {
+      "dev": {
+        "gross": -0.0003146421248745998,
+        "net_normal": -0.002092060102314617,
+        "net_double": -0.004092307246444022,
+        "entries": 272
+      },
+      "validation": {
+        "gross": -0.0011179981487675183,
+        "net_normal": -0.0022874493398057725,
+        "net_double": -0.004289657926620371,
+        "entries": 240
+      },
+      "recent": {
+        "gross": 5.861360888359232e-05,
+        "net_normal": -0.0019858579947425936,
+        "net_double": -0.003985067433944679,
+        "entries": 293
+      }
+    },
+    "5m-delta-flip-8h-both-none": {
+      "dev": {
+        "gross": 0.0005670861468452209,
+        "net_normal": -0.0018556701289956944,
+        "net_double": -0.003858493111609331,
+        "entries": 265
+      },
+      "validation": {
+        "gross": -0.0009522744302728779,
+        "net_normal": -0.0022392095802552863,
+        "net_double": -0.004240958893393055,
+        "entries": 160
+      },
+      "recent": {
+        "gross": 0.0011791601528442794,
+        "net_normal": -0.001704977450115792,
+        "net_double": -0.0037043709010182945,
+        "entries": 176
+      }
+    },
+    "15m-opening-break-8h-both-none": {
+      "dev": {
+        "gross": -0.00011867446259414333,
+        "net_normal": -0.0020298391008816146,
+        "net_double": -0.004030678146464073,
+        "entries": 2102
+      },
+      "validation": {
+        "gross": -0.0007178982882343542,
+        "net_normal": -0.0021808852611260774,
+        "net_double": -0.004181954432031138,
+        "entries": 1581
+      },
+      "recent": {
+        "gross": -0.0003135744611641206,
+        "net_normal": -0.0020777360550004397,
+        "net_double": -0.004077672775704346,
+        "entries": 1528
+      }
+    },
+    "15m-opening-failure-8h-both-none": {
+      "dev": {
+        "gross": 0.0008055863355050988,
+        "net_normal": -0.001800495244670002,
+        "net_double": -0.0038007357701683947,
+        "entries": 2150
+      },
+      "validation": {
+        "gross": 0.0005347378974410145,
+        "net_normal": -0.001867806830515706,
+        "net_double": -0.0038687223428383725,
+        "entries": 1622
+      },
+      "recent": {
+        "gross": 0.00019380853680034014,
+        "net_normal": -0.0019517930218400598,
+        "net_double": -0.003951587034579576,
+        "entries": 1569
+      }
+    },
+    "15m-prior-day-sweep-8h-both-none": {
+      "dev": {
+        "gross": 3.6514211653866406e-05,
+        "net_normal": -0.001983272623548745,
+        "net_double": -0.003983017144980972,
+        "entries": 867
+      },
+      "validation": {
+        "gross": 3.1563272124839775e-05,
+        "net_normal": -0.0019920468233745573,
+        "net_double": -0.003992647713370918,
+        "entries": 592
+      },
+      "recent": {
+        "gross": 0.0003701536323474036,
+        "net_normal": -0.0019069333007473805,
+        "net_double": -0.003907205580417777,
+        "entries": 614
+      }
+    },
+    "15m-two-step-reclaim-8h-both-none": {
+      "dev": {
+        "gross": -0.0005919452017371283,
+        "net_normal": -0.002151591524665588,
+        "net_double": -0.004152108114636376,
+        "entries": 1120
+      },
+      "validation": {
+        "gross": -0.000671204938214983,
+        "net_normal": -0.0021696100073993374,
+        "net_double": -0.004170712295635766,
+        "entries": 838
+      },
+      "recent": {
+        "gross": -7.458545218904484e-05,
+        "net_normal": -0.002018472047782559,
+        "net_double": -0.004018602329376481,
+        "entries": 894
+      }
+    },
+    "15m-absorption-8h-both-none": {
+      "dev": {
+        "gross": -0.0011021795325500594,
+        "net_normal": -0.002287020588013602,
+        "net_double": -0.00428857650869399,
+        "entries": 508
+      },
+      "validation": {
+        "gross": -0.0001591855109093134,
+        "net_normal": -0.0020443281869941144,
+        "net_double": -0.004045147828852995,
+        "entries": 424
+      },
+      "recent": {
+        "gross": -4.123713333127128e-05,
+        "net_normal": -0.002010224464879446,
+        "net_double": -0.004010235401603919,
+        "entries": 539
+      }
+    },
+    "15m-vwap-reclaim-8h-both-none": {
+      "dev": {
+        "gross": 0.0010005102863640564,
+        "net_normal": -0.0017457620352387974,
+        "net_double": -0.0037466555969738976,
+        "entries": 767
+      },
+      "validation": {
+        "gross": 0.0001913643609947887,
+        "net_normal": -0.0019523122725959667,
+        "net_double": -0.003953327556571676,
+        "entries": 381
+      },
+      "recent": {
+        "gross": -0.0009937001987493947,
+        "net_normal": -0.002249418340169252,
+        "net_double": -0.004250302716639256,
+        "entries": 313
+      }
+    },
+    "15m-compression-break-8h-both-none": {
+      "dev": {
+        "gross": -0.0003131292756114233,
+        "net_normal": -0.002095233087966508,
+        "net_double": -0.004098244738250798,
+        "entries": 189
+      },
+      "validation": {
+        "gross": 0.0028346222737638898,
+        "net_normal": -0.0013003340283447042,
+        "net_double": -0.0033029387357738065,
+        "entries": 148
+      },
+      "recent": {
+        "gross": 0.0024054240308347997,
+        "net_normal": -0.0014018823109633739,
+        "net_double": -0.0034021730002088335,
+        "entries": 145
+      }
+    },
+    "15m-delta-flip-8h-both-none": {
+      "dev": {
+        "gross": 0.00563062005705231,
+        "net_normal": -0.0006003659862927509,
+        "net_double": -0.002598133420495553,
+        "entries": 12
+      },
+      "validation": {
+        "gross": -0.0011042013659262808,
+        "net_normal": -0.0022687015345239686,
+        "net_double": -0.004271178367455628,
+        "entries": 11
+      },
+      "recent": {
+        "gross": 0.002269947262548615,
+        "net_normal": -0.0014375235037453686,
+        "net_double": -0.0034397891383157004,
+        "entries": 25
+      }
+    }
+  }
+}
