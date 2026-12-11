@@ -1,0 +1,1200 @@
+{
+  "note": "New retrospective matched-component study. ETH and BNB futures checksum archives March 2020 onward (January\u2013February intentionally unrequested to avoid pre-listing gaps); feature gaps exclude new forecasts, existing hysteresis may hold during missing observations. All inputs from completed hours; monthly fit 2y trailing, nonoverlapping labels, 7d+label embargo. 4h and 24h forecasts, 25% nominal directional cap, persistent and incremental policies inherited unchanged. 0/40/80bp each side plus settled funding, traded open proxy. Carry independent 25% each leg, risk cap review daily, actual funding cash reconciliation, retrospective pre-gap flatten. Combined sleeves split initial capital 50/50 with no rebalancing. Reused windows, not untouched, no actual fills or global correction; no margin segregation or liquidation model. No deployment.",
+  "count": 218,
+  "hours": 60624,
+  "asset_archive_start": "2020-03-01",
+  "missing_includes_unrequested_warmup": true,
+  "missing": {
+    "eth": 1440,
+    "bnb": 1440,
+    "spot": 31
+  },
+  "eligible": 58463,
+  "effects": {
+    "cross": {
+      "dev": {
+        "pairs": 18,
+        "gross_alpha_delta": -0.04470018339057585,
+        "net_alpha_delta": -0.032145664621913185,
+        "turnover_delta": -1.304276016906956
+      },
+      "validation": {
+        "pairs": 18,
+        "gross_alpha_delta": 0.0077331188919168925,
+        "net_alpha_delta": -0.061115530049294646,
+        "turnover_delta": 17.388214037399713
+      },
+      "recent": {
+        "pairs": 18,
+        "gross_alpha_delta": -0.06224577777837254,
+        "net_alpha_delta": -0.08267268618277751,
+        "turnover_delta": 4.747897934287055
+      }
+    },
+    "volatility": {
+      "dev": {
+        "pairs": 18,
+        "gross_alpha_delta": 0.004229065426843834,
+        "net_alpha_delta": -0.020102253864404823,
+        "turnover_delta": 2.9509036757539127
+      },
+      "validation": {
+        "pairs": 18,
+        "gross_alpha_delta": 0.03685999684126919,
+        "net_alpha_delta": 0.030067989770317525,
+        "turnover_delta": 1.8939471698047647
+      },
+      "recent": {
+        "pairs": 18,
+        "gross_alpha_delta": -0.04122406454514996,
+        "net_alpha_delta": -0.03204748056645394,
+        "turnover_delta": -2.228618549810436
+      }
+    },
+    "funding": {
+      "dev": {
+        "pairs": 18,
+        "gross_alpha_delta": -0.0711063885709567,
+        "net_alpha_delta": 0.034112781790439,
+        "turnover_delta": -12.777166907617282
+      },
+      "validation": {
+        "pairs": 18,
+        "gross_alpha_delta": 0.01859094852934096,
+        "net_alpha_delta": 0.03386939991715868,
+        "turnover_delta": -3.4710016398342614
+      },
+      "recent": {
+        "pairs": 18,
+        "gross_alpha_delta": -0.02928652163757689,
+        "net_alpha_delta": -0.010455622724589612,
+        "turnover_delta": -4.4685182104611805
+      }
+    },
+    "joint": {
+      "dev": {
+        "pairs": 18,
+        "gross_alpha_delta": -0.03576443728984238,
+        "net_alpha_delta": 0.028727341881850874,
+        "turnover_delta": -7.859903189773245
+      },
+      "validation": {
+        "pairs": 18,
+        "gross_alpha_delta": -0.0016597023076046309,
+        "net_alpha_delta": -0.03623068959792879,
+        "turnover_delta": 8.684228356159261
+      },
+      "recent": {
+        "pairs": 18,
+        "gross_alpha_delta": -0.07787067723539708,
+        "net_alpha_delta": -0.06847851719000791,
+        "turnover_delta": -2.228925102447136
+      }
+    },
+    "nonlinear": {
+      "dev": {
+        "pairs": 18,
+        "gross_alpha_delta": 0.06380303463128678,
+        "net_alpha_delta": 0.26446863662092235,
+        "turnover_delta": -24.725001383375343
+      },
+      "validation": {
+        "pairs": 18,
+        "gross_alpha_delta": -0.03475017051926571,
+        "net_alpha_delta": 0.05844021000233243,
+        "turnover_delta": -22.663819565813284
+      },
+      "recent": {
+        "pairs": 18,
+        "gross_alpha_delta": 0.0005260848824460193,
+        "net_alpha_delta": 0.14386434182992974,
+        "turnover_delta": -33.92519036999403
+      }
+    },
+    "blend": {
+      "dev": {
+        "pairs": 18,
+        "gross_alpha_delta": -0.015997677478877256,
+        "net_alpha_delta": 0.1602322284615397,
+        "turnover_delta": -21.663176539229507
+      },
+      "validation": {
+        "pairs": 18,
+        "gross_alpha_delta": 0.02222593594047663,
+        "net_alpha_delta": 0.164022107462985,
+        "turnover_delta": -34.71376866551527
+      },
+      "recent": {
+        "pairs": 18,
+        "gross_alpha_delta": 0.03170259233721874,
+        "net_alpha_delta": 0.1084575398027926,
+        "turnover_delta": -18.20587622079066
+      }
+    }
+  },
+  "shortlist": [],
+  "passes": [],
+  "reality": {
+    "dev": {
+      "7": 1.0,
+      "30": 1.0
+    },
+    "validation": {
+      "7": 0.999,
+      "30": 0.999
+    },
+    "recent": {
+      "7": 1.0,
+      "30": 1.0
+    }
+  },
+  "bootstrap": {
+    "carry-always": {
+      "dev": {
+        "7": [
+          -0.011561008484605952,
+          0.007875840603392059
+        ],
+        "30": [
+          -0.012331968049715775,
+          0.008178013635607358
+        ]
+      },
+      "validation": {
+        "7": [
+          0.0038531500917161803,
+          0.027507527360347336
+        ],
+        "30": [
+          0.0030963016559440526,
+          0.03009515401204087
+        ]
+      },
+      "recent": {
+        "7": [
+          -0.0011633987577801034,
+          0.0114652254579862
+        ],
+        "30": [
+          -0.0008773391081880746,
+          0.012085225556975955
+        ]
+      }
+    },
+    "carry-30d-hysteresis": {
+      "dev": {
+        "7": [
+          -0.02673010332127813,
+          0.006311948746660469
+        ],
+        "30": [
+          -0.031984397515931046,
+          0.007691741196725829
+        ]
+      },
+      "validation": {
+        "7": [
+          -0.0016832412046391349,
+          0.025146228053758875
+        ],
+        "30": [
+          -0.0027887789618500076,
+          0.028075355250771476
+        ]
+      },
+      "recent": {
+        "7": [
+          -0.0058495693285021515,
+          0.011370109501208174
+        ],
+        "30": [
+          -0.006239400287077682,
+          0.01167273642776278
+        ]
+      }
+    }
+  },
+  "leaders": {
+    "directional": [
+      {
+        "name": "4h-tree-blend-hysteresis-short",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.17741274693968034,
+            "alpha": -0.26167321610644717,
+            "beta": -0.08690220148853763,
+            "max_dd": 0.19383213953975797,
+            "sharpe": -1.9606838479269566,
+            "sortino": -2.5736865666062068,
+            "calmar": -0.9152906600573856,
+            "dd_aware_cagr": -0.14302445461873645,
+            "hac7": -3.4717078405921216,
+            "hac30": -4.242579107227381,
+            "positive_days": 0.16759776536312848,
+            "annual_return": -0.19052965578685396,
+            "treynor": 2.1924606341760486,
+            "entries": 46,
+            "changes": 92,
+            "reductions": 46,
+            "turnover": 23.039573060579983,
+            "funding_paid": -0.002875852337432253,
+            "intrahour_dd_upper": 0.20548645463373483,
+            "active_fraction": 0.3183193668528864,
+            "gross_pnl_sum": -0.006887308176683216,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.13288962862581655,
+            "alpha": -0.06193596167630856,
+            "beta": -0.07677105545239786,
+            "max_dd": 0.24429145737070923,
+            "sharpe": -1.975121346041109,
+            "sortino": -2.455246976551833,
+            "calmar": -0.5439798429961397,
+            "dd_aware_cagr": -0.1004258275793635,
+            "hac7": -1.3594006003557466,
+            "hac30": -1.2896067907054707,
+            "positive_days": 0.18828451882845187,
+            "annual_return": -0.1400423245615951,
+            "treynor": 1.8241552592490902,
+            "entries": 49,
+            "changes": 98,
+            "reductions": 49,
+            "turnover": 24.65508214242436,
+            "funding_paid": -0.01770501393423684,
+            "intrahour_dd_upper": 0.24614435864496587,
+            "active_fraction": 0.37563923756392376,
+            "gross_pnl_sum": -0.09909876606492239,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.04431234035015019,
+            "alpha": -0.05231203205024204,
+            "beta": -0.05111616087397366,
+            "max_dd": 0.11463479291080136,
+            "sharpe": -0.8959668064307623,
+            "sortino": -1.1441885792597568,
+            "calmar": -0.3865522781083587,
+            "dd_aware_cagr": -0.039232604390717775,
+            "hac7": -1.7471478433192065,
+            "hac30": -2.0085757766805403,
+            "positive_days": 0.12735166425470332,
+            "annual_return": -0.0441066358037763,
+            "treynor": 0.8628706665299206,
+            "entries": 34,
+            "changes": 68,
+            "reductions": 34,
+            "turnover": 16.961831350327266,
+            "funding_paid": -0.004883783224297445,
+            "intrahour_dd_upper": 0.11991864464138369,
+            "active_fraction": 0.23227206946454415,
+            "gross_pnl_sum": 0.04711992375527282,
+            "batch_p": 1.0
+          }
+        }
+      },
+      {
+        "name": "4h-tree-blend-hysteresis-long",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.34258681815399905,
+            "alpha": -0.2823626989378349,
+            "beta": 0.15713996631959878,
+            "max_dd": 0.33929294586870773,
+            "sharpe": -3.215209428347914,
+            "sortino": -3.916704315256053,
+            "calmar": -1.0097080482379552,
+            "dd_aware_cagr": -0.22634952740674144,
+            "hac7": -3.739606170114455,
+            "hac30": -4.413668775034941,
+            "positive_days": 0.31564245810055863,
+            "annual_return": -0.41100727273441234,
+            "treynor": -2.615548942517183,
+            "entries": 46,
+            "changes": 92,
+            "reductions": 46,
+            "turnover": 22.852659888469486,
+            "funding_paid": 0.006024472806196277,
+            "intrahour_dd_upper": 0.3423209543502084,
+            "active_fraction": 0.6801675977653632,
+            "gross_pnl_sum": -0.21301559373403753,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": 0.1081843028574685,
+            "alpha": -0.08045628947844072,
+            "beta": 0.18610641283659599,
+            "max_dd": 0.12952273529755132,
+            "sharpe": 0.9796807439432335,
+            "sortino": 1.624129850000514,
+            "calmar": 0.8352533831912811,
+            "dd_aware_cagr": 0.09417197603511047,
+            "hac7": -1.6854897626022858,
+            "hac30": -1.5526447128026877,
+            "positive_days": 0.32357043235704325,
+            "annual_return": 0.10888714120172316,
+            "treynor": 0.5850800063366305,
+            "entries": 49,
+            "changes": 98,
+            "reductions": 49,
+            "turnover": 24.834817699253822,
+            "funding_paid": 0.036629732880457476,
+            "intrahour_dd_upper": 0.15003223099884533,
+            "active_fraction": 0.6215132496513249,
+            "gross_pnl_sum": 0.4443214545044367,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.10028500262234663,
+            "alpha": -0.06968548487580258,
+            "beta": 0.19607468545560588,
+            "max_dd": 0.20986737571629033,
+            "sharpe": -1.0667067859868022,
+            "sortino": -1.4330351079215873,
+            "calmar": -0.47784941456511626,
+            "dd_aware_cagr": -0.07923845229829345,
+            "hac7": -2.3536746783446767,
+            "hac30": -2.607943876462103,
+            "positive_days": 0.3719247467438495,
+            "annual_return": -0.10116027602905513,
+            "treynor": -0.5159272641136495,
+            "entries": 35,
+            "changes": 70,
+            "reductions": 35,
+            "turnover": 17.484929960890838,
+            "funding_paid": 0.014703267465233974,
+            "intrahour_dd_upper": 0.2303289067820775,
+            "active_fraction": 0.7650144717800289,
+            "gross_pnl_sum": -0.035650090960866666,
+            "batch_p": 1.0
+          }
+        }
+      },
+      {
+        "name": "4h-tree-full-hysteresis-short",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.23754340689482734,
+            "alpha": -0.31542920107881006,
+            "beta": -0.05775059110321597,
+            "max_dd": 0.23808359079621622,
+            "sharpe": -3.4884519514229653,
+            "sortino": -4.236485116825544,
+            "calmar": -0.9977311166234415,
+            "dd_aware_cagr": -0.18098821961134018,
+            "hac7": -4.63045851777557,
+            "hac30": -6.503501586283058,
+            "positive_days": 0.16759776536312848,
+            "annual_return": -0.2681509665661237,
+            "treynor": 4.6432592540371616,
+            "entries": 79,
+            "changes": 158,
+            "reductions": 79,
+            "turnover": 39.484076376331835,
+            "funding_paid": -0.0029181719689280097,
+            "intrahour_dd_upper": 0.24735216937110427,
+            "active_fraction": 0.3090083798882682,
+            "gross_pnl_sum": 0.04987276945400801,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.2496756576303849,
+            "alpha": -0.2038304750753526,
+            "beta": -0.07916578569365533,
+            "max_dd": 0.43144214289216887,
+            "sharpe": -3.8313840382254756,
+            "sortino": -4.407229487447148,
+            "calmar": -0.5787002075334741,
+            "dd_aware_cagr": -0.14195505687432014,
+            "hac7": -4.567828794568131,
+            "hac30": -4.782687457581237,
+            "positive_days": 0.199442119944212,
+            "annual_return": -0.28437322063290815,
+            "treynor": 3.5921227603719594,
+            "entries": 112,
+            "changes": 224,
+            "reductions": 112,
+            "turnover": 56.22376821201268,
+            "funding_paid": -0.013880843897275908,
+            "intrahour_dd_upper": 0.4339835514284629,
+            "active_fraction": 0.400278940027894,
+            "gross_pnl_sum": -0.12767411940402973,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.07660286501321789,
+            "alpha": -0.08871911441056228,
+            "beta": -0.06619858002291643,
+            "max_dd": 0.17026082685935506,
+            "sharpe": -1.3841858024241709,
+            "sortino": -1.7679052964721598,
+            "calmar": -0.449914795001531,
+            "dd_aware_cagr": -0.06356039787627185,
+            "hac7": -2.5476312463426805,
+            "hac30": -2.90038787316912,
+            "positive_days": 0.19681620839363242,
+            "annual_return": -0.07809262034774293,
+            "treynor": 1.179672136784642,
+            "entries": 65,
+            "changes": 130,
+            "reductions": 65,
+            "turnover": 32.40710752678426,
+            "funding_paid": -0.00681747310424874,
+            "intrahour_dd_upper": 0.17521270291098456,
+            "active_fraction": 0.3627592860588519,
+            "gross_pnl_sum": 0.10409469865253736,
+            "batch_p": 1.0
+          }
+        }
+      },
+      {
+        "name": "4h-tree-base-hysteresis-short",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.3131942542073267,
+            "alpha": -0.43615638827251174,
+            "beta": -0.07992514700931712,
+            "max_dd": 0.3101725444448551,
+            "sharpe": -3.7887907675028436,
+            "sortino": -4.7212980519811865,
+            "calmar": -1.0097420284825012,
+            "dd_aware_cagr": -0.21604999547433143,
+            "hac7": -5.574023746290608,
+            "hac30": -6.831169459854386,
+            "positive_days": 0.2206703910614525,
+            "annual_return": -0.37072467975521134,
+            "treynor": 4.638398471910159,
+            "entries": 116,
+            "changes": 232,
+            "reductions": 116,
+            "turnover": 57.94823328399059,
+            "funding_paid": -0.003612811458601995,
+            "intrahour_dd_upper": 0.31745905928293583,
+            "active_fraction": 0.416084729981378,
+            "gross_pnl_sum": 0.09506299904426985,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.21249138298194037,
+            "alpha": -0.15133499502318412,
+            "beta": -0.08323751320939837,
+            "max_dd": 0.3850729718059802,
+            "sharpe": -3.167007519842633,
+            "sortino": -3.8069086987156346,
+            "calmar": -0.5518210794836169,
+            "dd_aware_cagr": -0.1306666946539219,
+            "hac7": -3.0437710136082337,
+            "hac30": -2.6411723804610867,
+            "positive_days": 0.20362622036262204,
+            "annual_return": -0.2360202891628915,
+            "treynor": 2.835503849918505,
+            "entries": 97,
+            "changes": 194,
+            "reductions": 97,
+            "turnover": 48.672028062423664,
+            "funding_paid": -0.01411181028596531,
+            "intrahour_dd_upper": 0.38870862343065227,
+            "active_fraction": 0.40353324035332405,
+            "gross_pnl_sum": -0.09269649331390345,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.07666461323409102,
+            "alpha": -0.08965467908345706,
+            "beta": -0.07389771693576534,
+            "max_dd": 0.17958426053365262,
+            "sharpe": -1.2431225213979626,
+            "sortino": -1.5978250105623863,
+            "calmar": -0.4269005145900562,
+            "dd_aware_cagr": -0.0628968553573483,
+            "hac7": -2.4851074386653464,
+            "hac30": -2.712008585427501,
+            "positive_days": 0.16931982633863965,
+            "annual_return": -0.07779228490518357,
+            "treynor": 1.0527021419728506,
+            "entries": 69,
+            "changes": 138,
+            "reductions": 69,
+            "turnover": 34.38770227634104,
+            "funding_paid": -0.004605252225985407,
+            "intrahour_dd_upper": 0.18618661260999492,
+            "active_fraction": 0.3070429329474192,
+            "gross_pnl_sum": 0.12213340664789744,
+            "batch_p": 1.0
+          }
+        }
+      }
+    ],
+    "hybrid": [
+      {
+        "name": "half-4h-tree-blend-hysteresis-both+carry-always",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.22990691963763277,
+            "alpha": -0.23184288256484753,
+            "beta": 0.03283287428493848,
+            "max_dd": 0.22687298816838752,
+            "sharpe": -3.7149235556451727,
+            "sortino": -4.445356909930923,
+            "calmar": -1.0133728192753975,
+            "dd_aware_cagr": -0.1777472497788537,
+            "hac7": -3.602062852605281,
+            "hac30": -4.220446765925039,
+            "positive_days": 0.4245810055865922,
+            "annual_return": -0.25872192051953313,
+            "treynor": -7.8799656184294955,
+            "entries": 93,
+            "directional_total_contribution": -0.22672004647775656,
+            "carry_total_contribution": 0.0006810953606692927,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.011308153860396852,
+            "alpha": -0.06064264527849663,
+            "beta": 0.050391124102081984,
+            "max_dd": 0.0871886824511644,
+            "sharpe": -0.14825044292258183,
+            "sortino": -0.21822069586510104,
+            "calmar": -0.12969749676777956,
+            "dd_aware_cagr": -0.010322210824353802,
+            "hac7": -1.358075003420951,
+            "hac30": -1.270384092202875,
+            "positive_days": 0.4797768479776848,
+            "annual_return": -0.009375049670733103,
+            "treynor": -0.18604565462245282,
+            "entries": 100,
+            "directional_total_contribution": -0.037735503505913315,
+            "carry_total_contribution": 0.015643092065930286,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.06425273491469619,
+            "alpha": -0.05413462100121533,
+            "beta": 0.06858967475195761,
+            "max_dd": 0.1323913506455754,
+            "sharpe": -1.2988344597490025,
+            "sortino": -1.6883673137792523,
+            "calmar": -0.4853242647754765,
+            "dd_aware_cagr": -0.055746228556667436,
+            "hac7": -1.9524954868285767,
+            "hac30": -2.2403588634792952,
+            "positive_days": 0.487698986975398,
+            "annual_return": -0.06514494435362064,
+            "treynor": -0.9497777120128617,
+            "entries": 70,
+            "directional_total_contribution": -0.12452833397409646,
+            "carry_total_contribution": 0.006386661477983835,
+            "batch_p": 1.0
+          }
+        }
+      },
+      {
+        "name": "half-4h-tree-blend-hysteresis-both+carry-30d-hysteresis",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.23381656032650644,
+            "alpha": -0.23692457964210903,
+            "beta": 0.032829444664128196,
+            "max_dd": 0.22989306079947958,
+            "sharpe": -3.7822226262653564,
+            "sortino": -4.5180999203812835,
+            "calmar": -1.0170666287767993,
+            "dd_aware_cagr": -0.1800637556074397,
+            "hac7": -3.6869951520344295,
+            "hac30": -4.358879712370128,
+            "positive_days": 0.4245810055865922,
+            "annual_return": -0.26380080989536925,
+            "treynor": -8.0354941301708,
+            "entries": 94,
+            "directional_total_contribution": -0.22672004647775656,
+            "carry_total_contribution": -0.003173014321722012,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.013378116760093817,
+            "alpha": -0.06273444761859237,
+            "beta": 0.05038935219180388,
+            "max_dd": 0.0871886824511644,
+            "sharpe": -0.18125854136348254,
+            "sortino": -0.2667583459019312,
+            "calmar": -0.1534386847465792,
+            "dd_aware_cagr": -0.012211696386103397,
+            "hac7": -1.4070715000066947,
+            "hac30": -1.3172015055800714,
+            "positive_days": 0.4769874476987448,
+            "annual_return": -0.011468654740599405,
+            "treynor": -0.22760075773438596,
+            "entries": 101,
+            "directional_total_contribution": -0.037735503505913315,
+            "carry_total_contribution": 0.011625303775654738,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.06586692311743458,
+            "alpha": -0.055854259093632945,
+            "beta": 0.0686048884688828,
+            "max_dd": 0.13522254672559808,
+            "sharpe": -1.3309916814057459,
+            "sortino": -1.7290666084027335,
+            "calmar": -0.4871001523961518,
+            "dd_aware_cagr": -0.05696023002851591,
+            "hac7": -2.0095707877684905,
+            "hac30": -2.338091442630469,
+            "positive_days": 0.48625180897250364,
+            "annual_return": -0.06686702462036472,
+            "treynor": -0.9746685128814643,
+            "entries": 71,
+            "directional_total_contribution": -0.12452833397409646,
+            "carry_total_contribution": 0.0035089655930691244,
+            "batch_p": 1.0
+          }
+        }
+      },
+      {
+        "name": "half-4h-tree-blend-hysteresis-both+cash",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.23059785614274342,
+            "alpha": -0.23241770894715566,
+            "beta": 0.0332154838079659,
+            "max_dd": 0.229456566553633,
+            "sharpe": -3.7208697458104725,
+            "sortino": -4.448516072692144,
+            "calmar": -1.0049738807054085,
+            "dd_aware_cagr": -0.17768566381760093,
+            "hac7": -3.61566442838238,
+            "hac30": -4.260371889897396,
+            "positive_days": 0.4273743016759777,
+            "annual_return": -0.2596099749123416,
+            "treynor": -7.8159323649556685,
+            "entries": 92,
+            "directional_total_contribution": -0.22672004647775656,
+            "carry_total_contribution": 0.0,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.0193911999282953,
+            "alpha": -0.0701481011449469,
+            "beta": 0.05170096479136988,
+            "max_dd": 0.09413998099806797,
+            "sharpe": -0.27502850054923556,
+            "sortino": -0.4030084563616695,
+            "calmar": -0.2059826199528685,
+            "dd_aware_cagr": -0.017565712735515843,
+            "hac7": -1.5781542886358313,
+            "hac30": -1.4703726489932807,
+            "positive_days": 0.47280334728033474,
+            "annual_return": -0.017547882303119988,
+            "treynor": -0.3394111188046755,
+            "entries": 98,
+            "directional_total_contribution": -0.037735503505913315,
+            "carry_total_contribution": 0.0,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.06783858732960324,
+            "alpha": -0.057940346937763024,
+            "beta": 0.06874637002562459,
+            "max_dd": 0.14006262140690695,
+            "sharpe": -1.3709666616812255,
+            "sortino": -1.7769738101073553,
+            "calmar": -0.4843446927393999,
+            "dd_aware_cagr": -0.058336936955677626,
+            "hac7": -2.075545767614016,
+            "hac30": -2.362975596516841,
+            "positive_days": 0.4833574529667149,
+            "annual_return": -0.0689758237208721,
+            "treynor": -1.0033376845230082,
+            "entries": 69,
+            "directional_total_contribution": -0.12452833397409646,
+            "carry_total_contribution": 0.0,
+            "batch_p": 1.0
+          }
+        }
+      },
+      {
+        "name": "half-4h-tree-full-hysteresis-both+carry-always",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.2682948562475982,
+            "alpha": -0.26424970196306363,
+            "beta": 0.05599588136444886,
+            "max_dd": 0.2653041271957689,
+            "sharpe": -4.728182048546273,
+            "sortino": -5.566737495072755,
+            "calmar": -1.0112728327427127,
+            "dd_aware_cagr": -0.19711512357971486,
+            "hac7": -4.635491809632362,
+            "hac30": -6.173471122473793,
+            "positive_days": 0.3770949720670391,
+            "annual_return": -0.3100914216808996,
+            "treynor": -5.537754101282404,
+            "entries": 159,
+            "directional_total_contribution": -0.264579292639878,
+            "carry_total_contribution": 0.0006810953606692927,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.12667331235059764,
+            "alpha": -0.16804314885987273,
+            "beta": 0.033482943588861246,
+            "max_dd": 0.2369713832918705,
+            "sharpe": -2.495409038090378,
+            "sortino": -3.13565772236673,
+            "calmar": -0.534551094697278,
+            "dd_aware_cagr": -0.09665536229671333,
+            "hac7": -4.520072266868737,
+            "hac30": -4.588478041397519,
+            "positive_days": 0.4407252440725244,
+            "annual_return": -0.1339778240182629,
+            "treynor": -4.00137531703853,
+            "entries": 226,
+            "directional_total_contribution": -0.24925536929564507,
+            "carry_total_contribution": 0.015643092065930286,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.09070602323537247,
+            "alpha": -0.0854800447506035,
+            "beta": 0.052311593879151345,
+            "max_dd": 0.1765872481131069,
+            "sharpe": -1.9193181245154163,
+            "sortino": -2.455968406339912,
+            "calmar": -0.513661230947287,
+            "dd_aware_cagr": -0.07468849620495452,
+            "hac7": -2.7095740612842807,
+            "hac30": -3.0366259712758668,
+            "positive_days": 0.47467438494934877,
+            "annual_return": -0.0938773372843857,
+            "treynor": -1.7945799453417204,
+            "entries": 132,
+            "directional_total_contribution": -0.17112789145687718,
+            "carry_total_contribution": 0.006386661477983835,
+            "batch_p": 1.0
+          }
+        }
+      }
+    ]
+  },
+  "carry": {
+    "carry-always": {
+      "dev": {
+        "days": 358,
+        "cagr": 0.0013888442229110787,
+        "alpha": 0.0007601849048140778,
+        "beta": -0.0007781550826861833,
+        "max_dd": 0.0038840303758812533,
+        "sharpe": 0.3235072637143346,
+        "sortino": 0.33163447893422454,
+        "calmar": 0.3575781053452657,
+        "dd_aware_cagr": 0.0013834499097619248,
+        "hac7": 0.17685102826332066,
+        "hac30": 0.18334152524825292,
+        "positive_days": 0.6703910614525139,
+        "annual_return": 0.001397231171937524,
+        "treynor": -1.7955690363343724,
+        "entries": 1,
+        "funding_received": 0.006815959286231259,
+        "basis_pnl": 1.947338345496809e-06,
+        "fees": 0.005455715903241518,
+        "turnover": 0.6814530233346449,
+        "active_fraction": 0.9998836126629422,
+        "max_gross_open": 0.5195743857185915,
+        "intrahour_dd_upper": 0.03037250075961173,
+        "excluded_days": 0,
+        "batch_p": 1.0
+      },
+      "validation": {
+        "days": 717,
+        "cagr": 0.015806271145431428,
+        "alpha": 0.017169850657784286,
+        "beta": -0.0014379559318952945,
+        "max_dd": 0.00937058878337338,
+        "sharpe": 2.2748443838497,
+        "sortino": 2.4060223360170037,
+        "calmar": 1.6867959432258028,
+        "dd_aware_cagr": 0.01565815707832909,
+        "hac7": 2.8379081601406835,
+        "hac30": 2.530472572875883,
+        "positive_days": 0.8214783821478382,
+        "annual_return": 0.015706883825195864,
+        "treynor": -10.923063410221092,
+        "entries": 2,
+        "funding_received": 0.055985300689154645,
+        "basis_pnl": -0.00014983819395675074,
+        "fees": 0.024549278363345514,
+        "turnover": 3.04084186996012,
+        "active_fraction": 0.9984890748489075,
+        "max_gross_open": 0.7557951521181242,
+        "intrahour_dd_upper": 0.0666129735188774,
+        "excluded_days": 1,
+        "batch_p": 1.0
+      },
+      "recent": {
+        "days": 691,
+        "cagr": 0.006726920926222402,
+        "alpha": 0.006723513644063527,
+        "beta": 8.120714883375802e-05,
+        "max_dd": 0.003918536562473429,
+        "sharpe": 1.936019749509587,
+        "sortino": 1.998409515671535,
+        "calmar": 1.7166921423278199,
+        "dd_aware_cagr": 0.006700561240620131,
+        "hac7": 2.5760806649376575,
+        "hac30": 2.473156334359962,
+        "positive_days": 0.7597684515195369,
+        "annual_return": 0.006710477906973069,
+        "treynor": 82.63407844437836,
+        "entries": 1,
+        "funding_received": 0.01925268546171871,
+        "basis_pnl": -2.9910906754309638e-05,
+        "fees": 0.006449451598995818,
+        "turnover": 0.8015888662023896,
+        "active_fraction": 0.999939700916546,
+        "max_gross_open": 0.645444781239017,
+        "intrahour_dd_upper": 0.06600872732246998,
+        "excluded_days": 0,
+        "batch_p": 1.0
+      }
+    },
+    "carry-30d-hysteresis": {
+      "dev": {
+        "days": 358,
+        "cagr": -0.006469710747318724,
+        "alpha": -0.007107533750746942,
+        "beta": -0.0007840650057409153,
+        "max_dd": 0.009149095161937737,
+        "sharpe": -0.915081146113373,
+        "sortino": -0.9227929096910106,
+        "calmar": -0.7071421416878638,
+        "dd_aware_cagr": -0.006410518748021294,
+        "hac7": -1.0126519392963749,
+        "hac30": -0.8716670447347825,
+        "positive_days": 0.6312849162011173,
+        "annual_return": -0.006465649252138831,
+        "treynor": 8.246317849664784,
+        "entries": 2,
+        "funding_received": 0.007029895528390044,
+        "basis_pnl": 2.2179089801752103e-05,
+        "fees": 0.013398103261636481,
+        "turnover": 1.6749777278611653,
+        "active_fraction": 0.9300512104283054,
+        "max_gross_open": 0.5339272513846112,
+        "intrahour_dd_upper": 0.03037250075961173,
+        "excluded_days": 0,
+        "batch_p": 1.0
+      },
+      "validation": {
+        "days": 717,
+        "cagr": 0.011769301152765754,
+        "alpha": 0.013314257790201166,
+        "beta": -0.0015547028412295435,
+        "max_dd": 0.00937058878337338,
+        "sharpe": 1.4742706104073164,
+        "sortino": 1.540450002443701,
+        "calmar": 1.2559831004054418,
+        "dd_aware_cagr": 0.011659015871395504,
+        "hac7": 1.9737537820076987,
+        "hac30": 1.6618896198763369,
+        "positive_days": 0.8131101813110181,
+        "annual_return": 0.011732513425996677,
+        "treynor": -7.546466832670073,
+        "entries": 3,
+        "funding_received": 0.055512666814601964,
+        "basis_pnl": -6.618884743737011e-05,
+        "fees": 0.03219587041586178,
+        "turnover": 3.978067990129704,
+        "active_fraction": 0.9873314737331473,
+        "max_gross_open": 0.7209209743235583,
+        "intrahour_dd_upper": 0.0666129735188774,
+        "excluded_days": 1,
+        "batch_p": 1.0
+      },
+      "recent": {
+        "days": 691,
+        "cagr": 0.003700895636866486,
+        "alpha": 0.0037171739464907073,
+        "beta": 6.069408166266602e-05,
+        "max_dd": 0.006922081130820934,
+        "sharpe": 0.7183735966293366,
+        "sortino": 0.7309427106224635,
+        "calmar": 0.5346507165869598,
+        "dd_aware_cagr": 0.003675277737011395,
+        "hac7": 0.9686856169899787,
+        "hac30": 0.9196112677604836,
+        "positive_days": 0.7062228654124457,
+        "annual_return": 0.003707431059283561,
+        "treynor": 61.083897436478814,
+        "entries": 2,
+        "funding_received": 0.021064513670403583,
+        "basis_pnl": -6.144364115449706e-05,
+        "fees": 0.013985138843113903,
+        "turnover": 1.736921168647316,
+        "active_fraction": 0.8812711046792089,
+        "max_gross_open": 0.645444781239017,
+        "intrahour_dd_upper": 0.06600872732246998,
+        "excluded_days": 0,
+        "batch_p": 1.0
+      }
+    }
+  },
+  "positive_all": [
+    "carry-always"
+  ],
+  "forecast_comparison": {
+    "24h-linear-base": {
+      "dev": {
+        "n": 357,
+        "mse": 0.001233150345565863,
+        "zero_mse": 0.0011435176497359087,
+        "correlation": -0.11683064901627722,
+        "directional_payoff": -0.0032200011543077
+      },
+      "validation": {
+        "n": 716,
+        "mse": 0.0006759056786447615,
+        "zero_mse": 0.0006683935918801573,
+        "correlation": 0.04256931009000841,
+        "directional_payoff": 0.000959288095603045
+      },
+      "recent": {
+        "n": 690,
+        "mse": 0.0005300798436027706,
+        "zero_mse": 0.0005089188538154086,
+        "correlation": 0.01639685995753302,
+        "directional_payoff": -0.00045124008952965707
+      }
+    },
+    "24h-linear-full": {
+      "dev": {
+        "n": 357,
+        "mse": 0.001278385933296858,
+        "zero_mse": 0.0011435176497359087,
+        "correlation": -0.0944828714584039,
+        "directional_payoff": -0.00448510686841275
+      },
+      "validation": {
+        "n": 716,
+        "mse": 0.0006902646538326946,
+        "zero_mse": 0.0006683935918801573,
+        "correlation": 0.047433637688340004,
+        "directional_payoff": 0.0012675216099542728
+      },
+      "recent": {
+        "n": 690,
+        "mse": 0.0005489662452521343,
+        "zero_mse": 0.0005089188538154086,
+        "correlation": 0.009277900982358908,
+        "directional_payoff": -0.0007462197554568906
+      }
+    },
+    "24h-tree-base": {
+      "dev": {
+        "n": 357,
+        "mse": 0.0012322232563613394,
+        "zero_mse": 0.0011435176497359087,
+        "correlation": -0.09474457534163656,
+        "directional_payoff": -0.0014475055256584586
+      },
+      "validation": {
+        "n": 716,
+        "mse": 0.000685290392637709,
+        "zero_mse": 0.0006683935918801573,
+        "correlation": 0.0015110004598840264,
+        "directional_payoff": -2.5941460062286835e-05
+      },
+      "recent": {
+        "n": 690,
+        "mse": 0.0005203633532658562,
+        "zero_mse": 0.0005089188538154086,
+        "correlation": 0.043176259001595725,
+        "directional_payoff": 0.0016333818890316566
+      }
+    },
+    "24h-tree-cross": {
+      "dev": {
+        "n": 357,
+        "mse": 0.0012265627481430174,
+        "zero_mse": 0.0011435176497359087,
+        "correlation": -0.09353207268567235,
+        "directional_payoff": -0.003725633953105608
+      },
+      "validation": {
+        "n": 716,
+        "mse": 0.000685484526942465,
+        "zero_mse": 0.0006683935918801573,
+        "correlation": 0.010141740081161114,
+        "directional_payoff": -8.878226149377046e-05
+      },
+      "recent": {
+        "n": 690,
+        "mse": 0.0005298718006868512,
+        "zero_mse": 0.0005089188538154086,
+        "correlation": -0.0001288794678304953,
+        "directional_payoff": 0.00017271734729314354
+      }
+    },
+    "24h-tree-vol": {
+      "dev": {
+        "n": 357,
+        "mse": 0.0012343686610822447,
+        "zero_mse": 0.0011435176497359087,
+        "correlation": -0.10003220217889373,
+        "directional_payoff": -0.001016248036354787
+      },
+      "validation": {
+        "n": 716,
+        "mse": 0.0006808518652311885,
+        "zero_mse": 0.0006683935918801573,
+        "correlation": 0.02295716870907709,
+        "directional_payoff": 0.0007939914216112204
+      },
+      "recent": {
+        "n": 690,
+        "mse": 0.0005206867550080798,
+        "zero_mse": 0.0005089188538154086,
+        "correlation": 0.03942187606151558,
+        "directional_payoff": 0.0013470740224263665
+      }
+    },
+    "24h-tree-fund": {
+      "dev": {
+        "n": 357,
+        "mse": 0.0012112203476536188,
+        "zero_mse": 0.0011435176497359087,
+        "correlation": -0.04732388847746794,
+        "directional_payoff": -0.0029264998559460336
+      },
+      "validation": {
+        "n": 716,
+        "mse": 0.0006876273352166251,
+        "zero_mse": 0.0006683935918801573,
+        "correlation": -0.004849215362595334,
+        "directional_payoff": -0.00013929411822533153
+      },
+      "recent": {
+        "n": 690,
+        "mse": 0.0005187255665314478,
+        "zero_mse": 0.0005089188538154086,
+        "correlation": 0.05031410107254927,
+        "directional_payoff": 0.0016920844938936245
+      }
+    },
+    "24h-tree-full": {
+      "dev": {
+        "n": 357,
+        "mse": 0.0012467944838748949,
+        "zero_mse": 0.0011435176497359087,
+        "correlation": -0.13755373959137263,
+        "directional_payoff": -0.002824430551098419
+      },
+      "validation": {
+        "n": 716,
+        "mse": 0.0006869539605092899,
+        "zero_mse": 0.0006683935918801573,
+        "correlation": -0.003961076999824102,
+        "directional_payoff": -0.0001716783583401554
+      },
+      "recent": {
+        "n": 690,
+        "mse": 0.000529554265087809,
+        "zero_mse": 0.0005089188538154086,
+        "correlation": -0.003845229627137994,
+        "directional_payoff": -0.0005892428966142922
+      }
+    },
+    "24h-tree-bottom": {
+      "dev": {
+        "n": 357,
+        "mse": 0.0012324625476640453,
+        "zero_mse": 0.0011435176497359087,
+        "correlation": -0.09148318012945517,
+        "directional_payoff": -0.0038836335739427168
+      },
+      "validation": {
+        "n": 716,
+        "mse": 0.0006888365550264185,
+        "zero_mse": 0.0006683935918801573,
+        "correlation": -0.0043426631014372745,
+        "directional_payoff": 0.0005872005598773057
+      },
+      "recent": {
+        "n": 690,
+        "mse": 0.0005255735577500488,
+        "zero_mse": 0.0005089188538154086,
+        "correlation": 0.02628210155360232,
+        "directional_payoff": 0.00048615391395630947
+      }
+    },
+    "24h-tree-top": {
+      "dev": {
+        "n": 357,
+        "mse": 0.0012096392311253864,
+        "zero_mse": 0.0011435176497359087,
+        "correlation": -0.05189575798125915,
+        "directional_payoff": -0.002274093452780656
+      },
+      "validation": {
+        "n": 716,
+        "mse": 0.0006776639744766354,
+        "zero_mse": 0.0006683935918801573,
+        "correlation": 0.04351782919395873,
+        "directional_payoff": 0.0016377258982739613
+      },
+      "recent": {
+        "n": 690,
+        "mse": 0.0005272888831330369,
+        "zero_mse": 0.0005089188538154086,
+        "correlation": -0.007468484753663461,
+        "directional_payoff": 0.001344221865122814
+      }
+    },
+    "24h-tree-blend": {
+      "dev": {
+        "n": 357,
+        "mse": 0.0012086622680707617,
+        "zero_mse": 0.0011435176497359087,
+        "correlation": -0.08604186265628404,
+        "directional_payoff": -0.0015208375348738825
+      },
+      "validation": {
+        "n": 716,
+        "mse": 0.0006750065501922692,
+        "zero_mse": 0.0006683935918801573,
+        "correlation": 0.02482353047664113,
+        "directional_payoff": 0.0006468547851678294
+      },
+      "recent": {
+        "n": 690,
+        "mse": 0.000519992745033616,
+        "zero_mse": 0.0005089188538154086,
+        "correlation": 0.01342827955382083,
+        "directional_payoff": 0.0005410783902758006
+      }
+    }
+  }
+}
