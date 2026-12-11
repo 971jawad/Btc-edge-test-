@@ -18,7 +18,7 @@ def lag(x,n):
 def build(a,fr):
     t=a[:,0].astype(np.int64);c=a[:,4];v=a[:,5];flow=2*a[:,6]-v
     log=np.log(c);r1=log-lag(log,1);r24=log-lag(log,24);r72=log-lag(log,72);r168=log-lag(log,168)
-    vol=np.sqrt(rolling(np.nan_to_num(r1)**2,24));vslow=rolling(vol,720)
+    vol=np.sqrt(rolling(np.nan_to_num(r1)**2,24));vslow=rolling(np.nan_to_num(vol,nan=0.),720);vslow[:743]=np.nan
     trend=np.sign(c-rolling(c,2160));moment=np.sign(r168);reg=np.where((trend>0)&(moment>0),1,np.where((trend<0)&(moment<0),-1,0))
     f24=rolling(flow,24)/np.maximum(rolling(v,24),1);f72=rolling(flow,72)/np.maximum(rolling(v,72),1)
     shock=rolling(v,6)/np.maximum(rolling(v,720),1)
@@ -142,7 +142,7 @@ def main():
     passes=[]
     for k in shortlist:
         v=results[k]['80bp']['validation'];r=results[k]['80bp']['recent']
-        if all(z['cagr']>0 and z['alpha']>0 and z['entries']>=20 and (z['within_batch_bonferroni'] or 1)<.05 for z in (v,r)) and all(details[k][p]['30'][0]>0 for p in ('validation','recent')):passes.append(k)
+        if all(z['cagr']>0 and z['alpha']>0 and z['entries']>=20 and z['within_batch_bonferroni'] is not None and z['within_batch_bonferroni']<.05 for z in (v,r)) and all(details[k][p]['30'][0]>0 for p in ('validation','recent')):passes.append(k)
     out={'note':'New fixed mechanism research, no untouched holdout. 96 rules, actual settled funding rates (traded open as funding mark), 40/80bp per side, 50% long/25% short notional, independent cash starts and terminal flatten, 7-day split gap. 999 paired circular bootstrap draws; centered residual max statistic within batch only. Mark-to-market daily DD and conservative intrahour upper bound. No order-book slippage verification or global trial correction. No deployment from this historical screen.','windows':splits,'source_bars':len(b),'config_count':len(configs),'shortlist':shortlist,'within_batch_reality_check':checks,'bootstrap':details,'historical_screen_passes':passes,'results':results}
     (ROOT/'mechanism_discovery_v1.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
     print(json.dumps({k:v for k,v in out.items() if k!='results'},indent=2,allow_nan=False))
