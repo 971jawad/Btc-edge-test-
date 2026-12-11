@@ -1,0 +1,43 @@
+name: Marginal switching and conditional exposure discovery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - research/marginal_switch_v1.py
+      - .github/workflows/marginal-switch.yml
+permissions:
+  contents: write
+concurrency:
+  group: marginal-switch-discovery
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -u research/marginal_switch_v1.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marginal-switch-v1
+          path: |
+            research/marginal_switch_v1.json
+            research/marginal_switch_summary_v1.json
+      - run: |
+          git config user.name 'btc-research-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/marginal_switch_v1.json research/marginal_switch_summary_v1.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'research: publish marginal switching evidence'
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
