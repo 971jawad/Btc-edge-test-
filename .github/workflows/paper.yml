@@ -79,6 +79,9 @@ jobs:
         with:
           path: site
   pages:
+    concurrency:
+      group: btc-shared-pages-deployment
+      cancel-in-progress: false
     needs: paper
     runs-on: ubuntu-latest
     environment:
