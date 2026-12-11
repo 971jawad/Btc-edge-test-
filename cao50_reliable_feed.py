@@ -50,12 +50,22 @@ def publish(r):
         except Exception as e:print('Publication retry: '+str(e),flush=True)
         time.sleep(min(16,2**attempt))
     raise RuntimeError('publication failed after retries; evidence retained in runner temp')
+def notify_observer():
+    if os.environ.get('CAO50_DISPATCH_OBSERVER')!='true':return
+    try:
+        p=subprocess.run(['gh','workflow','run','cao50-paper.yml','--ref','main'],cwd=ROOT,text=True,capture_output=True,timeout=30)
+        if p.returncode:raise RuntimeError('observer dispatch returned '+str(p.returncode))
+        print('Requested independent observer on current final candle',flush=True)
+    except Exception as e:
+        # Regular scheduled observer remains the recovery path. Never discard a published candle.
+        print('Observer dispatch unavailable; scheduled fallback remains: '+str(e),flush=True)
 def flush_pending(pending):
     for p in sorted(pending.glob('*.json')):
         try:
             r=json.loads(p.read_text()); status=publish(r)
             print(json.dumps({'status':status,'open_utc':iso(r['open_ts']),'received_utc':r['received_utc'],'sha256':r['raw_sha256']}),flush=True)
             p.unlink()
+            notify_observer()
         except Exception as e:print(json.dumps({'status':'publication_pending','path':p.name,'error':str(e)}),flush=True)
 def capture_session(hours):
     if os.environ.get('GITHUB_ACTIONS')!='true':raise RuntimeError('Actions only')
