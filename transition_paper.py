@@ -30,7 +30,10 @@ def merge(rows,t,v):
     rows[t]=v
 def archive_day(day):
     d=iso(day)[:10];u='https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-'+d+'.zip'
-    cache=OUT/'source-cache'/('futures-'+d+'.json');old=json.loads(cache.read_text()) if cache.exists() else None
+    cache=OUT/'source-cache'/('futures-'+d+'.json')
+    shared=ROOT/'transition-coverage'/'source-cache'/cache.name
+    source=cache if cache.exists() else shared
+    old=json.loads(source.read_text()) if source.exists() else None
     if old:
         import base64
         raw=base64.b64decode(old['zip']);sha=old['sha256']
@@ -60,7 +63,8 @@ def candles(slot,ev):
     for p in sorted((ROOT/'cao50-feed').glob('*.json')):
         try:
             r=json.loads(p.read_text());t=int(r['open_ts'])
-            if not last<t<slot:continue
+            if not min(rows)<=t<slot:continue
+            if t in rows:continue
             k=validate_record(r);v=tuple(map(float,[k['o'],k['h'],k['l'],k['c'],k['q'],k['Q']]))
             merge(rows,t,v);ev.append({'final_stream_hour':iso(t),'sha256':r['raw_sha256']})
         except Exception as e:ev.append({'stream_file':p.name,'error':str(e)[:200]})
@@ -79,7 +83,8 @@ def candles(slot,ev):
     for t,v in rows.items():
         if start<=t<slot:b[(t-start)//H,1:]=v
     # Current decision row has no candle yet. NaN never becomes a price input.
-    ev.append({'warmup_start':iso(start),'last_finalized':iso(max(rows)),'missing_closed_hours':int(np.isnan(b[:-1,4]).sum()),'last_hour_available':bool(np.isfinite(b[-2,4]))})
+    missing=ts[:-1][~np.isfinite(b[:-1,4])]
+    ev.append({'warmup_start':iso(start),'last_finalized':iso(max(rows)),'expected_closed_hours':len(ts)-1,'missing_closed_hours':int(len(missing)),'missing_hours_utc':[iso(int(x)) for x in missing],'last_hour_available':bool(np.isfinite(b[-2,4]))})
     return b
 def funding_history(ev,slot):
     rates,months=funding();last=max(rates);cursor=last//H*H+H
