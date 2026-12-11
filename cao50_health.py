@@ -10,7 +10,7 @@ def read_feed(path,opening,asof):
     received=float(r['received_ts']); event=int(z['E'])
     if r['source']!=URL or c.sha(raw.encode())!=r['raw_sha256']:raise ValueError('source or checksum mismatch')
     if z['e']!='kline' or z['s']!='BTCUSDT' or k['s']!='BTCUSDT' or k['i']!='1h' or k['x'] is not True:raise ValueError('wrong or nonfinal candle')
-    if not (r['open_ts']==opening and int(k['t'])==opening*1000 and int(k['T'])==(opening+c.H)*1000-1 and int(k['T'])<=event<=received*1000+5000 and received*1000-event<=120000 and ts(r['received_utc'])==received and ts(r['request_utc'])<=received<=asof):raise ValueError('invalid timestamps')
+    if not (r['open_ts']==opening and int(k['t'])==opening*1000 and int(k['T'])==(opening+c.H)*1000-1 and int(k['T'])<=event<=received*1000+5000 and received*1000-event<=120000 and abs(ts(r['received_utc'])-received)<.00001 and ts(r['request_utc'])<=received<=asof):raise ValueError('invalid timestamps')
     o,h,l,cl,v,q,b=map(float,[k[x] for x in ('o','h','l','c','v','q','Q')])
     if not (all(math.isfinite(x) for x in (o,h,l,cl,v,q,b)) and 0<l<=min(o,cl)<=max(o,cl)<=h and v>=0 and 0<=b<=q):raise ValueError('invalid candle values')
     return r
@@ -37,6 +37,8 @@ def audit(asof=None):
                 if r['fills'] or r['accounts']!=accounts:raise ValueError('gap changed holdings')
                 continue
             if r['errors'] or not r.get('binance_latest_hour_verified') or not r.get('binance_signal_inputs_verified'):raise ValueError('required source gate')
+            if 'spot_hourly' not in r or not any(x.get('http_status')==200 and x.get('url','').startswith('https://www.bitstamp.net/api/v2/ohlc/btcusd/') for x in r['sources']):raise ValueError('spot OHLC evidence absent')
+            if not any(x.get('http_status')==200 and x.get('url')=='https://www.bitstamp.net/api/v2/order_book/btcusd/' for x in r['sources']):raise ValueError('executable quote source absent')
             q=r['quote']; attempt=ts(r['attempt_utc']); decision=ts(r['decision_utc']); receipt=ts(q['receipt_utc']); done=ts(r['completed_utc'])
             if not (r['slot']<=attempt<=decision<=receipt<=done<r['slot']+c.H and -5<=receipt-q['quote_ts']<=120 and abs(receipt-q['quote_ts']-q['quote_age_s'])<.001 and 0<q['bid']<=q['ask']):raise ValueError('quote chronology')
             if r.get('binance_live_transport')=='official final websocket':
