@@ -19,7 +19,9 @@ def main():
     grid={};counts={5:0,15:0,60:0}
     for r in csv.DictReader(io.StringIO(raw.decode())):
         if r['market_id'] not in markets:continue
-        a,b,h=markets[r['market_id']];ms=int(r['t_ms']);p=float(r['midpoint']);bid=float(r['best_bid']);ask=float(r['best_ask'])
+        a,b,h=markets[r['market_id']]
+        try:ms=int(r['t_ms']);p=float(r['midpoint']);bid=float(r['best_bid']);ask=float(r['best_ask'])
+        except (ValueError,TypeError):continue
         if not a*1000<=ms<b*1000 or not 0<=bid<=p<=ask<=1:continue
         counts[h]+=1
         # Two-second conservative delay; no reading older than 90 seconds.
