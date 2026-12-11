@@ -69,7 +69,7 @@ def sim(b,rate,p,var,hold,policy,side,fee,s,e):
     y=np.prod(1+np.array(R).reshape(-1,24),axis=1)-1
     return y,{'entries':entries,'changes':changes,'turnover':turn,'gross_contribution_sum':gross,'fee_contribution_sum':fees,'funding_contribution_sum':funds,'active_fraction':active/(e-s),'intrahour_dd_upper':dd,'weekly_positive_fraction':float(np.mean([np.prod(1+y[j:j+7])>1 for j in range(0,len(y),7)]))}
 def main():
-    b=np.array([r for r in ir.load() if r[0]<stamp('2026-12-01')]);t=b[:,0].astype(int);assert np.all(np.diff(t)==H)
+    b=np.array([r for r in ir.load() if r[0]<=stamp('2026-12-01')]);t=b[:,0].astype(int);assert np.all(np.diff(t)==H) and t[-1]==stamp('2026-12-01')
     rates,_=funding();rate=np.array([rates.get(int(x),0.) for x in t]);ev=sorted(k for k in rates if t[0]<=k<stamp('2026-12-01'));assert ev and ev[0]-t[0]<=86400 and stamp('2026-12-01')-ev[-1]<=86400 and max(np.diff(ev))<=86400
     states,_=build(b,rate)
     W={k:(int(np.searchsorted(t,stamp(l))),int(np.searchsorted(t,stamp(r)))) for k,(l,r) in {'dev':('2022-01-01','2022-12-25'),'validation':('2023-01-08','2024-12-25'),'recent':('2025-01-08','2026-12-01')}.items()}
