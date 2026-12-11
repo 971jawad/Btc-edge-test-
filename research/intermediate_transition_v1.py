@@ -28,8 +28,8 @@ def clock_state(b,clock,trend_days,asym_days):
     early=np.flatnonzero(t%(clock*3600)==clock//2*3600)
     jj=j[early];early=early[(jj>=L+1)&(early+clock//2<n)];jj=j[early]
     rp=np.log(pc[early]/D[jj])
-    U=(roll(np.maximum(r,0.)**2,A-1)[jj]*(A-1)+np.maximum(rp,0.)**2)/A
-    V=(roll(np.minimum(r,0.)**2,A-1)[jj]*(A-1)+np.minimum(rp,0.)**2)/A
+    U=((roll(np.maximum(r,0.)**2,A-1)[jj]*(A-1) if A>1 else 0.)+np.maximum(rp,0.)**2)/A
+    V=((roll(np.minimum(r,0.)**2,A-1)[jj]*(A-1) if A>1 else 0.)+np.minimum(rp,0.)**2)/A
     M=(roll(D,L-1)[jj]*(L-1)+pc[early])/L
     proposed=state(pc[early],M,U,V)*np.where(np.sqrt((U+V)*24/clock)>.04,.5,1.)
     margin=(abs(pc[early]/M-1)>.003)&(abs(U-V*1.5)/np.maximum(U+V,1e-12)>.10)
