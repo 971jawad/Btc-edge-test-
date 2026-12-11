@@ -147,6 +147,6 @@ def main():
     (ROOT/'historical_2017_2022_partial.json').write_text(json.dumps({'daily':a,'futures':f},indent=2,allow_nan=False)+'\n')
     sp,manifest=spot()
     out={'note':'Frozen-for-this-test 10 policies, no tuning. Full 2017–2022 daily Bitstamp recorded price proxies (3bp/day adverse modeled short financing); Binance spot hourly from Aug26 2017 uses Bitstamp prior-day regime/core, modeled adverse short financing, excluded gaps and pre-gap liquidation with separate segment restarts. Excluded days zero benchmark/strategy returns; spot segment fee/funding sums are unscaled across independent restarts, segment DD not full-period intrahour DD. Actual Binance futures and settled funding from July2020 through Dec2022, next-open mark proxy; terminal liquidation. 2017–19 already used by structural research; 2020–22 already used by tactical research. No independent confirmation or actual fills. Carry before futures coverage not tested; no invented funding. 1404 multiplicity floor incomplete. No deployment.','fixed_specs':NAMES,'daily':a,'futures':f,'spot_proxy':sp,'spot_manifest':manifest}
-    (ROOT/'historical_2017_2022_v1.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
+    (ROOT/'historical_2017_2022_v1.json').write_text(json.dumps(out,indent=2,allow_nan=False,default=lambda v:v.item() if isinstance(v,np.generic) else str(v))+'\n')
     print('complete',flush=True)
 if __name__=='__main__':main()
