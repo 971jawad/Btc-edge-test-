@@ -34,3 +34,15 @@ Positive net growth and alpha in validation and recent windows; sufficient trade
 - research/entry_quality_v1.py (new research; outputs recorded separately)
 - research/intraday_magnitude_v1.py and intraday_magnitude_v1.json
 - research/cross_market_intraday_v1.py and cross_market_intraday_v1.json
+
+## Component-level evidence added after session and shock research
+
+- Hourly candle matched ablation (research/candle_component_ablation_v1.json): trend confirmation adds +7.92/+2.09/+6.70 bp gross per trade on average (88 matched active pairs; 22 improve in every split). Countertrend restriction subtracts 9.18/5.41/7.58 bp. The reduction in losses from trading less is not evidence of improved signal quality. Holding extension and stop variants are mixed.
+- Fine session 576 configurations and entry quality 288 configurations completed, no shortlisted candidates. Deeper passive entries reduced fill rates; penetration stress eroded results. Do not equate a cheaper quote with better expectancy.
+- Rare shock 486 configurations completed (research/shock_management_summary_v1.json). Reversal long after a four-hour 4% downward shock, eight-hour hold: recent gross +146.88 bp/trade, 22 entries, net CAGR -0.44%; development gross -0.73 bp, 151 entries; validation gross +39.20 bp, 17 entries. Not a stable edge. Treat extreme-shock long recovery as a new hypothesis, not an approved strategy.
+- Shock matched ablation (research/shock_component_ablation_v1.json): delayed confirmation gross deltas +1.89/+16.17/-2.88 bp; incremental flow +0.61/-5.71/-2.16 bp; adaptive management +5.41/-4.80/-2.31 bp; trend gate -8.51/+13.08/-9.08 bp. None stable across all periods. Transfer components conditionally, not as universally beneficial filters.
+- New conditional path learning (research/path_discovery_v1.py): predict net payoffs for long/short competing outcomes from prior matured path labels with separate sequence, flow, shock, context and combined estimators. Shrinkage and sample support restrict sparse states. Result must be separately verified; no deployment merely because code exists.
+
+## Component learning discipline
+
+For each changed component, record matched control, trade count, gross expectancy, net expectancy, return/drawdown and out-of-period consistency. Separate signal improvement from exposure reduction. Report conditional transfer failures as well as positive effects. Rank new experiments by mechanism novelty and testability rather than number of parameter combinations. Reserve an untouched future observation window for final promotion; repeated historical evaluation is exploratory.
