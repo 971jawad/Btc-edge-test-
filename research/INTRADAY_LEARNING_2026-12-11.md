@@ -1,0 +1,36 @@
+# Intraday cumulative research register — 2026-12-11
+
+Research only. Frozen strategy files are not modified. No candidate is promoted automatically.
+
+## Evidence carried forward
+
+| Experiment | Result | Consequence for discovery |
+|---|---|---|
+| August 4h/1h retest short | Fixed stop original-period return -4.81%; remove daily filter -12.66%; remove retest -12.73% at 80bp/side | Keep directional context and retest as candidate components; do not deploy the losing framework. |
+| Prediction-market samples | Five-minute Predict.fun and separate synchronized Polymarket sample negative after stress costs | Probability of contract settlement is not a forecast of future underlying price displacement; no substitution of one venue for another. |
+| Intraday magnitude ridge | 108 variants, no qualifying shortlist; recent 4h/12h predictions generally below 1.6% round-trip cost hurdle | Measure magnitude and costs; don't optimize directional accuracy alone. |
+| Spot/perpetual divergence | 36 variants, no passing candidate | Additional market information alone did not resolve friction; preserve checksum-verified spot data. |
+| Hourly candles | 520 candidates, no development shortlist; recent trend-aligned absorption wick gross +1.1075% with asymmetric exit, net CAGR -1.36% | Investigate the combination of entry and path-specific exits, not individual candle names. |
+| Fine session candles | 576 candidates, 727488 verified 5m bars, zero missing, no shortlist; both adaptive engines cash | Distinguish small gross informational value from net economic alpha. |
+| Fine session gross controls | 5m opening failure +0.0293/+0.0250/+0.0414%; 5m prior-day sweep +0.0528/+0.0231/+0.0134%; 15m opening failure +0.0806/+0.0535/+0.0194%; 15m compression -0.0313/+0.2835/+0.2405% (dev/validation/recent) | Failed auction/sweep have weak recurring gross expectancy; compression is not stable across all periods. All tested doubled-cost results fail. |
+
+## New independent axes
+
+- Entry improvement: compare next-open market reference with fixed pullback limit levels 0.25%, 0.5%, 1%; same 80bp per side, reserve order capital even if unfilled. Require 0.10% penetration and stress at 0.25%; never count touch as actual order-book execution. No favorable take-profit on fill bar.
+- Exit: compare time and asymmetric barrier under same signal/entry conditions.
+- Long/short: evaluate separately; no assumption of symmetry.
+- Adaptive selection: trailing matured daily returns; seven-day embargo; top-down context conditional and bottom-up component competition; flat overnight.
+- Separate genuine prospective data and historical retrospective reuse. The same historical windows have been inspected repeatedly; none is untouched.
+- Retain 40/80bp legacy cost stress. Any lower cost scenario must be explicitly labeled sensitivity and cannot replace the stress acceptance rule without execution evidence.
+
+## Promotion gate
+
+Positive net growth and alpha in validation and recent windows; sufficient trades; batch Bonferroni and joint block-bootstrap evidence; positive 30-day paired-block lower alpha bound; robust fill stress; independently reproducible original inputs. Full project-level multiple-testing, prospective holdout, actual executable market-depth/queue evidence and sizing still required before calling genuine alpha. No live orders.
+
+## Reproduction
+
+- research/candle_structure_v1.py and candle_structure_v1.json
+- research/fine_session_discovery_v1.py and fine_session_summary_v1.json
+- research/entry_quality_v1.py (new research; outputs recorded separately)
+- research/intraday_magnitude_v1.py and intraday_magnitude_v1.json
+- research/cross_market_intraday_v1.py and cross_market_intraday_v1.json
