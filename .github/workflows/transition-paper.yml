@@ -82,3 +82,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify deployed public paper pages
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python - <<'PY'
+          import urllib.request, json, time, os
+          base=os.environ['PAGE_URL'].rstrip('/')+'/live-transition/'
+          for attempt in range(6):
+              try:
+                  with urllib.request.urlopen(base+'summary.json?check='+str(time.time()),timeout=15) as r:
+                      j=json.load(r)
+                  assert len(j['accounts'])==348 and j['version']=='transition-paper-v1'
+                  with urllib.request.urlopen(base+'accounts/vol-noon-d0-f100-80bp.html',timeout=15) as r:
+                      assert r.status==200 and b'Paper account' in r.read()
+                  with urllib.request.urlopen(base+'performance.json?check='+str(time.time()),timeout=15) as r:
+                      assert len(json.load(r)['accounts'])==348
+                  print('Verified live public index, summary, individual account and rolling performance:',base,flush=True)
+                  break
+              except Exception as e:
+                  print('Public propagation check:',e,flush=True)
+                  if attempt==5:raise
+                  time.sleep(5*(attempt+1))
+          PY
