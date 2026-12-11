@@ -1,0 +1,60 @@
+name: Transition finalized candle coverage repair
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '14,44 * * * *'
+  push:
+    paths:
+      - transition_coverage.py
+      - .github/workflows/transition-coverage.yml
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: transition-coverage-repair
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.2 websocket-client==1.8.0 scikit-learn==1.6.1
+      - run: python -u transition_coverage.py
+      - name: Publish verified source coverage
+        run: |
+          git config user.name 'transition-coverage-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add transition-coverage/
+          if ! git diff --cached --quiet; then
+            git commit -m 'paper data: audit and recover finalized candles'
+            for delay in 1 2 4 8 16; do
+              git pull --rebase origin main || exit 1
+              if git push; then break; fi
+              sleep "$delay"
+            done
+            test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
+          fi
+      - name: Request fresh prospective observation when data recovered
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          j=json.load(open('transition-coverage/summary.json'))
+          if j['recovered_since_previous_audit'] or j['status']=='COMPLETE':
+              subprocess.run(['gh','workflow','run','transition-paper.yml','--ref','main'],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transition-coverage-audit-${{ github.run_id }}
+          path: transition-coverage/
+          if-no-files-found: ignore
+          retention-days: 90
