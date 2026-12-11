@@ -1,0 +1,83 @@
+name: August strategy recovery and adaptive discovery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/august_short.py'
+      - 'research/adaptive_components.py'
+      - 'research/prediction_sample.py'
+      - '.github/workflows/august-research.yml'
+permissions:
+  contents: write
+concurrency:
+  group: august-research
+  cancel-in-progress: false
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -u research/august_short.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: august-short
+          path: research/august_short_results.json
+  adaptive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -u research/adaptive_components.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-components
+          path: research/adaptive_component_results.json
+  prediction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -u research/prediction_sample.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prediction-sample
+          path: research/prediction_sample_results.json
+  publish:
+    if: always()
+    needs: [short, adaptive, prediction]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          path: research
+          merge-multiple: true
+      - run: |
+          git config user.name 'btc-research-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for f in august_short_results.json adaptive_component_results.json prediction_sample_results.json; do
+            if [ -f "research/$f" ]; then git add "research/$f"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'research: publish independent August and adaptive experiment results'
+          for n in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
