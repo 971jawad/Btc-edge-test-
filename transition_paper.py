@@ -30,11 +30,19 @@ def merge(rows,t,v):
     rows[t]=v
 def archive_day(day):
     d=iso(day)[:10];u='https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-'+d+'.zip'
-    raw=get(u);sha=get(u+'.CHECKSUM').decode().split()[0].lower()
+    cache=OUT/'source-cache'/('futures-'+d+'.json');old=json.loads(cache.read_text()) if cache.exists() else None
+    if old:
+        import base64
+        raw=base64.b64decode(old['zip']);sha=old['sha256']
+    else:
+        raw=get(u);sha=get(u+'.CHECKSUM').decode().split()[0].lower()
     if hashlib.sha256(raw).hexdigest()!=sha:raise ValueError('archive checksum')
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         a=dict(parse_bar(r) for r in csv.reader(io.TextIOWrapper(z.open(z.namelist()[0]),encoding='utf-8-sig')) if r and r[0].isdigit())
     if set(a)!=set(range(day,day+DAY,H)):raise ValueError('daily archive gap')
+    if not old:
+        import base64
+        write(cache,{'url':u,'sha256':sha,'zip':base64.b64encode(raw).decode()})
     return a,sha
 def candles(slot,ev):
     rows={int(r[0]):tuple(r[1:]) for r in ir.load() if r[0]<slot}
@@ -243,13 +251,20 @@ def apply_funding(a,rates,snapshots,slot,b):
     # a known 8h settlement only from a pre-event public mark snapshot, then reconcile.
     last=a['last_ts']
     if last is None:return
-    known=set(t for t in rates if last<t<=slot)
+    known=set(t for t in rates if a['started']<t<=slot and str(t) not in a['funding_events'])
     expected=set(range((int(last)//(8*H)+1)*8*H,slot+1,8*H))|{int(k) for k in snapshots if last<int(k)<=slot}
     for t in sorted(known|expected):
         k=str(t)
         if k in a['funding_events'] or k in a['funding_pending']:continue
-        a['funding_pending'][k]={'direction_q':a['q'],'carry_q':a['carry_q'],'price':None,'estimate':None}
-        if a['q']==a['carry_q']==0:
+        dq,cq=a['q'],a['carry_q']
+        if t<=last:
+            dq=cq=0.
+            for z in a['fills']:
+                if dt.datetime.fromisoformat(z['utc']).timestamp()>=t:continue
+                if z['leg']=='perpetual':dq+=z['delta']
+                elif z['leg']=='carry-spot':cq+=z['delta']
+        a['funding_pending'][k]={'direction_q':dq,'carry_q':cq,'price':None,'estimate':None}
+        if dq==cq==0:
             a['funding_events'][k]={'rate':None,'amount':0.,'status':'flat_no_funding'};del a['funding_pending'][k]
     for k,p in list(a['funding_pending'].items()):
         t=int(k);i=int((t-int(b[0,0]))//H);px=float(b[i,1]) if 0<=i<len(b) and np.isfinite(b[i,1]) else p['price']
@@ -257,6 +272,11 @@ def apply_funding(a,rates,snapshots,slot,b):
         if px is None and snap:px=snap['mark']
         if px is None:continue
         p['price']=px
+        if t not in rates and t<max(rates) and t>=min(rates):
+            # Complete published history resolves a provisional expected event that did not settle.
+            old=p['estimate'] or 0.;oldrate=p.get('estimate_rate',0.);oldpx=p.get('estimate_price',px)
+            a['cash']+=p['direction_q']*oldpx*oldrate;a['carry_cash']-=p['carry_q']*oldpx*oldrate;a['funding_estimate']-=old
+            a['funding_events'][k]={'rate':None,'amount':0.,'status':'no_event_in_published_history'};del a['funding_pending'][k];continue
         if t in rates:
             rate=rates[t];z=(p['carry_q']-p['direction_q'])*px*rate
             # Separate sleeve balances, remove any previously booked provisional estimate.
