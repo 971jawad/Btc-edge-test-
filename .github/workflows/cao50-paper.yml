@@ -10,6 +10,10 @@ on:
   schedule:
     - cron: '7 * * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Binance official hourly final-kline capture']
+    types: [completed]
+    branches: [main]
 permissions:
   contents: write
   pages: write
@@ -19,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   observe:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     # Optional approved self-hosted runner for legally accessible real-time market data.
     runs-on: ${{ vars.CAO50_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 12
