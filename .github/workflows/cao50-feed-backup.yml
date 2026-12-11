@@ -1,0 +1,35 @@
+name: CAO50 overlapping live feed backup
+on:
+  schedule:
+    - cron: '12 */2 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cao50-feed-backup.yml'
+      - 'cao50_reliable_feed.py'
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ${{ vars.CAO50_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 195
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install websocket-client==1.8.0
+      - name: Overlapping three-hour feed; publish each final candle immediately
+        run: |
+          git config user.name 'cao50-backup-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python -u cao50_reliable_feed.py --hours 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cao50-backup-pending-${{ github.run_id }}
+          path: ${{ runner.temp }}/cao50-pending/
+          if-no-files-found: ignore
+          retention-days: 30
