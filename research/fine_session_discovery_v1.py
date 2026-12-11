@@ -164,7 +164,7 @@ def main():
             diagnostics[k][str(int(fee*10000))+'bp']=z
     for p,(s,e) in W.items():
         x=bench[s:e];rc[p]=reality(Y[:,s:e],x)
-        for k in shortlist:ci.setdefault(k,{})[p]=boot(series[k][p][s:e],x)
+        for k in shortlist:ci.setdefault(k,{})[p]=boot(series[k][s:e],x)
     # Independent bottom-up/top-down walk-forward model selection. Each day flat at close,
     # monthly model selection on matured trailing 365 days with seven-day embargo.
     # Top-down uses prior daily trend known at day's start; choose within regime.
@@ -196,5 +196,11 @@ def main():
     passes=[k for k in shortlist if all(results[k][p]['entries']>=30 and results[k][p]['cagr']>0 and results[k][p]['alpha']>0 and results[k][p]['batch_bonferroni_p'] is not None and results[k][p]['batch_bonferroni_p']<.05 and ci[k][p]['30'][0]>0 for p in ('validation','recent'))]
     out={'note':'576 fixed session/candle candidates. Official USD-M 5m archives, 15m derived, 25% notional, intraday flat, next-open proxy, adverse stop-first, actual funding rates with traded open mark proxy. 80bp per side throughout; 0/40bp diagnostics on dev shortlist and fixed controls. Missing days and 30-day feature windows excluded; missing benchmark day set zero. Daily close/open benchmark (intraday only, no overnight gaps). Adaptive monthly choices use past 365 days, 7-day embargo, prior day regime, heuristic t threshold; equal sleeves rebalanced daily, no overnight exposure. Reused history, no true untouched holdout, full project multiplicity, actual fills or Kelly. No deployment.','manifest':manifest,'bars':int(valid.sum()),'missing_bars':int((~valid).sum()),'invalid_days':int((~goodday).sum()),'count':count,'windows':W,'shortlist':shortlist,'bootstrap':ci,'reality':rc,'passes':passes,'adaptive':adaptive,'choices':choices,'diagnostics':diagnostics,'results':results}
     (ROOT/'fine_session_discovery_v1.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
-    print(json.dumps({k:v for k,v in out.items() if k not in ('results','manifest','choices','diagnostics','bootstrap')},indent=2,allow_nan=False))
+    summary={k:v for k,v in out.items() if k not in ('results','manifest','choices','diagnostics')}
+    summary['shortlist_metrics']={k:results[k] for k in shortlist}
+    summary['recent_active_leaders']=[{'name':k,'metrics':results[k]} for k in sorted([k for k in names if results[k]['recent']['entries']>=30],key=lambda k:results[k]['recent']['alpha'],reverse=True)[:5]]
+    summary['positive_all_periods']=[k for k in names if all(results[k][p]['alpha']>0 and results[k][p]['cagr']>0 and results[k][p]['entries']>=30 for p in W)]
+    summary['gross_controls']={k:{p:{'gross':v['0bp'][p]['mean_gross_notional'],'net_normal':v['40bp'][p]['mean_net_account'],'net_double':results[k][p]['mean_net_account'],'entries':results[k][p]['entries']} for p in W} for k,v in diagnostics.items()}
+    (ROOT/'fine_session_summary_v1.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
+    print(json.dumps({k:v for k,v in summary.items() if k not in ('gross_controls','shortlist_metrics','recent_active_leaders','bootstrap')},indent=2,allow_nan=False))
 if __name__=='__main__':main()
