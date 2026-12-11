@@ -40,7 +40,7 @@ def run(b,rates,sig,start,end,fee,gates,stop_mode,hold=24):
         if not start<=t<end:continue
         before=eq if pos is None else eq+pos['q']*(pos['entry']-o)
         if pos is not None:
-            f=-pos['q']*o*rates.get(t,0.);eq-=f;fund+=f
+            f=-pos['q']*o*rates.get(t,0.);eq-=f;fund+=f;pos['net']-=f
         s=sig.get(t,{})
         if pos is None and s and s['retest' if 'retest' in gates else 'breakdown'] and all(s[g] for g in gates if g!='retest'):
             # Fixed 25% notional; leverage not assumed. Stop either 1% from fill or above invalidation,
