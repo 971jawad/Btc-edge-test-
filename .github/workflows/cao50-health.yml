@@ -1,0 +1,67 @@
+name: CAO50 independent health and recovery
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'cao50_health.py'
+      - 'cao50_health_tests.py'
+      - '.github/workflows/cao50-health.yml'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: cao50-independent-health
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify audit code
+        run: python -m unittest cao50_health_tests cao50_tests -v
+      - name: Audit actual feed and execution
+        run: |
+          python cao50_health.py > cao50-health.json
+          cat cao50-health.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s=json.load(open('cao50-health.json'))
+          print("## Independent prospective audit")
+          print("Final candle coverage (24 mature hours):",s['final_websocket_coverage_last_24_mature_hours']['fraction'])
+          print("Audited execution slots:",s['audited_compliant_observation_slots'])
+          print("Execution audit pass:",s['execution_audit_pass'])
+          print("Latest mature candle captured:",s['latest_mature_hour_captured'])
+          print("Historical gaps remain missing. No retrospective fills.")
+          PY
+      - name: Restart inactive collectors and request current-hour observer recovery
+        run: |
+          set -euo pipefail
+          active() {
+            gh run list --workflow "$1" --limit 20 --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="pending" or .status=="waiting" or .status=="requested")] | length'
+          }
+          if [ "$(active cao50-feed-backup.yml)" -eq 0 ]; then
+            gh workflow run cao50-feed-backup.yml --ref main
+          fi
+          if [ "$(active cao50-feed.yml)" -eq 0 ] && [ "$(date -u +%M | sed 's/^0//')" -ge 25 ]; then
+            gh workflow run cao50-feed.yml --ref main
+          fi
+          if [ "$(active cao50-paper.yml)" -eq 0 ]; then
+            gh workflow run cao50-paper.yml --ref main
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cao50-health-${{ github.run_id }}
+          path: cao50-health.json
+          if-no-files-found: error
+          retention-days: 30
