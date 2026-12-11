@@ -1,0 +1,517 @@
+{
+  "source": "outcometick.com CC BY 4.0, checksum-pinned sample 2026-12-09; Binance USD-M official 1m data",
+  "rows": 1863700,
+  "valid_in_window_book_rows": 1494435,
+  "resolved_nonpush_rows": 1494435,
+  "push_rows": 0,
+  "book_mid_brier_snapshot_weighted": 0.17359153457727566,
+  "markets": 291,
+  "minute_readings": 1125,
+  "note": "Only 5m market order books in public sample; 15m and 60m refer to UNDERLYING BTC holding horizon, not prediction readings. No cross-horizon agreement tested. Midpoint probability assumes UP book, verify orientation against source market definitions; no actual prediction wagers. Fee stress is futures not venue betting fees. One day cannot establish alpha. Every valid book row included in descriptive calibration; trading uses minute grid and one entry per market. No historical orderbook fills.",
+  "results": {
+    "direction-5m-tp0.015-sl0.01-40bp": {
+      "trades": 287,
+      "mean_net_notional": -0.00830749030753415,
+      "win_rate": 0.010452961672473868,
+      "equity_return_25pct": -0.4494031571860858,
+      "max_closed_trade_dd": 0.4494031571860858
+    },
+    "direction-5m-tp0.015-sl0.01-80bp": {
+      "trades": 287,
+      "mean_net_notional": -0.016308644782750112,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.69044134952306,
+      "max_closed_trade_dd": 0.69044134952306
+    },
+    "direction-5m-tp0.025-sl0.01-40bp": {
+      "trades": 287,
+      "mean_net_notional": -0.008318086768805605,
+      "win_rate": 0.010452961672473868,
+      "equity_return_25pct": -0.44982104877436724,
+      "max_closed_trade_dd": 0.44982104877436724
+    },
+    "direction-5m-tp0.025-sl0.01-80bp": {
+      "trades": 287,
+      "mean_net_notional": -0.016319198687952206,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.6906758262042845,
+      "max_closed_trade_dd": 0.6906758262042845
+    },
+    "direction-5m-tpNone-slNone-40bp": {
+      "trades": 287,
+      "mean_net_notional": -0.008238226103533548,
+      "win_rate": 0.010452961672473868,
+      "equity_return_25pct": -0.4466484615181473,
+      "max_closed_trade_dd": 0.4466484615181473
+    },
+    "direction-5m-tpNone-slNone-80bp": {
+      "trades": 287,
+      "mean_net_notional": -0.016239114462727668,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.6888834994413009,
+      "max_closed_trade_dd": 0.6888834994413009
+    },
+    "direction-15m-tp0.015-sl0.01-40bp": {
+      "trades": 98,
+      "mean_net_notional": -0.008375874242413171,
+      "win_rate": 0.04081632653061224,
+      "equity_return_25pct": -0.185751375416902,
+      "max_closed_trade_dd": 0.185751375416902
+    },
+    "direction-15m-tp0.015-sl0.01-80bp": {
+      "trades": 98,
+      "mean_net_notional": -0.01637869064555388,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.33113132034002,
+      "max_closed_trade_dd": 0.33113132034002
+    },
+    "direction-15m-tp0.025-sl0.01-40bp": {
+      "trades": 97,
+      "mean_net_notional": -0.007914518625342499,
+      "win_rate": 0.030927835051546393,
+      "equity_return_25pct": -0.1748300945222364,
+      "max_closed_trade_dd": 0.1748300945222364
+    },
+    "direction-15m-tp0.025-sl0.01-80bp": {
+      "trades": 97,
+      "mean_net_notional": -0.015917507854781295,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.32078565343396526,
+      "max_closed_trade_dd": 0.32078565343396526
+    },
+    "direction-15m-tpNone-slNone-40bp": {
+      "trades": 95,
+      "mean_net_notional": -0.007472429499503075,
+      "win_rate": 0.031578947368421054,
+      "equity_return_25pct": -0.16278670655662852,
+      "max_closed_trade_dd": 0.16278670655662852
+    },
+    "direction-15m-tpNone-slNone-80bp": {
+      "trades": 95,
+      "mean_net_notional": -0.015475202640029832,
+      "win_rate": 0.010526315789473684,
+      "equity_return_25pct": -0.30808297982625366,
+      "max_closed_trade_dd": 0.30808297982625366
+    },
+    "direction-60m-tp0.015-sl0.01-40bp": {
+      "trades": 29,
+      "mean_net_notional": -0.009393854416440733,
+      "win_rate": 0.13793103448275862,
+      "equity_return_25pct": -0.06596344541518706,
+      "max_closed_trade_dd": 0.06596344541518706
+    },
+    "direction-60m-tp0.015-sl0.01-80bp": {
+      "trades": 29,
+      "mean_net_notional": -0.01740468851323059,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.11883793332867587,
+      "max_closed_trade_dd": 0.11883793332867587
+    },
+    "direction-60m-tp0.025-sl0.01-40bp": {
+      "trades": 28,
+      "mean_net_notional": -0.008504316752419595,
+      "win_rate": 0.14285714285714285,
+      "equity_return_25pct": -0.05791677263539874,
+      "max_closed_trade_dd": 0.05791677263539874
+    },
+    "direction-60m-tp0.025-sl0.01-80bp": {
+      "trades": 28,
+      "mean_net_notional": -0.016513127897313924,
+      "win_rate": 0.07142857142857142,
+      "equity_return_25pct": -0.10943537342206455,
+      "max_closed_trade_dd": 0.10943537342206455
+    },
+    "direction-60m-tpNone-slNone-40bp": {
+      "trades": 23,
+      "mean_net_notional": -0.009155484403635228,
+      "win_rate": 0.13043478260869565,
+      "equity_return_25pct": -0.05139303769191017,
+      "max_closed_trade_dd": 0.05139303769191017
+    },
+    "direction-60m-tpNone-slNone-80bp": {
+      "trades": 23,
+      "mean_net_notional": -0.017166189701378946,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.09423439611399331,
+      "max_closed_trade_dd": 0.09423439611399331
+    },
+    "confidence70-5m-tp0.015-sl0.01-40bp": {
+      "trades": 245,
+      "mean_net_notional": -0.007960370032560879,
+      "win_rate": 0.00816326530612245,
+      "equity_return_25pct": -0.38621567071806595,
+      "max_closed_trade_dd": 0.38621567071806595
+    },
+    "confidence70-5m-tp0.015-sl0.01-80bp": {
+      "trades": 245,
+      "mean_net_notional": -0.01596132023503723,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.6245537761247317,
+      "max_closed_trade_dd": 0.6245537761247317
+    },
+    "confidence70-5m-tp0.025-sl0.01-40bp": {
+      "trades": 245,
+      "mean_net_notional": -0.007960324889293022,
+      "win_rate": 0.00816326530612245,
+      "equity_return_25pct": -0.3862144083025272,
+      "max_closed_trade_dd": 0.3862144083025272
+    },
+    "confidence70-5m-tp0.025-sl0.01-80bp": {
+      "trades": 245,
+      "mean_net_notional": -0.015961036203236963,
+      "win_rate": 0.004081632653061225,
+      "equity_return_25pct": -0.6245475184203143,
+      "max_closed_trade_dd": 0.6245475184203143
+    },
+    "confidence70-5m-tpNone-slNone-40bp": {
+      "trades": 245,
+      "mean_net_notional": -0.007947580955522036,
+      "win_rate": 0.00816326530612245,
+      "equity_return_25pct": -0.3857331840262964,
+      "max_closed_trade_dd": 0.3857331840262964
+    },
+    "confidence70-5m-tpNone-slNone-80bp": {
+      "trades": 245,
+      "mean_net_notional": -0.015948352359590304,
+      "win_rate": 0.004081632653061225,
+      "equity_return_25pct": -0.6242539554941234,
+      "max_closed_trade_dd": 0.6242539554941234
+    },
+    "confidence70-15m-tp0.015-sl0.01-40bp": {
+      "trades": 92,
+      "mean_net_notional": -0.008235189652269683,
+      "win_rate": 0.043478260869565216,
+      "equity_return_25pct": -0.17276050763922612,
+      "max_closed_trade_dd": 0.17276050763922612
+    },
+    "confidence70-15m-tp0.015-sl0.01-80bp": {
+      "trades": 92,
+      "mean_net_notional": -0.0162382911350502,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.31222770476838324,
+      "max_closed_trade_dd": 0.31222770476838324
+    },
+    "confidence70-15m-tp0.025-sl0.01-40bp": {
+      "trades": 92,
+      "mean_net_notional": -0.00842605386918876,
+      "win_rate": 0.03260869565217391,
+      "equity_return_25pct": -0.1763966957105133,
+      "max_closed_trade_dd": 0.1763966957105133
+    },
+    "confidence70-15m-tp0.025-sl0.01-80bp": {
+      "trades": 92,
+      "mean_net_notional": -0.01642865672972941,
+      "win_rate": 0.010869565217391304,
+      "equity_return_25pct": -0.315249149907348,
+      "max_closed_trade_dd": 0.315249149907348
+    },
+    "confidence70-15m-tpNone-slNone-40bp": {
+      "trades": 90,
+      "mean_net_notional": -0.008165609209960628,
+      "win_rate": 0.022222222222222223,
+      "equity_return_25pct": -0.1680378706812693,
+      "max_closed_trade_dd": 0.1680378706812693
+    },
+    "confidence70-15m-tpNone-slNone-80bp": {
+      "trades": 90,
+      "mean_net_notional": -0.01616854314615967,
+      "win_rate": 0.011111111111111112,
+      "equity_return_25pct": -0.30551465960485,
+      "max_closed_trade_dd": 0.30551465960485
+    },
+    "confidence70-60m-tp0.015-sl0.01-40bp": {
+      "trades": 27,
+      "mean_net_notional": -0.008278411914008677,
+      "win_rate": 0.18518518518518517,
+      "equity_return_25pct": -0.05444978380958976,
+      "max_closed_trade_dd": 0.05444978380958976
+    },
+    "confidence70-60m-tp0.015-sl0.01-80bp": {
+      "trades": 27,
+      "mean_net_notional": -0.016288433447327198,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.1043652565249501,
+      "max_closed_trade_dd": 0.1043652565249501
+    },
+    "confidence70-60m-tp0.025-sl0.01-40bp": {
+      "trades": 25,
+      "mean_net_notional": -0.007063568705574556,
+      "win_rate": 0.2,
+      "equity_return_25pct": -0.0432660464763337,
+      "max_closed_trade_dd": 0.0432660464763337
+    },
+    "confidence70-60m-tp0.025-sl0.01-80bp": {
+      "trades": 25,
+      "mean_net_notional": -0.015073559483675619,
+      "win_rate": 0.04,
+      "equity_return_25pct": -0.09010982448520799,
+      "max_closed_trade_dd": 0.09010982448520799
+    },
+    "confidence70-60m-tpNone-slNone-40bp": {
+      "trades": 23,
+      "mean_net_notional": -0.0048300738029045135,
+      "win_rate": 0.2608695652173913,
+      "equity_return_25pct": -0.027459788417808606,
+      "max_closed_trade_dd": 0.027459788417808606
+    },
+    "confidence70-60m-tpNone-slNone-80bp": {
+      "trades": 23,
+      "mean_net_notional": -0.01284009791774498,
+      "win_rate": 0.08695652173913043,
+      "equity_return_25pct": -0.0713318851425967,
+      "max_closed_trade_dd": 0.0713318851425967
+    },
+    "shift10-5m-tp0.015-sl0.01-40bp": {
+      "trades": 218,
+      "mean_net_notional": -0.008044596486332978,
+      "win_rate": 0.013761467889908258,
+      "equity_return_25pct": -0.35526731329255923,
+      "max_closed_trade_dd": 0.35526731329255923
+    },
+    "shift10-5m-tp0.015-sl0.01-80bp": {
+      "trades": 218,
+      "mean_net_notional": -0.016046018721494075,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.5836855080196037,
+      "max_closed_trade_dd": 0.5836855080196037
+    },
+    "shift10-5m-tp0.025-sl0.01-40bp": {
+      "trades": 218,
+      "mean_net_notional": -0.008067728605218207,
+      "win_rate": 0.013761467889908258,
+      "equity_return_25pct": -0.35607872030850396,
+      "max_closed_trade_dd": 0.35607872030850396
+    },
+    "shift10-5m-tp0.025-sl0.01-80bp": {
+      "trades": 218,
+      "mean_net_notional": -0.016069057940303458,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.5842083944845614,
+      "max_closed_trade_dd": 0.5842083944845614
+    },
+    "shift10-5m-tpNone-slNone-40bp": {
+      "trades": 218,
+      "mean_net_notional": -0.00800402726058343,
+      "win_rate": 0.013761467889908258,
+      "equity_return_25pct": -0.3538313238961923,
+      "max_closed_trade_dd": 0.3538313238961923
+    },
+    "shift10-5m-tpNone-slNone-80bp": {
+      "trades": 218,
+      "mean_net_notional": -0.016005612424361992,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.58276014538401,
+      "max_closed_trade_dd": 0.58276014538401
+    },
+    "shift10-15m-tp0.015-sl0.01-40bp": {
+      "trades": 89,
+      "mean_net_notional": -0.008138209822782459,
+      "win_rate": 0.0449438202247191,
+      "equity_return_25pct": -0.16582911493950192,
+      "max_closed_trade_dd": 0.16582911493950192
+    },
+    "shift10-15m-tp0.015-sl0.01-80bp": {
+      "trades": 89,
+      "mean_net_notional": -0.016141210530022883,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.3022720431533952,
+      "max_closed_trade_dd": 0.3022720431533952
+    },
+    "shift10-15m-tp0.025-sl0.01-40bp": {
+      "trades": 88,
+      "mean_net_notional": -0.008077280069025243,
+      "win_rate": 0.045454545454545456,
+      "equity_return_25pct": -0.1630130554931788,
+      "max_closed_trade_dd": 0.1630130554931788
+    },
+    "shift10-15m-tp0.025-sl0.01-80bp": {
+      "trades": 88,
+      "mean_net_notional": -0.016079782932729998,
+      "win_rate": 0.011363636363636364,
+      "equity_return_25pct": -0.29850073911774666,
+      "max_closed_trade_dd": 0.29850073911774666
+    },
+    "shift10-15m-tpNone-slNone-40bp": {
+      "trades": 88,
+      "mean_net_notional": -0.007990604595037963,
+      "win_rate": 0.03409090909090909,
+      "equity_return_25pct": -0.16140067740753739,
+      "max_closed_trade_dd": 0.16140067740753739
+    },
+    "shift10-15m-tpNone-slNone-80bp": {
+      "trades": 88,
+      "mean_net_notional": -0.015993591094912236,
+      "win_rate": 0.011363636363636364,
+      "equity_return_25pct": -0.29715411475975373,
+      "max_closed_trade_dd": 0.29715411475975373
+    },
+    "shift10-60m-tp0.015-sl0.01-40bp": {
+      "trades": 27,
+      "mean_net_notional": -0.007928328058932977,
+      "win_rate": 0.14814814814814814,
+      "equity_return_25pct": -0.05220807324174104,
+      "max_closed_trade_dd": 0.05220807324174104
+    },
+    "shift10-60m-tp0.015-sl0.01-80bp": {
+      "trades": 27,
+      "mean_net_notional": -0.01593698805138725,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.10222934324429411,
+      "max_closed_trade_dd": 0.10222934324429411
+    },
+    "shift10-60m-tp0.025-sl0.01-40bp": {
+      "trades": 25,
+      "mean_net_notional": -0.007553115337712513,
+      "win_rate": 0.16,
+      "equity_return_25pct": -0.0462053252229514,
+      "max_closed_trade_dd": 0.0462053252229514
+    },
+    "shift10-60m-tp0.025-sl0.01-80bp": {
+      "trades": 25,
+      "mean_net_notional": -0.015564409875172854,
+      "win_rate": 0.04,
+      "equity_return_25pct": -0.09291824362852685,
+      "max_closed_trade_dd": 0.09291824362852685
+    },
+    "shift10-60m-tpNone-slNone-40bp": {
+      "trades": 23,
+      "mean_net_notional": -0.00620489795315181,
+      "win_rate": 0.17391304347826086,
+      "equity_return_25pct": -0.03513854853755782,
+      "max_closed_trade_dd": 0.03513854853755782
+    },
+    "shift10-60m-tpNone-slNone-80bp": {
+      "trades": 23,
+      "mean_net_notional": -0.014215352381848049,
+      "win_rate": 0.08695652173913043,
+      "equity_return_25pct": -0.07868120609949936,
+      "max_closed_trade_dd": 0.07868120609949936
+    },
+    "direction_shift_agree-5m-tp0.015-sl0.01-40bp": {
+      "trades": 212,
+      "mean_net_notional": -0.008055015471411145,
+      "win_rate": 0.009433962264150943,
+      "equity_return_25pct": -0.3477913514143427,
+      "max_closed_trade_dd": 0.3477913514143427
+    },
+    "direction_shift_agree-5m-tp0.015-sl0.01-80bp": {
+      "trades": 212,
+      "mean_net_notional": -0.016056317558336898,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.5737553998594735,
+      "max_closed_trade_dd": 0.5737553998594735
+    },
+    "direction_shift_agree-5m-tp0.025-sl0.01-40bp": {
+      "trades": 212,
+      "mean_net_notional": -0.008078802272906332,
+      "win_rate": 0.009433962264150943,
+      "equity_return_25pct": -0.3486121670550455,
+      "max_closed_trade_dd": 0.3486121670550455
+    },
+    "direction_shift_agree-5m-tp0.025-sl0.01-80bp": {
+      "trades": 212,
+      "mean_net_notional": -0.016080008830508814,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.5742907584320615,
+      "max_closed_trade_dd": 0.5742907584320615
+    },
+    "direction_shift_agree-5m-tpNone-slNone-40bp": {
+      "trades": 212,
+      "mean_net_notional": -0.008013298060027174,
+      "win_rate": 0.009433962264150943,
+      "equity_return_25pct": -0.3463387110830901,
+      "max_closed_trade_dd": 0.3463387110830901
+    },
+    "direction_shift_agree-5m-tpNone-slNone-80bp": {
+      "trades": 212,
+      "mean_net_notional": -0.016014767686757685,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.5728079650855415,
+      "max_closed_trade_dd": 0.5728079650855415
+    },
+    "direction_shift_agree-15m-tp0.015-sl0.01-40bp": {
+      "trades": 89,
+      "mean_net_notional": -0.0080506762368282,
+      "win_rate": 0.033707865168539325,
+      "equity_return_25pct": -0.16419819537781022,
+      "max_closed_trade_dd": 0.16419819537781022
+    },
+    "direction_shift_agree-15m-tp0.015-sl0.01-80bp": {
+      "trades": 89,
+      "mean_net_notional": -0.016052862767829336,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.3008924392447898,
+      "max_closed_trade_dd": 0.3008924392447898
+    },
+    "direction_shift_agree-15m-tp0.025-sl0.01-40bp": {
+      "trades": 87,
+      "mean_net_notional": -0.008122001601461567,
+      "win_rate": 0.034482758620689655,
+      "equity_return_25pct": -0.16213523878233005,
+      "max_closed_trade_dd": 0.16213523878233005
+    },
+    "direction_shift_agree-15m-tp0.025-sl0.01-80bp": {
+      "trades": 87,
+      "mean_net_notional": -0.01612373159604996,
+      "win_rate": 0.011494252873563218,
+      "equity_return_25pct": -0.2963439466744675,
+      "max_closed_trade_dd": 0.2963439466744675
+    },
+    "direction_shift_agree-15m-tpNone-slNone-40bp": {
+      "trades": 87,
+      "mean_net_notional": -0.008037881818469775,
+      "win_rate": 0.034482758620689655,
+      "equity_return_25pct": -0.16058857983391872,
+      "max_closed_trade_dd": 0.16058857983391872
+    },
+    "direction_shift_agree-15m-tpNone-slNone-80bp": {
+      "trades": 87,
+      "mean_net_notional": -0.016040445927548094,
+      "win_rate": 0.011494252873563218,
+      "equity_return_25pct": -0.29505521294048487,
+      "max_closed_trade_dd": 0.29505521294048487
+    },
+    "direction_shift_agree-60m-tp0.015-sl0.01-40bp": {
+      "trades": 26,
+      "mean_net_notional": -0.008689639383641161,
+      "win_rate": 0.15384615384615385,
+      "equity_return_25pct": -0.055018551475175204,
+      "max_closed_trade_dd": 0.055018551475175204
+    },
+    "direction_shift_agree-60m-tp0.015-sl0.01-80bp": {
+      "trades": 26,
+      "mean_net_notional": -0.016698770680162615,
+      "win_rate": 0.0,
+      "equity_return_25pct": -0.1031038974484011,
+      "max_closed_trade_dd": 0.1031038974484011
+    },
+    "direction_shift_agree-60m-tp0.025-sl0.01-40bp": {
+      "trades": 25,
+      "mean_net_notional": -0.007964552016703614,
+      "win_rate": 0.16,
+      "equity_return_25pct": -0.04865365528796406,
+      "max_closed_trade_dd": 0.04865365528796406
+    },
+    "direction_shift_agree-60m-tp0.025-sl0.01-80bp": {
+      "trades": 25,
+      "mean_net_notional": -0.015973194637790667,
+      "win_rate": 0.04,
+      "equity_return_25pct": -0.09523628233869108,
+      "max_closed_trade_dd": 0.09523628233869108
+    },
+    "direction_shift_agree-60m-tpNone-slNone-40bp": {
+      "trades": 23,
+      "mean_net_notional": -0.007508934051885888,
+      "win_rate": 0.17391304347826086,
+      "equity_return_25pct": -0.042346074365748776,
+      "max_closed_trade_dd": 0.042346074365748776
+    },
+    "direction_shift_agree-60m-tpNone-slNone-80bp": {
+      "trades": 23,
+      "mean_net_notional": -0.015519092966058468,
+      "win_rate": 0.08695652173913043,
+      "equity_return_25pct": -0.08557539417895021,
+      "max_closed_trade_dd": 0.08557539417895021
+    }
+  }
+}
