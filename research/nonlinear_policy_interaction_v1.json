@@ -1,0 +1,145 @@
+{
+  "source_blob": "4572cef788d31c08e29e7e1d88a1ff7c463500ac",
+  "source": "research/persistence_relative_state_v1.json",
+  "note": "Matched same horizon, engine, side and position policy; only model type differs. Descriptive correlated groups. Gross alpha is zero-fee including realized funding, not pure predictive return.",
+  "effects": {
+    "4h-netted": {
+      "pairs": 9,
+      "periods": {
+        "dev": {
+          "alpha_delta": -0.3956424694525493,
+          "turnover_delta": 53.723834741143875,
+          "active_fraction_delta": 0.11074901717359815,
+          "zero_cost_alpha_delta": 0.03615155069493291
+        },
+        "validation": {
+          "alpha_delta": -0.5080077375490768,
+          "turnover_delta": 121.91120483424523,
+          "active_fraction_delta": 0.09811973758975152,
+          "zero_cost_alpha_delta": -0.010664551425099724
+        },
+        "recent": {
+          "alpha_delta": -0.31097697642024147,
+          "turnover_delta": 75.64376395592717,
+          "active_fraction_delta": 0.07281449321970307,
+          "zero_cost_alpha_delta": 0.008192138158702419
+        }
+      }
+    },
+    "4h-hysteresis": {
+      "pairs": 9,
+      "periods": {
+        "dev": {
+          "alpha_delta": -0.16068814376035256,
+          "turnover_delta": 30.015237667289398,
+          "active_fraction_delta": 0.0031036623215393946,
+          "zero_cost_alpha_delta": 0.08379955752302035
+        },
+        "validation": {
+          "alpha_delta": -0.16548418819208838,
+          "turnover_delta": 51.02455631606859,
+          "active_fraction_delta": 0.00015496668216330445,
+          "zero_cost_alpha_delta": 0.04254349853523788
+        },
+        "recent": {
+          "alpha_delta": -0.11277316941250645,
+          "turnover_delta": 29.718154913504172,
+          "active_fraction_delta": 0.006271104679208895,
+          "zero_cost_alpha_delta": 0.012119032953914362
+        }
+      }
+    },
+    "4h-incremental": {
+      "pairs": 9,
+      "periods": {
+        "dev": {
+          "alpha_delta": -0.19254015233781382,
+          "turnover_delta": 27.42684706649399,
+          "active_fraction_delta": 0.048236085247258406,
+          "zero_cost_alpha_delta": 0.027870953559580927
+        },
+        "validation": {
+          "alpha_delta": -0.3096942074964251,
+          "turnover_delta": 74.70762363126215,
+          "active_fraction_delta": 0.065240973190764,
+          "zero_cost_alpha_delta": -0.005837631394765023
+        },
+        "recent": {
+          "alpha_delta": -0.20974005787436012,
+          "turnover_delta": 50.75745611674434,
+          "active_fraction_delta": 0.06322023905236639,
+          "zero_cost_alpha_delta": 0.004808980528400939
+        }
+      }
+    },
+    "24h-netted": {
+      "pairs": 9,
+      "periods": {
+        "dev": {
+          "alpha_delta": 0.03479601596876604,
+          "turnover_delta": 6.9899310091419204,
+          "active_fraction_delta": 0.052141527001862205,
+          "zero_cost_alpha_delta": 0.09247996332026782
+        },
+        "validation": {
+          "alpha_delta": -0.03183189287012236,
+          "turnover_delta": 10.932123951047128,
+          "active_fraction_delta": 0.08895087556175424,
+          "zero_cost_alpha_delta": 0.01262131713821057
+        },
+        "recent": {
+          "alpha_delta": 0.024622941111541827,
+          "turnover_delta": 2.3780981291243455,
+          "active_fraction_delta": 0.04628289649997319,
+          "zero_cost_alpha_delta": 0.03425582397937698
+        }
+      }
+    },
+    "24h-hysteresis": {
+      "pairs": 9,
+      "periods": {
+        "dev": {
+          "alpha_delta": -0.0010124953799333894,
+          "turnover_delta": 9.885209120809115,
+          "active_fraction_delta": 0.0006207324643078641,
+          "zero_cost_alpha_delta": 0.07961797046411012
+        },
+        "validation": {
+          "alpha_delta": -0.04101941128344642,
+          "turnover_delta": 15.807436834216531,
+          "active_fraction_delta": 0.0003099333643266829,
+          "zero_cost_alpha_delta": 0.02492727699615499
+        },
+        "recent": {
+          "alpha_delta": -0.044281466918913624,
+          "turnover_delta": 4.573848034371676,
+          "active_fraction_delta": -0.0016079755587715067,
+          "zero_cost_alpha_delta": -0.025144813085708668
+        }
+      }
+    },
+    "24h-incremental": {
+      "pairs": 9,
+      "periods": {
+        "dev": {
+          "alpha_delta": -0.03353774779448036,
+          "turnover_delta": 8.585678144117658,
+          "active_fraction_delta": 0.017406372853300243,
+          "zero_cost_alpha_delta": 0.036534314117221384
+        },
+        "validation": {
+          "alpha_delta": -0.05755716376193354,
+          "turnover_delta": 20.032437324114166,
+          "active_fraction_delta": 0.018286068495273526,
+          "zero_cost_alpha_delta": 0.024091193517378668
+        },
+        "recent": {
+          "alpha_delta": 0.0007217322895906227,
+          "turnover_delta": 5.387381720851587,
+          "active_fraction_delta": 0.012863804470172066,
+          "zero_cost_alpha_delta": 0.022914066958889572
+        }
+      }
+    }
+  }
+}
