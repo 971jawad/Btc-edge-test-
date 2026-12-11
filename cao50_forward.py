@@ -203,15 +203,34 @@ def history():
         if not line: continue
         r=json.loads(line); h=r.pop('record_sha256')
         if r['prev_sha256']!=prev or sha(canonical(r))!=h: raise ValueError('ledger chain verification failed')
-        if rows and r['slot']<=rows[-1]['slot']: raise ValueError('duplicate/nonmonotonic slot')
+        if rows:
+            p=rows[-1]
+            if r['slot']<p['slot']: raise ValueError('nonmonotonic slot')
+            if r['slot']==p['slot']:
+                if not (r.get('same_hour_recovery_attempt') is True and p['status']=='DATA_GAP_NO_FILL' and
+                        p.get('strict_required_sources') is True and r.get('strict_required_sources') is True and
+                        r.get('registered_protocol_sha256')==p.get('registered_protocol_sha256') and
+                        dt.datetime.fromisoformat(p['attempt_utc'])<dt.datetime.fromisoformat(r['attempt_utc']) and
+                        int(dt.datetime.fromisoformat(r['attempt_utc']).timestamp())//H*H==r['slot'] and
+                        r.get('coverage_credit') is False):
+                    raise ValueError('invalid duplicate hour; only a new same-hour attempt after a gap is allowed')
         r['record_sha256']=h; rows.append(r); prev=h
     return rows
+def verified_coverage(records,spec_sha):
+    # A missed scheduled observation never earns retroactive coverage credit.
+    return len({x['slot'] for x in records if x.get('registered_protocol_sha256')==spec_sha and
+                x.get('strict_required_sources') is True and x.get('coverage_credit',True) is True and
+                x['status'] in ('VERIFIED_OBSERVATION','RESUMED_AFTER_GAP')})
+def same_hour_retry(prior,slot,spec_sha):
+    return bool(prior and prior['slot']==slot and prior['status']=='DATA_GAP_NO_FILL' and
+                prior.get('strict_required_sources') is True and prior.get('registered_protocol_sha256')==spec_sha)
 def main():
     spec_path=P/'frozen/cao50/forward_protocol.json'
     spec_raw=spec_path.read_bytes()
     spec=json.loads(spec_raw)
     if spec['protocol_id']!=VERSION or spec['registered_utc_date']!='2026-12-08' or spec['first_eligible_utc']!='2026-12-09T00:00:00Z': raise ValueError('registered protocol mismatch')
     spec_sha=sha(spec_raw)
+    if spec_sha!='17dfa53dd2b5fe96620db5875ef1447dffde0133eb28fc2ad6a8ae1f50fe3089': raise ValueError('frozen registered protocol hash changed')
     if os.getenv('TRADING_MODE','paper')!='paper': raise ValueError('paper only')
     t=now(); slot=int(t)//H*H; old=history()
     if slot<START: raise ValueError('before registration')
@@ -219,8 +238,9 @@ def main():
     strict_rows=[x for x in old if x.get('registered_protocol_sha256')==spec_sha and x.get('strict_required_sources') is True]
     anchor=next((x for x in reversed(strict_rows) if x['status'] in ('VERIFIED_OBSERVATION','RESUMED_AFTER_GAP')), {})
     accounts=copy.deepcopy(anchor.get('accounts',initial()))
-    if old and prior['slot']>=slot:
-        # Audit-only refresh. Never create a second observation in a previously recorded hour.
+    retry_current=same_hour_retry(prior,slot,spec_sha)
+    if old and prior['slot']>=slot and not retry_current:
+        # No second fill in an already verified hour, and no historical retry.
         if prior.get('registered_protocol_sha256')!=spec_sha or prior.get('strict_required_sources') is not True:
             display=copy.deepcopy(prior)
             display['status']='PRIOR_ADAPTER_RECORD_EXCLUDED'
@@ -228,12 +248,12 @@ def main():
             display['fills']=[]
             display.pop('observed_equity',None)
             display['audit_only']=True
-            verified=sum(x['status'] in ('VERIFIED_OBSERVATION','RESUMED_AFTER_GAP') for x in strict_rows)
+            verified=verified_coverage(strict_rows,spec_sha)
             eligible=(prior['slot']-START)//H+1
             s={'protocol':VERSION,'latest':display,'eligible_slots':eligible,'ledger_records':len(old),'verified_slots':verified,'unverified_slots':eligible-verified,'coverage':verified/eligible,'ledger_chain_verified':True,'registered_protocol_sha256':spec_sha,'prior_nonconforming_adapter_records':len(old)-len(strict_rows),'audit_note':'Earlier adapter records are immutable and excluded from verification; nonconforming comparator fills are not carried forward. Display is an audit, not a new observation. Original standalone OFAC-7 not authenticated.','performance':'Inconclusive. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.','pre_migration_continuity_verified':False,'initial_capital_usd_per_account':10000}
             SUMMARY.write_text(json.dumps(s,indent=2,allow_nan=False)+'\n')
         print('Slot already recorded; audit only; no duplicate or backfill'); return
-    r={'protocol':VERSION,'registered_protocol_sha256':spec_sha,'strict_required_sources':True,'slot':slot,'slot_utc':utc(slot),'attempt_utc':utc(t),'prev_sha256':prior.get('record_sha256'),'accounts':accounts,'fills':[],'sources':[],'errors':{},'prior_unrecorded_slots':max(0,(slot-prior.get('slot',START-H))//H-1),'status':'DATA_GAP_NO_FILL','code_sha256':sha(pathlib.Path(__file__).read_bytes()),'ofac_replay':(strict_rows[-1].get('ofac_replay',{}) if strict_rows else {})}
+    r={'protocol':VERSION,'registered_protocol_sha256':spec_sha,'strict_required_sources':True,'same_hour_recovery_attempt':retry_current,'coverage_credit':not retry_current,'slot':slot,'slot_utc':utc(slot),'attempt_utc':utc(t),'prev_sha256':prior.get('record_sha256'),'accounts':accounts,'fills':[],'sources':[],'errors':{},'prior_unrecorded_slots':max(0,(slot-prior.get('slot',START-H))//H-1),'status':'DATA_GAP_NO_FILL','code_sha256':sha(pathlib.Path(__file__).read_bytes()),'ofac_replay':(strict_rows[-1].get('ofac_replay',{}) if strict_rows else {})}
     ev=r['sources']; today=slot//D*D; futures={}; live=False
     try:
         rows=daily(today,ev); r['model']=arm_cycle(rows,slot,ev)
@@ -251,6 +271,7 @@ def main():
     try:
         r['ofac_replay']=replay_ofac(slot,futures,ev,r['ofac_replay'])
         r['binance_signal_inputs_verified']=True
+        r['ofac_replay_availability']='reconstructed from exact completed candles available at actual decision time; not certification of an earlier missed midnight decision'
         r['binance_input_mode']='official live final kline plus exact required historical windows' if live else 'checksum-verified official archive / previously verified frozen daily signal'
         r['binance_latest_hour_verified']=live
     except Exception as e: r['errors']['ofac_reconstruction']=str(e)
@@ -275,8 +296,8 @@ def main():
         r['diagnostic_mark_only']={n:a['cash']+a['btc']*r['quote']['mid'] for n,a in accounts.items()}
     r['completed_utc']=utc(now()); r['record_sha256']=sha(canonical(r))
     with LEDGER.open('a') as f: f.write(canonical(r).decode()+'\n'); f.flush(); os.fsync(f.fileno())
-    obs=old+[r]; verified=sum(x.get('registered_protocol_sha256')==spec_sha and x.get('strict_required_sources') is True and x['status'] in ('VERIFIED_OBSERVATION','RESUMED_AFTER_GAP') for x in obs); eligible=(slot-START)//H+1
-    summary={'protocol':VERSION,'latest':r,'eligible_slots':eligible,'ledger_records':len(obs),'verified_slots':verified,'unverified_slots':eligible-verified,'coverage':verified/eligible,'ledger_chain_verified':True,'registered_protocol_sha256':spec_sha,'prior_nonconforming_adapter_records':sum(x.get('registered_protocol_sha256')!=spec_sha or x.get('strict_required_sources') is not True for x in obs),'audit_note':'Earlier adapter records remain immutable but are excluded from verified coverage; nonconforming comparator fills are not carried into exact protocol holdings. Original standalone OFAC-7 not authenticated.','hourly_derived_daily_closes':True,'pre_migration_continuity_verified':False,'official_final_live_source_required':True,'performance':'Inconclusive; no certification. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.','initial_capital_usd_per_account':10000}
+    obs=old+[r]; verified=verified_coverage(obs,spec_sha); eligible=(slot-START)//H+1
+    summary={'protocol':VERSION,'latest':r,'eligible_slots':eligible,'ledger_records':len(obs),'same_hour_recovery_attempts':sum(bool(x.get('same_hour_recovery_attempt')) for x in obs),'coverage_policy':'Unique eligible hours; previously failed hours receive no retroactive coverage credit. A new same-hour attempt can resume only at its actual observed time and quote.','verified_slots':verified,'unverified_slots':eligible-verified,'coverage':verified/eligible,'ledger_chain_verified':True,'registered_protocol_sha256':spec_sha,'prior_nonconforming_adapter_records':sum(x.get('registered_protocol_sha256')!=spec_sha or x.get('strict_required_sources') is not True for x in obs),'audit_note':'Earlier adapter records remain immutable but are excluded from verified coverage; nonconforming comparator fills are not carried into exact protocol holdings. Original standalone OFAC-7 not authenticated.','hourly_derived_daily_closes':True,'pre_migration_continuity_verified':False,'official_final_live_source_required':True,'performance':'Inconclusive; no certification. Full risk and bootstrap reporting not implemented. OFREV remains external unchanged.','initial_capital_usd_per_account':10000}
     SUMMARY.write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     print(json.dumps({'status':r['status'],'errors':r['errors'],'slot':r['slot_utc'],'records':len(obs),'verified':verified,'model':r.get('model'),'ofac':r.get('ofac_replay'),'hash':r['record_sha256']},indent=2))
 if __name__=='__main__': main()
