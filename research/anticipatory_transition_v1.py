@@ -55,7 +55,7 @@ def main():
                 future=ids+24-hr
                 # Benefit per incremental notional before fees, incl earlier actual funding.
                 fsum=np.r_[0.,np.cumsum(fr*o)]
-                payoff=direction[ids]*((o[future]-o[ids])-(fsum[future]-fsum[ids]))/o[ids]
+                payoff=direction[ids]*((o[future]-o[ids])-(fsum[future+1]-fsum[ids+1]))/o[ids]
                 # Future core value is a training label only, not available for current decisions.
                 correct=(cores[k][future]==proposed[k][ids]).astype(float)
                 test=np.arange(start+hr,min(end,n),24);test=test[delta[test]!=0]
