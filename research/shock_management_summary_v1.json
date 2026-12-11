@@ -1,0 +1,802 @@
+{
+  "note": "486 configurations. 3 shock definitions, continuation/reversal, immediate versus delayed and flow-confirmed entries, 4/8h or adaptive management, long/short/both, trend/counter/none. 2% stop common to all. 5m next-open and stop-first proxy, 25% allocation, settled funding and traded open proxy. 0/40/80bp per side; independent starts, UTC flat. Reused history, no actual orderbook or untouched holdout. Paired component deltas descriptive; improvement can reflect reduced exposure. Within-batch tests only. No deployment.",
+  "count": 486,
+  "bars": 727488,
+  "eventcounts": {
+    "1h-2pct": 1214,
+    "4h-4pct": 556,
+    "1h-3sigma": 1109
+  },
+  "windows": {
+    "dev": [
+      121,
+      1089
+    ],
+    "validation": [
+      1103,
+      1820
+    ],
+    "recent": [
+      1834,
+      2526
+    ]
+  },
+  "shortlist": [],
+  "reality": {
+    "dev": {
+      "7": 1.0,
+      "30": 1.0
+    },
+    "validation": {
+      "7": 1.0,
+      "30": 1.0
+    },
+    "recent": {
+      "7": 1.0,
+      "30": 1.0
+    }
+  },
+  "bootstrap": {},
+  "passes": [],
+  "component_effects": {
+    "delay": {
+      "dev": {
+        "pairs": 162,
+        "mean_alpha_delta": 0.13896390467143424,
+        "mean_entry_delta": -89.04320987654322,
+        "improved_fraction": 0.9938271604938271
+      },
+      "validation": {
+        "pairs": 162,
+        "mean_alpha_delta": 0.07138945906701333,
+        "mean_entry_delta": -32.91358024691358,
+        "improved_fraction": 0.9629629629629629
+      },
+      "recent": {
+        "pairs": 162,
+        "mean_alpha_delta": 0.06296597312244263,
+        "mean_entry_delta": -29.85185185185185,
+        "improved_fraction": 0.9259259259259259
+      }
+    },
+    "flow_increment": {
+      "dev": {
+        "pairs": 162,
+        "mean_alpha_delta": 0.09163358577971338,
+        "mean_entry_delta": -57.351851851851855,
+        "improved_fraction": 1.0
+      },
+      "validation": {
+        "pairs": 162,
+        "mean_alpha_delta": 0.030486903907518632,
+        "mean_entry_delta": -18.808641975308642,
+        "improved_fraction": 0.9259259259259259
+      },
+      "recent": {
+        "pairs": 162,
+        "mean_alpha_delta": 0.03306971081983492,
+        "mean_entry_delta": -15.833333333333334,
+        "improved_fraction": 0.7962962962962963
+      }
+    },
+    "management": {
+      "dev": {
+        "pairs": 162,
+        "mean_alpha_delta": -0.005066767761418726,
+        "mean_entry_delta": 6.320987654320987,
+        "improved_fraction": 0.37037037037037035
+      },
+      "validation": {
+        "pairs": 162,
+        "mean_alpha_delta": -0.0040935124794466635,
+        "mean_entry_delta": 1.1481481481481481,
+        "improved_fraction": 0.4074074074074074
+      },
+      "recent": {
+        "pairs": 162,
+        "mean_alpha_delta": -0.002026218689973683,
+        "mean_entry_delta": 0.8209876543209876,
+        "improved_fraction": 0.4444444444444444
+      }
+    },
+    "shorter_hold": {
+      "dev": {
+        "pairs": 162,
+        "mean_alpha_delta": 0.0021764122040240086,
+        "mean_entry_delta": 4.5,
+        "improved_fraction": 0.4876543209876543
+      },
+      "validation": {
+        "pairs": 162,
+        "mean_alpha_delta": -0.0037947067826505825,
+        "mean_entry_delta": 0.9938271604938271,
+        "improved_fraction": 0.41975308641975306
+      },
+      "recent": {
+        "pairs": 162,
+        "mean_alpha_delta": -0.002654538311176504,
+        "mean_entry_delta": 0.7716049382716049,
+        "improved_fraction": 0.36419753086419754
+      }
+    },
+    "context": {
+      "dev": {
+        "pairs": 162,
+        "mean_alpha_delta": 0.12640276623726138,
+        "mean_entry_delta": -85.84567901234568,
+        "improved_fraction": 1.0
+      },
+      "validation": {
+        "pairs": 162,
+        "mean_alpha_delta": 0.06058536363560889,
+        "mean_entry_delta": -30.58641975308642,
+        "improved_fraction": 0.9506172839506173
+      },
+      "recent": {
+        "pairs": 162,
+        "mean_alpha_delta": 0.050880038297417954,
+        "mean_entry_delta": -27.09259259259259,
+        "improved_fraction": 0.9382716049382716
+      }
+    }
+  },
+  "leaders": [
+    {
+      "name": "4h-4pct-reverse-now-8h-long-none",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.20722888282162277,
+          "alpha": -0.25042235902115173,
+          "beta": 0.04298582422018736,
+          "max_dd": 0.46125842373630477,
+          "sharpe": -2.9733610462610454,
+          "sortino": -3.198723156750122,
+          "calmar": -0.4492685058042273,
+          "dd_aware_cagr": -0.11164281497868565,
+          "hac7": -5.226498339916621,
+          "hac30": -4.714876018496444,
+          "positive_days": 0.029958677685950414,
+          "annual_return": -0.22913702777839845,
+          "treynor": -5.330525398435636,
+          "entries": 151,
+          "long_entries": 151,
+          "short_entries": 0,
+          "mean_gross_notional": -7.28091864789743e-05,
+          "mean_net_account": -0.004044226258754225,
+          "win_rate": 0.2582781456953642,
+          "intraday_dd_envelope": 0.4631994508504341,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.02621574971509044,
+          "alpha": -0.030486381791136646,
+          "beta": 0.003979152678929174,
+          "max_dd": 0.05442133120447068,
+          "sharpe": -1.666530816279946,
+          "sortino": -1.71508102873943,
+          "calmar": -0.4817182736047595,
+          "dd_aware_cagr": -0.024789053717071997,
+          "hac7": -2.893864156325533,
+          "hac30": -2.8181904374845512,
+          "positive_days": 0.0041841004184100415,
+          "annual_return": -0.026438082597926297,
+          "treynor": -6.644148825433113,
+          "entries": 17,
+          "long_entries": 17,
+          "short_entries": 0,
+          "mean_gross_notional": 0.003919899863886731,
+          "mean_net_account": -0.003043603699120721,
+          "win_rate": 0.29411764705882354,
+          "intraday_dd_envelope": 0.07438842603225981,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.0044499288136519155,
+          "alpha": -0.0020193334701245776,
+          "beta": 0.013083720149451025,
+          "max_dd": 0.036615006747399925,
+          "sharpe": -0.17078462088577387,
+          "sortino": -0.23673547126240177,
+          "calmar": -0.1215329234909375,
+          "dd_aware_cagr": -0.004286994640114602,
+          "hac7": -0.11851258302441839,
+          "hac30": -0.13081345818665363,
+          "positive_days": 0.017341040462427744,
+          "annual_return": -0.0041629224137232435,
+          "treynor": -0.31817574559617234,
+          "entries": 22,
+          "long_entries": 22,
+          "short_entries": 0,
+          "mean_gross_notional": 0.014688494697308345,
+          "mean_net_account": -0.00035874748571562747,
+          "win_rate": 0.5454545454545454,
+          "intraday_dd_envelope": 0.046417157051573454,
+          "batch_bonferroni_p": 1.0
+        }
+      },
+      "gross": {
+        "dev": -7.28091864789743e-05,
+        "validation": 0.003919899863886731,
+        "recent": 0.014688494697308345
+      }
+    },
+    {
+      "name": "4h-4pct-reverse-now-8h-long-counter",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.09690527827409345,
+          "alpha": -0.11298727803650745,
+          "beta": 0.025966862532010238,
+          "max_dd": 0.2579930713269397,
+          "sharpe": -1.6841437116818323,
+          "sortino": -1.9234587822441407,
+          "calmar": -0.37561194095515454,
+          "dd_aware_cagr": -0.07190438790436832,
+          "hac7": -3.1587829072849614,
+          "hac30": -2.8999168124655497,
+          "positive_days": 0.02066115702479339,
+          "annual_return": -0.10012924215245181,
+          "treynor": -3.856039289653075,
+          "entries": 85,
+          "long_entries": 85,
+          "short_entries": 0,
+          "mean_gross_notional": 0.0035161874395664983,
+          "mean_net_account": -0.003140957807637878,
+          "win_rate": 0.3176470588235294,
+          "intraday_dd_envelope": 0.2720337831115355,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.010989497970687379,
+          "alpha": -0.012707631346608152,
+          "beta": 0.0016948819026636952,
+          "max_dd": 0.02916640283193994,
+          "sharpe": -0.9519519210838993,
+          "sortino": -1.0132574985881182,
+          "calmar": -0.3767861958846995,
+          "dd_aware_cagr": -0.010668973845953524,
+          "hac7": -1.6416563959892236,
+          "hac30": -1.5956418820871274,
+          "positive_days": 0.002789400278940028,
+          "annual_return": -0.010983297149663809,
+          "treynor": -6.480272833406468,
+          "entries": 10,
+          "long_entries": 10,
+          "short_entries": 0,
+          "mean_gross_notional": 0.007560182765778256,
+          "mean_net_account": -0.0021382136401752704,
+          "win_rate": 0.4,
+          "intraday_dd_envelope": 0.055380795403754624,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.007471112732001961,
+          "alpha": -0.005054458310384685,
+          "beta": 0.013162765967796981,
+          "max_dd": 0.036615006747399814,
+          "sharpe": -0.3003422820140635,
+          "sortino": -0.4100722522404252,
+          "calmar": -0.20404510051148675,
+          "dd_aware_cagr": -0.0071975578889091245,
+          "hac7": -0.30232589910431057,
+          "hac30": -0.33683318448932126,
+          "positive_days": 0.015895953757225433,
+          "annual_return": -0.007210997832282848,
+          "treynor": -0.5478330200449302,
+          "entries": 21,
+          "long_entries": 21,
+          "short_entries": 0,
+          "mean_gross_notional": 0.013508489227637133,
+          "mean_net_account": -0.000651012459222409,
+          "win_rate": 0.5238095238095238,
+          "intraday_dd_envelope": 0.04641715705157334,
+          "batch_bonferroni_p": 1.0
+        }
+      },
+      "gross": {
+        "dev": 0.0035161874395664983,
+        "validation": 0.007560182765778256,
+        "recent": 0.013508489227637133
+      }
+    },
+    {
+      "name": "4h-4pct-reverse-now-4h-long-counter",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.10041999864656492,
+          "alpha": -0.11589524321853927,
+          "beta": 0.023321288843952532,
+          "max_dd": 0.25758464521690627,
+          "sharpe": -1.9400305427597313,
+          "sortino": -2.1131045345722437,
+          "calmar": -0.38985242525618513,
+          "dd_aware_cagr": -0.07455334892250728,
+          "hac7": -3.234505708766142,
+          "hac30": -2.837875889030401,
+          "positive_days": 0.01859504132231405,
+          "annual_return": -0.10434721856025361,
+          "treynor": -4.474333269420142,
+          "entries": 85,
+          "long_entries": 85,
+          "short_entries": 0,
+          "mean_gross_notional": 0.002974560676533211,
+          "mean_net_account": -0.0032725617396092933,
+          "win_rate": 0.3176470588235294,
+          "intraday_dd_envelope": 0.2724163904977587,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.011085072489371961,
+          "alpha": -0.01192670656825289,
+          "beta": 0.0008667148504565323,
+          "max_dd": 0.0327283778291424,
+          "sharpe": -0.7761983179773647,
+          "sortino": -0.8305294070247035,
+          "calmar": -0.33869911143293685,
+          "dd_aware_cagr": -0.010722276048676363,
+          "hac7": -1.22875861191338,
+          "hac30": -1.2268587520212506,
+          "positive_days": 0.0041841004184100415,
+          "annual_return": -0.011044930644341663,
+          "treynor": -12.74344225038243,
+          "entries": 10,
+          "long_entries": 10,
+          "short_entries": 0,
+          "mean_gross_notional": 0.0075221244655035435,
+          "mean_net_account": -0.0021424848003442514,
+          "win_rate": 0.3,
+          "intraday_dd_envelope": 0.061819482733906916,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.016940990481865814,
+          "alpha": -0.014964412010392407,
+          "beta": 0.011816128164298152,
+          "max_dd": 0.04165238129443194,
+          "sharpe": -0.8777718545395896,
+          "sortino": -1.1188073178378042,
+          "calmar": -0.40672321618573276,
+          "dd_aware_cagr": -0.016235357886809798,
+          "hac7": -1.3105670206741928,
+          "hac30": -1.4508309365996752,
+          "positive_days": 0.010115606936416185,
+          "annual_return": -0.016900323310833753,
+          "treynor": -1.4302758971333136,
+          "entries": 21,
+          "long_entries": 21,
+          "short_entries": 0,
+          "mean_gross_notional": 0.009979505955922795,
+          "mean_net_account": -0.001525769567005464,
+          "win_rate": 0.3333333333333333,
+          "intraday_dd_envelope": 0.046835628571753274,
+          "batch_bonferroni_p": 1.0
+        }
+      },
+      "gross": {
+        "dev": 0.002974560676533211,
+        "validation": 0.0075221244655035435,
+        "recent": 0.009979505955922795
+      }
+    },
+    {
+      "name": "4h-4pct-reverse-now-8h-both-counter",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.18069247840546765,
+          "alpha": -0.20187561586533054,
+          "beta": 0.010692570180497796,
+          "max_dd": 0.41874644387333537,
+          "sharpe": -2.7041272165399612,
+          "sortino": -3.081523542354039,
+          "calmar": -0.4315080905143745,
+          "dd_aware_cagr": -0.10502814563851863,
+          "hac7": -4.341354087748476,
+          "hac30": -4.259336022456703,
+          "positive_days": 0.03615702479338843,
+          "annual_return": -0.19658096577411746,
+          "treynor": -18.384818846703663,
+          "entries": 159,
+          "long_entries": 85,
+          "short_entries": 74,
+          "mean_gross_notional": 0.002708800240739801,
+          "mean_net_account": -0.0032908891009245747,
+          "win_rate": 0.2830188679245283,
+          "intraday_dd_envelope": 0.4316762340389769,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.05398830809861832,
+          "alpha": -0.04953376833814313,
+          "beta": -0.005615828148240898,
+          "max_dd": 0.10666829661010335,
+          "sharpe": -2.4828526279861327,
+          "sortino": -2.5021019704827694,
+          "calmar": -0.506132654353315,
+          "dd_aware_cagr": -0.04822946723687726,
+          "hac7": -3.310397675588699,
+          "hac30": -3.217202225245588,
+          "positive_days": 0.002789400278940028,
+          "annual_return": -0.0552471838303704,
+          "treynor": 9.837762547572977,
+          "entries": 24,
+          "long_entries": 10,
+          "short_entries": 14,
+          "mean_gross_notional": -0.0020958156979984425,
+          "mean_net_account": -0.004514802521245487,
+          "win_rate": 0.16666666666666666,
+          "intraday_dd_envelope": 0.11523346530987011,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.01720974701899247,
+          "alpha": -0.015344021652161246,
+          "beta": 0.010299811844956971,
+          "max_dd": 0.04701367749239549,
+          "sharpe": -0.6653890075008033,
+          "sortino": -0.8658134548239541,
+          "calmar": -0.366058303390033,
+          "dd_aware_cagr": -0.016400653522915844,
+          "hac7": -0.8569555619531797,
+          "hac30": -0.9603549234847295,
+          "positive_days": 0.017341040462427744,
+          "annual_return": -0.01703150522256784,
+          "treynor": -1.6535744030029893,
+          "entries": 25,
+          "long_entries": 21,
+          "short_entries": 4,
+          "mean_gross_notional": 0.010917478424794326,
+          "mean_net_account": -0.0012915946974265122,
+          "win_rate": 0.48,
+          "intraday_dd_envelope": 0.054275062003477204,
+          "batch_bonferroni_p": 1.0
+        }
+      },
+      "gross": {
+        "dev": 0.002708800240739801,
+        "validation": -0.0020958156979984425,
+        "recent": 0.010917478424794326
+      }
+    },
+    {
+      "name": "4h-4pct-reverse-now-4h-long-none",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.21127174866582732,
+          "alpha": -0.2533365277772208,
+          "beta": 0.037574975981157985,
+          "max_dd": 0.46903162230345974,
+          "sharpe": -3.329428997303712,
+          "sortino": -3.452707704559383,
+          "calmar": -0.450442440593347,
+          "dd_aware_cagr": -0.11217861764220552,
+          "hac7": -5.199150430946111,
+          "hac30": -4.446991825691489,
+          "positive_days": 0.024793388429752067,
+          "annual_return": -0.234730491375531,
+          "treynor": -6.246989791643164,
+          "entries": 151,
+          "long_entries": 151,
+          "short_entries": 0,
+          "mean_gross_notional": -0.0004999402732794925,
+          "mean_net_account": -0.00414182968323864,
+          "win_rate": 0.23841059602649006,
+          "intraday_dd_envelope": 0.47094464343132925,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.018540908264891853,
+          "alpha": -0.0207747788345457,
+          "beta": 0.0021544714059120963,
+          "max_dd": 0.041527679152448815,
+          "sharpe": -1.1487199408384172,
+          "sortino": -1.227327342959928,
+          "calmar": -0.4464710921317771,
+          "dd_aware_cagr": -0.017770947375272437,
+          "hac7": -1.8965952656441474,
+          "hac30": -1.960079888253824,
+          "positive_days": 0.005578800557880056,
+          "annual_return": -0.0185828687576758,
+          "treynor": -8.625256620571733,
+          "entries": 17,
+          "long_entries": 17,
+          "short_entries": 0,
+          "mean_gross_notional": 0.007559796674758655,
+          "mean_net_account": -0.0021313088071743883,
+          "win_rate": 0.23529411764705882,
+          "intraday_dd_envelope": 0.06488482679396157,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.017366030789619957,
+          "alpha": -0.015394856604950066,
+          "beta": 0.01182733852532781,
+          "max_dd": 0.04243780265065422,
+          "sharpe": -0.8998430516508938,
+          "sortino": -1.146534764345997,
+          "calmar": -0.40921135650156576,
+          "dd_aware_cagr": -0.01662905460214488,
+          "hac7": -1.3476001765670007,
+          "hac30": -1.4875605371571692,
+          "positive_days": 0.010115606936416185,
+          "annual_return": -0.01733260457001603,
+          "treynor": -1.465469558759893,
+          "entries": 22,
+          "long_entries": 22,
+          "short_entries": 0,
+          "mean_gross_notional": 0.0101105402011324,
+          "mean_net_account": -0.001493669036419802,
+          "win_rate": 0.3181818181818182,
+          "intraday_dd_envelope": 0.04904238774049696,
+          "batch_bonferroni_p": 1.0
+        }
+      },
+      "gross": {
+        "dev": -0.0004999402732794925,
+        "validation": 0.007559796674758655,
+        "recent": 0.0101105402011324
+      }
+    },
+    {
+      "name": "4h-4pct-reverse-now-4h-both-counter",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.16797310096585416,
+          "alpha": -0.18658842438932918,
+          "beta": 0.010508826235121076,
+          "max_dd": 0.38818126839938905,
+          "sharpe": -2.591105080935875,
+          "sortino": -3.034886477452635,
+          "calmar": -0.4327182031695338,
+          "dd_aware_cagr": -0.10276908957595025,
+          "hac7": -4.166655211105172,
+          "hac30": -3.99486309006659,
+          "positive_days": 0.030991735537190084,
+          "annual_return": -0.18138475896136608,
+          "treynor": -17.260230105924506,
+          "entries": 159,
+          "long_entries": 85,
+          "short_entries": 74,
+          "mean_gross_notional": 0.0037549491522558083,
+          "mean_net_account": -0.0030393950434412014,
+          "win_rate": 0.2641509433962264,
+          "intraday_dd_envelope": 0.3936436260465619,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.04959182645912419,
+          "alpha": -0.044387808836246496,
+          "beta": -0.0061012415627016495,
+          "max_dd": 0.0967443258113776,
+          "sharpe": -2.2037684443052585,
+          "sortino": -2.2475485506662363,
+          "calmar": -0.5126070810169618,
+          "dd_aware_cagr": -0.04479409864258138,
+          "hac7": -2.857110385736446,
+          "hac30": -2.8134764833836448,
+          "positive_days": 0.005578800557880056,
+          "annual_return": -0.05059507286676706,
+          "treynor": 8.292586409963974,
+          "entries": 24,
+          "long_entries": 10,
+          "short_entries": 14,
+          "mean_gross_notional": -0.00048541268851047537,
+          "mean_net_account": -0.004130582799740405,
+          "win_rate": 0.16666666666666666,
+          "intraday_dd_envelope": 0.10524295962960928,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.022173091247695842,
+          "alpha": -0.020467676180964414,
+          "beta": 0.010701077543213882,
+          "max_dd": 0.05129946368226468,
+          "sharpe": -1.1084759828810653,
+          "sortino": -1.3870750199819089,
+          "calmar": -0.43222851967868725,
+          "dd_aware_cagr": -0.02103562355851113,
+          "hac7": -1.702222170033422,
+          "hac30": -1.8790270976821657,
+          "positive_days": 0.011560693641618497,
+          "annual_return": -0.0222209016584436,
+          "treynor": -2.0765106662118384,
+          "entries": 25,
+          "long_entries": 21,
+          "short_entries": 4,
+          "mean_gross_notional": 0.009313383547615088,
+          "mean_net_account": -0.0016851357750841572,
+          "win_rate": 0.32,
+          "intraday_dd_envelope": 0.05497007825618738,
+          "batch_bonferroni_p": 1.0
+        }
+      },
+      "gross": {
+        "dev": 0.0037549491522558083,
+        "validation": -0.00048541268851047537,
+        "recent": 0.009313383547615088
+      }
+    },
+    {
+      "name": "4h-4pct-reverse-now-adaptive-long-counter",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.1001345422587212,
+          "alpha": -0.11479051377088367,
+          "beta": 0.02181479563035712,
+          "max_dd": 0.2526537064075087,
+          "sharpe": -1.9065973898389506,
+          "sortino": -2.0896591903287702,
+          "calmar": -0.39633118263942185,
+          "dd_aware_cagr": -0.07483517901763598,
+          "hac7": -3.1934471125862625,
+          "hac30": -2.9802368542160926,
+          "positive_days": 0.01859504132231405,
+          "annual_return": -0.10398846078228348,
+          "treynor": -4.766877606571515,
+          "entries": 87,
+          "long_entries": 87,
+          "short_entries": 0,
+          "mean_gross_notional": 0.0033150998817209508,
+          "mean_net_account": -0.0031879828249675064,
+          "win_rate": 0.27586206896551724,
+          "intraday_dd_envelope": 0.2729212912025617,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.01602103629994811,
+          "alpha": -0.017766951285907447,
+          "beta": 0.0016827370232355278,
+          "max_dd": 0.035333316150369054,
+          "sharpe": -1.1662273023891556,
+          "sortino": -1.1904304092528835,
+          "calmar": -0.45342577616453844,
+          "dd_aware_cagr": -0.015454959959305506,
+          "hac7": -1.9231861060128612,
+          "hac30": -1.942222421208067,
+          "positive_days": 0.002789400278940028,
+          "annual_return": -0.016054973012336195,
+          "treynor": -9.54098756409725,
+          "entries": 10,
+          "long_entries": 10,
+          "short_entries": 0,
+          "mean_gross_notional": 0.003493443655643491,
+          "mean_net_account": -0.0031390995977592095,
+          "win_rate": 0.3,
+          "intraday_dd_envelope": 0.060186670343290616,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.023509608350749334,
+          "alpha": -0.021690876216033387,
+          "beta": 0.011644402869795917,
+          "max_dd": 0.04645126921969678,
+          "sharpe": -1.2065584803510667,
+          "sortino": -1.6121214064765337,
+          "calmar": -0.5061133688200823,
+          "dd_aware_cagr": -0.022417557203999045,
+          "hac7": -2.1234692694055917,
+          "hac30": -2.7571067328180403,
+          "positive_days": 0.0072254335260115606,
+          "annual_return": -0.023598652671153488,
+          "treynor": -2.0266090872178046,
+          "entries": 21,
+          "long_entries": 21,
+          "short_entries": 0,
+          "mean_gross_notional": 0.007540126444668812,
+          "mean_net_account": -0.0021304980624185597,
+          "win_rate": 0.23809523809523808,
+          "intraday_dd_envelope": 0.05160856159058613,
+          "batch_bonferroni_p": 1.0
+        }
+      },
+      "gross": {
+        "dev": 0.0033150998817209508,
+        "validation": 0.003493443655643491,
+        "recent": 0.007540126444668812
+      }
+    },
+    {
+      "name": "4h-4pct-reverse-now-adaptive-long-none",
+      "metrics": {
+        "dev": {
+          "days": 968,
+          "cagr": -0.2137809205440031,
+          "alpha": -0.2558687735045061,
+          "beta": 0.036346618405795436,
+          "max_dd": 0.4717397039215182,
+          "sharpe": -3.345040398155494,
+          "sortino": -3.4820813894647267,
+          "calmar": -0.453175594012687,
+          "dd_aware_cagr": -0.11293197238250548,
+          "hac7": -5.243348191611754,
+          "hac30": -4.566797384852416,
+          "positive_days": 0.023760330578512397,
+          "annual_return": -0.2378709840854078,
+          "treynor": -6.544514854990732,
+          "entries": 153,
+          "long_entries": 153,
+          "short_entries": 0,
+          "mean_gross_notional": -0.0005078351215649687,
+          "mean_net_account": -0.004142863490211683,
+          "win_rate": 0.20915032679738563,
+          "intraday_dd_envelope": 0.4740543130898043,
+          "batch_bonferroni_p": 1.0
+        },
+        "validation": {
+          "days": 717,
+          "cagr": -0.025510021899299518,
+          "alpha": -0.02927818948095821,
+          "beta": 0.003498537499483284,
+          "max_dd": 0.049494872468472395,
+          "sharpe": -1.6568849340750318,
+          "sortino": -1.6797753220843161,
+          "calmar": -0.5154073670065334,
+          "dd_aware_cagr": -0.02424740661872575,
+          "hac7": -2.852852027400165,
+          "hac30": -2.974659508398297,
+          "positive_days": 0.002789400278940028,
+          "annual_return": -0.02571885721115806,
+          "treynor": -7.351316718759368,
+          "entries": 17,
+          "long_entries": 17,
+          "short_entries": 0,
+          "mean_gross_notional": 0.004193351107310796,
+          "mean_net_account": -0.0029632100729051394,
+          "win_rate": 0.17647058823529413,
+          "intraday_dd_envelope": 0.06873469640453822,
+          "batch_bonferroni_p": 1.0
+        },
+        "recent": {
+          "days": 692,
+          "cagr": -0.02425121248203599,
+          "alpha": -0.02244685088323252,
+          "beta": 0.011664091231679725,
+          "max_dd": 0.047823769729223864,
+          "sharpe": -1.2437618309113656,
+          "sortino": -1.659758738549301,
+          "calmar": -0.5070953757795614,
+          "dd_aware_cagr": -0.02309142808064062,
+          "hac7": -2.190723300171419,
+          "hac30": -2.7880147785598592,
+          "positive_days": 0.0072254335260115606,
+          "annual_return": -0.024357853007685934,
+          "treynor": -2.0882769625060797,
+          "entries": 22,
+          "long_entries": 22,
+          "short_entries": 0,
+          "mean_gross_notional": 0.007668441367093089,
+          "mean_net_account": -0.00209908272494629,
+          "win_rate": 0.22727272727272727,
+          "intraday_dd_envelope": 0.05439120623701099,
+          "batch_bonferroni_p": 1.0
+        }
+      },
+      "gross": {
+        "dev": -0.0005078351215649687,
+        "validation": 0.004193351107310796,
+        "recent": 0.007668441367093089
+      }
+    }
+  ],
+  "positive_all": []
+}
