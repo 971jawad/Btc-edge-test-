@@ -43,6 +43,22 @@ jobs:
             done
             test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || git merge-base --is-ancestor HEAD origin/main
           fi
+      - name: Ensure live collector is running when the latest candle is missing
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          j=json.load(open('transition-coverage/summary.json'))
+          if not j['last_hour_available']:
+              active=[]
+              for status in ('queued','in_progress','waiting','pending','requested'):
+                  q=subprocess.run(['gh','run','list','--workflow','transition-feed.yml','--status',status,'--limit','10','--json','databaseId'],capture_output=True,text=True)
+                  if q.returncode:raise RuntimeError('Could not verify collector status: '+q.stderr[-300:])
+                  active.extend(json.loads(q.stdout))
+              if not active:
+                  subprocess.run(['gh','workflow','run','transition-feed.yml','--ref','main'],check=True)
+                  print('Requested collector restart because latest candle is missing')
+              else:print('Collector already active:',active)
+          PY
       - name: Request fresh prospective observation when data recovered
         run: |
           python - <<'PY'
