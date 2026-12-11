@@ -5,7 +5,7 @@ import numpy as np, math, json, pathlib, datetime as dt
 import interrupted_replay as ir
 from intraday_funding_audit import funding
 from positive_component_hybrid_v1 import build
-from november_intraday_overlay_v1 import roll,lag,fine_month
+from november_intraday_overlay_v1 import roll,lag
 from cross_market_intraday_v1 import acquire
 from cross_asset_transition_v1 import carry
 from mechanism_discovery_v1 import stats,boot,stamp
@@ -74,7 +74,7 @@ def replay(b,fr,cores,events,reg,vr,s,e,fee,specs):
         # drift retained unless a component changes.
         target=core+tact
         ch=np.abs(target-q)>1e-13
-        bounded=np.clip(target,-.375*eq/o[i],.5*eq/o[i])
+        bounded=np.minimum(np.maximum(target,np.minimum(core,-.375*eq/o[i])),np.maximum(core,.5*eq/o[i]))
         # Do not clip the original unmodified core on drift; only clip if adding risk.
         riskadd=ch&(abs(target)>abs(core))&(tact!=0)
         target=np.where(riskadd,bounded,target)
@@ -162,7 +162,7 @@ def main():
             u=list(x);u[idx]=z;k=lookup.get(tuple(u))
             if k is not None:pairs.append((j,k))
         effects[field]={p:{'pairs':len(pairs),**{m:float(np.mean([R[names[k]]['80bp'][p][m]-R[names[j]]['80bp'][p][m] for j,k in pairs])) for m in ('incremental_annual_mean','gross_price_pnl','fees','turnover','mean_abs_exposure')}} for p in W}
-    out={'note':'Finite exhaustive factorial: four structural contexts including cash, six bottom-up event families, three top-down regime gates, two tactical sizes, two persistence horizons, full or trim-only netting. Hourly signals and fills, 4h review, actual settled funding (traded open mark proxy), 40/80bp per side. Existing core and tactical quantities netted, no actual queue fills. 499 joint centered circular block incremental reality-check resamples, 999 paired block intervals for development shortlist. All historical windows reused; November nested in recent. Carry independently uses archived spot and funding, retrospective gap exclusions and last-hour-open flatten, while directional terminal exit is next boundary open. No complete global correction, prospective holdout, DSR/PBO or Kelly. No deployment.','count':N,'windows':W,'shortlist':[names[j] for j in shortlist],'stable':[names[j] for j in stable],'passes':passed,'incremental_reality_30d':rc,'incremental_ci':ci,'effects':effects,'hybrid':hybrid,'results':R}
+    out={'note':'Finite exhaustive factorial: four structural contexts including cash, six bottom-up event families, three top-down regime gates, two tactical sizes, two persistence horizons, full or trim-only netting. Hourly signals and fills, 4h review, actual settled funding (traded open mark proxy), 40/80bp per side. Existing core and tactical quantities netted, no actual queue fills. Overlay changes count tactical state transitions, not necessarily distinct executed fills; total changes counts net quantity changes. 499 joint centered circular block incremental reality-check resamples, 999 paired block intervals for development shortlist. All historical windows reused; November nested in recent. Carry independently uses archived spot and funding, retrospective gap exclusions and last-hour-open flatten, while directional terminal exit is next boundary open. No complete global correction, prospective holdout, DSR/PBO or Kelly. No deployment.','count':N,'windows':W,'shortlist':[names[j] for j in shortlist],'stable':[names[j] for j in stable],'passes':passed,'incremental_reality_30d':rc,'incremental_ci':ci,'effects':effects,'hybrid':hybrid,'results':R}
     (ROOT/'allweather_components_v1.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
     summary={k:v for k,v in out.items() if k not in ('results','hybrid')}
     summary['baseline']={names[j]:R[names[j]] for j in baseidx.values()}
