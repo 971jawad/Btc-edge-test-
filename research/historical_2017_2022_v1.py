@@ -24,14 +24,17 @@ def spotdata():
         if p.exists() and meta.exists():raw=p.read_bytes();sha=json.loads(meta.read_text())['sha256']
         else:raw=get(url);sha=get(url+'.CHECKSUM').decode().split()[0]
         assert hashlib.sha256(raw).hexdigest()==sha
-        rows={}
+        rows={};invalid=[];duplicates=set()
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             for r in csv.reader(io.TextIOWrapper(z.open(z.namelist()[0]),encoding='utf-8-sig')):
                 if not r or not r[0].isdigit():continue
                 t=int(r[0])//1000;v=tuple(map(float,[r[1],r[2],r[3],r[4],r[7],r[10]]))
-                assert t%H==0 and t not in rows and 0<v[2]<=min(v[0],v[3])<=max(v[0],v[3])<=v[1] and 0<=v[5]<=v[4]
+                if t in rows or t in duplicates:
+                    rows.pop(t,None);duplicates.add(t);invalid.append(t);continue
+                if t%H or not all(map(math.isfinite,v)) or not 0<v[2]<=min(v[0],v[3])<=max(v[0],v[3])<=v[1] or not 0<=v[5]<=v[4]:
+                    invalid.append(t);continue
                 rows[t]=v
-        return rows,{'month':m,'sha256':sha,'rows':len(rows),'url':url}
+        return rows,{'month':m,'sha256':sha,'rows':len(rows),'invalid_rows':len(invalid),'invalid_examples':invalid[:5],'url':url}
     with cf.ThreadPoolExecutor(max_workers=8) as pool:parts=list(pool.map(job,months))
     rows={t:v for r,m in parts for t,v in r.items()}
     return rows,[m for r,m in parts]
@@ -66,7 +69,7 @@ def spot():
     # no account holds or trades on a missing day; signal disabled for next 192 complete hours.
     start=stamp('2017-08-18');end=stamp('2023-01-02');t=np.arange(start,end,H)
     present=np.array([int(x) in rows for x in t]);b=np.zeros((len(t),7));b[:,0]=t
-    prev=rows[start][0]
+    prev=1. # initial alignment placeholder; no eligible trade until after warmup
     for i,k in enumerate(t):
         z=rows.get(int(k))
         if z is not None:b[i,1:]=z;prev=z[3]
@@ -141,6 +144,7 @@ body=body.replace('def replay(','def spot_replay(').replace('f=q*o[i]*fr[i]','f=
 exec(body)
 def main():
     a=daily();f=future();print('daily and futures done',flush=True)
+    (ROOT/'historical_2017_2022_partial.json').write_text(json.dumps({'daily':a,'futures':f},indent=2,allow_nan=False)+'\n')
     sp,manifest=spot()
     out={'note':'Frozen-for-this-test 10 policies, no tuning. Full 2017–2022 daily Bitstamp recorded price proxies (3bp/day adverse modeled short financing); Binance spot hourly from Aug26 2017 uses Bitstamp prior-day regime/core, modeled adverse short financing, excluded gaps and pre-gap liquidation with separate segment restarts. Excluded days zero benchmark/strategy returns; spot segment fee/funding sums are unscaled across independent restarts, segment DD not full-period intrahour DD. Actual Binance futures and settled funding from July2020 through Dec2022, next-open mark proxy; terminal liquidation. 2017–19 already used by structural research; 2020–22 already used by tactical research. No independent confirmation or actual fills. Carry before futures coverage not tested; no invented funding. 1404 multiplicity floor incomplete. No deployment.','fixed_specs':NAMES,'daily':a,'futures':f,'spot_proxy':sp,'spot_manifest':manifest}
     (ROOT/'historical_2017_2022_v1.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
