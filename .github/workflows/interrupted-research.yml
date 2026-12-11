@@ -1,0 +1,67 @@
+name: Interrupted BTC research and persistent archive
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+  push:
+    paths:
+      - 'research/archive_market.py'
+      - 'research/interrupted_replay.py'
+      - '.github/workflows/interrupted-research.yml'
+permissions:
+  contents: write
+concurrency:
+  group: btc-interrupted-research
+  cancel-in-progress: false
+jobs:
+  archive-and-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile research scripts
+        run: python -m py_compile research/archive_market.py research/interrupted_replay.py
+      - name: Acquire and validate official archives
+        run: python -u research/archive_market.py
+      - name: Publish persistent market archive
+        run: |
+          git config user.name 'btc-research-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/archive research/archive_manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'research: append checksum-verified public market archives'
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push && exit 0
+              git rebase --abort || true
+              sleep $((i*3))
+            done
+            exit 1
+          fi
+      - name: Replay distinct interrupted research hypotheses
+        run: python -u research/interrupted_replay.py
+      - name: Publish replay results
+        run: |
+          git add research/interrupted_results.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'research: publish causal replay results and coverage'
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push && exit 0
+              git rebase --abort || true
+              sleep $((i*3))
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interrupted-research-evidence
+          path: |
+            research/archive_manifest.json
+            research/interrupted_results.json
+          if-no-files-found: warn
+          retention-days: 90
