@@ -1,0 +1,163 @@
+{
+  "source_blob": "fb5c3b6a01dbd4cbefa35216556a8dad5c584abb",
+  "source": "research/candle_structure_v1.json",
+  "note": "Matched pairs with >=10 trades per arm in each period. Equal-weight average across correlated configurations, descriptive only, no significance or independent validation. Positive alpha difference may arise solely from abstention; gross and net per trade shown separately.",
+  "effects": {
+    "trend_gate": {
+      "pairs": 120,
+      "active_pairs": 88,
+      "byPeriod": {
+        "dev": {
+          "avg_gross_delta": 0.0007923546873780719,
+          "avg_net_per_trade_delta": 0.00014534487387625792,
+          "avg_annual_alpha_delta": 0.43253648720838883,
+          "avg_trade_count_delta": -275.1363636363636
+        },
+        "validation": {
+          "avg_gross_delta": 0.00020908510216379592,
+          "avg_net_per_trade_delta": 0.00003514769809111256,
+          "avg_annual_alpha_delta": 0.4226587043037336,
+          "avg_trade_count_delta": -203.98863636363637
+        },
+        "recent": {
+          "avg_gross_delta": 0.0006699505571467787,
+          "avg_net_per_trade_delta": 0.0001674306353087941,
+          "avg_annual_alpha_delta": 0.43711105930308813,
+          "avg_trade_count_delta": -206.26136363636363
+        }
+      },
+      "consistent_gross": 22,
+      "consistent_net": 20
+    },
+    "range_gate": {
+      "pairs": 120,
+      "active_pairs": 96,
+      "byPeriod": {
+        "dev": {
+          "avg_gross_delta": 0.00011738931729102188,
+          "avg_net_per_trade_delta": 0.00003603602665550203,
+          "avg_annual_alpha_delta": 0.32323928678072383,
+          "avg_trade_count_delta": -206.17708333333334
+        },
+        "validation": {
+          "avg_gross_delta": 0.00016297143607196257,
+          "avg_net_per_trade_delta": 0.00004109642487933994,
+          "avg_annual_alpha_delta": 0.31539991605427586,
+          "avg_trade_count_delta": -151.63541666666666
+        },
+        "recent": {
+          "avg_gross_delta": -0.0006446517563380927,
+          "avg_net_per_trade_delta": -0.00016159699125315924,
+          "avg_annual_alpha_delta": 0.30989944001388,
+          "avg_trade_count_delta": -151.80208333333334
+        }
+      },
+      "consistent_gross": 11,
+      "consistent_net": 11
+    },
+    "counter_gate": {
+      "pairs": 120,
+      "active_pairs": 77,
+      "byPeriod": {
+        "dev": {
+          "avg_gross_delta": -0.0009181140602674586,
+          "avg_net_per_trade_delta": -0.00018130981512259138,
+          "avg_annual_alpha_delta": 0.42086190380626154,
+          "avg_trade_count_delta": -282.72727272727275
+        },
+        "validation": {
+          "avg_gross_delta": -0.0005409610188576679,
+          "avg_net_per_trade_delta": -0.00011614569437195747,
+          "avg_annual_alpha_delta": 0.42235118880909567,
+          "avg_trade_count_delta": -204.11688311688312
+        },
+        "recent": {
+          "avg_gross_delta": -0.0007584547631383201,
+          "avg_net_per_trade_delta": -0.0001902041362328099,
+          "avg_annual_alpha_delta": 0.4177001555086052,
+          "avg_trade_count_delta": -200.25974025974025
+        }
+      },
+      "consistent_gross": 4,
+      "consistent_net": 5
+    },
+    "time_extension": {
+      "pairs": 130,
+      "active_pairs": 99,
+      "byPeriod": {
+        "dev": {
+          "avg_gross_delta": 0.0005817489408493987,
+          "avg_net_per_trade_delta": 0.00012717754859084605,
+          "avg_annual_alpha_delta": 0.11256108921790248,
+          "avg_trade_count_delta": -70.16161616161617
+        },
+        "validation": {
+          "avg_gross_delta": -0.00003794666555656896,
+          "avg_net_per_trade_delta": -0.00002026682021785637,
+          "avg_annual_alpha_delta": 0.10091348837138361,
+          "avg_trade_count_delta": -53.56565656565657
+        },
+        "recent": {
+          "avg_gross_delta": 0.00038198329275975797,
+          "avg_net_per_trade_delta": 0.00009546330132485736,
+          "avg_annual_alpha_delta": 0.11864185067558776,
+          "avg_trade_count_delta": -53.73737373737374
+        }
+      },
+      "consistent_gross": 16,
+      "consistent_net": 15
+    },
+    "adaptive_exit": {
+      "pairs": 130,
+      "active_pairs": 99,
+      "byPeriod": {
+        "dev": {
+          "avg_gross_delta": -0.0010347044292550994,
+          "avg_net_per_trade_delta": -0.00025059632533646703,
+          "avg_annual_alpha_delta": -0.056607030579597525,
+          "avg_trade_count_delta": 30.303030303030305
+        },
+        "validation": {
+          "avg_gross_delta": 0.0005219447902489261,
+          "avg_net_per_trade_delta": 0.00013715496004611792,
+          "avg_annual_alpha_delta": -0.0399619784947148,
+          "avg_trade_count_delta": 22.626262626262626
+        },
+        "recent": {
+          "avg_gross_delta": 0.00033407860265497515,
+          "avg_net_per_trade_delta": 0.00008581813499925708,
+          "avg_annual_alpha_delta": -0.036783245340154064,
+          "avg_trade_count_delta": 20.474747474747474
+        }
+      },
+      "consistent_gross": 14,
+      "consistent_net": 13
+    },
+    "fixed_asymmetric_exit": {
+      "pairs": 130,
+      "active_pairs": 99,
+      "byPeriod": {
+        "dev": {
+          "avg_gross_delta": -0.0006880247973766519,
+          "avg_net_per_trade_delta": -0.0001543975986219709,
+          "avg_annual_alpha_delta": -0.09496778642323583,
+          "avg_trade_count_delta": 60.02020202020202
+        },
+        "validation": {
+          "avg_gross_delta": 0.000230944224145825,
+          "avg_net_per_trade_delta": 0.00006882539551619937,
+          "avg_annual_alpha_delta": -0.05478292003591097,
+          "avg_trade_count_delta": 30.767676767676768
+        },
+        "recent": {
+          "avg_gross_delta": -0.00017647396039638386,
+          "avg_net_per_trade_delta": -0.00004221173474168426,
+          "avg_annual_alpha_delta": -0.0533633118513293,
+          "avg_trade_count_delta": 26.161616161616163
+        }
+      },
+      "consistent_gross": 12,
+      "consistent_net": 12
+    }
+  }
+}
