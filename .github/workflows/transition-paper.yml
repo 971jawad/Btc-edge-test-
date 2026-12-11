@@ -1,6 +1,10 @@
 name: Prospective transition paper laboratory
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Binance official hourly final-kline capture']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '6,31,51 * * * *'
   push:
@@ -17,6 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   paper:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -64,6 +69,9 @@ jobs:
         with:
           path: site
   pages:
+    concurrency:
+      group: btc-shared-pages-deployment
+      cancel-in-progress: false
     needs: paper
     runs-on: ubuntu-latest
     environment:
