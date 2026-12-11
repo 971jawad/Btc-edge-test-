@@ -58,6 +58,31 @@ jobs:
           if [ "$(active cao50-paper.yml)" -eq 0 ]; then
             gh workflow run cao50-paper.yml --ref main
           fi
+      - name: Recover stale main paper tournament
+        if: always()
+        run: |
+          set -euo pipefail
+          # Never force a fill or mutate a frozen strategy: only dispatch its existing observer.
+          age=$(python - <<'PY'
+          import json, time
+          from pathlib import Path
+          try:
+              s = json.loads(Path('state.json').read_text())
+              t = int(s['last_ts'])
+              print(max(0, int(time.time()) - t))
+          except (OSError, ValueError, KeyError, TypeError):
+              print(2147483647)
+          PY
+          )
+          echo "Main paper tournament quote age: ${age}s"
+          if [ "$age" -lt 5400 ]; then exit 0; fi
+          runs=$(gh run list --workflow paper.yml --limit 20 --json status,createdAt)
+          active=$(jq '[.[] | select(.status != "completed")] | length' <<< "$runs")
+          if [ "$active" -ne 0 ]; then echo "Tournament already queued or running"; exit 0; fi
+          recent=$(jq '[.[] | select((.createdAt | fromdateiso8601) > (now - 1200))] | length' <<< "$runs")
+          if [ "$recent" -ne 0 ]; then echo "Recovery cooldown"; exit 0; fi
+          gh workflow run paper.yml --ref main
+          echo "Requested fresh observation; no retrospective execution."
       - uses: actions/upload-artifact@v4
         if: always()
         with:
