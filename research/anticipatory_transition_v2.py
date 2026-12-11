@@ -47,7 +47,8 @@ def main():
             if i<365*24:continue
             hr=hour[i];a=proposed[k][i];old=core[i];delta=a-old
             # Strictly matured prior 730 days, seven-day embargo, one observation per day.
-            train=np.arange(max(181*24,i-730*24),i-7*24,24)
+            lo=max(181*24,i-730*24)
+            train=np.arange(lo+(hr-lo%24)%24,i-7*24,24)
             end=train+24-hr
             if len(train)<120:continue
             # Match intraday direction of move from prior close, not final future direction.
@@ -62,8 +63,9 @@ def main():
             d=dn[i]-min(rp[i],0.)**2+np.minimum(final_r,0.)**2
             fm=(ma[i]*180-pc[i]+final)/180
             tr=final>fm;asy=u>1.5*d;be=(final<fm)&(final<past60[i])
-            if k=='trend-short':w0=np.where(cal[i]&be,-.25,np.where(tr&asy,.5,0.))
-            else:w0=np.where(cal[i],-.25,np.where(tr&asy,.5,0.))
+            nextcal=cal[i+24-hr]
+            if k=='trend-short':w0=np.where(nextcal&be,-.25,np.where(tr&asy,.5,0.))
+            else:w0=np.where(nextcal,-.25,np.where(tr&asy,.5,0.))
             if k=='vol':w0=w0*np.where(np.sqrt((u+d)/30)>.04,.5,1.)
             # Next-open gap estimated from the same past observations, not current future prices.
             gap=o[end]/c[end-1]-1
