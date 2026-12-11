@@ -1,7 +1,7 @@
 name: Binance official hourly final-kline capture
 on:
   schedule:
-    - cron: '55 * * * *'
+    - cron: '40 * * * *'
   workflow_dispatch:
   push:
     paths:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   capture:
     runs-on: ${{ vars.CAO50_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 12
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,3 +36,11 @@ jobs:
           git commit -m 'CAO50: append observed final Binance kline'
           git pull --rebase origin main
           git push
+      - name: Preserve capture evidence if publication fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cao50-feed-failure-${{ github.run_id }}
+          path: cao50-feed/
+          if-no-files-found: ignore
+          retention-days: 30
