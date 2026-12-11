@@ -46,3 +46,8 @@ Positive net growth and alpha in validation and recent windows; sufficient trade
 ## Component learning discipline
 
 For each changed component, record matched control, trade count, gross expectancy, net expectancy, return/drawdown and out-of-period consistency. Separate signal improvement from exposure reduction. Report conditional transfer failures as well as positive effects. Rank new experiments by mechanism novelty and testability rather than number of parameter combinations. Reserve an untouched future observation window for final promotion; repeated historical evaluation is exploratory.
+
+## Completed conditional path result
+
+- Conditional path workflow 48832652342 succeeded: 288 configurations, 52,395 decision events, 727,488 verified candles. All six feature representations (bottom, top, combined, sequence, flow, shock) made zero entries under the modeled double-cost payoff/support gate in all three evaluation periods. Normal-cost replays deliberately use the same double-cost-selected signals. This is abstention, not evidence of profitable trading or proof that all price-path models fail. The family reality-check result 1.0 is degenerate with zero returns. Source: research/path_discovery_summary_v1.json.
+- Shock study: 47 of 486 configurations showed positive gross expectancy and >=20 trades in each historical period; none showed both positive normal-cost CAGR and alpha with >=20 trades in all periods. Treat these as exploratory conditional information, not evidence of net edge. A next independent study should isolate position persistence and realistic marginal turnover costs rather than reuse isolated round trips and the same state discretization.
