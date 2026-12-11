@@ -1,0 +1,56 @@
+name: Independent interrupted-research paper observers
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '9,39 * * * *'
+  push:
+    paths:
+      - 'interrupted_paper.py'
+      - '.github/workflows/interrupted-paper.yml'
+permissions:
+  contents: write
+concurrency:
+  group: interrupted-paper-state
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TRADING_MODE: paper
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing accounting regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Compile and observe public data
+        run: |
+          python -m py_compile interrupted_paper.py
+          python -u interrupted_paper.py
+      - name: Publish independent paper ledger
+        run: |
+          git config user.name 'btc-research-paper-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/interrupted_paper_state.json research/INTERRUPTED_PAPER.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'research paper: append actual observation or explicit missing data'
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push && exit 0
+              git rebase --abort || true
+              sleep $((i*3))
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-paper-evidence
+          path: |
+            research/interrupted_paper_state.json
+            research/INTERRUPTED_PAPER.md
+          if-no-files-found: warn
+          retention-days: 90
