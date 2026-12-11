@@ -15,9 +15,10 @@ def valid(z,received):
     return t//1000
 def capture():
     t=time.time(); elapsed=t%3600
-    if elapsed<3300:
-        print('Not in scheduled close capture window; no historical capture or fill')
-        return
+    # Start early enough to tolerate hosted-runner queue delays. If a run starts
+    # after a boundary, stay connected for the next real close rather than invent a missed candle.
+    if elapsed<2100:
+        print('Early start: waiting for the next actual hourly close; no historical capture or fill',flush=True)
     deadline=(int(t)//3600+1)*3600+95
     P.mkdir(exist_ok=True)
     while time.time()<deadline:
