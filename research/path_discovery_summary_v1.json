@@ -1,0 +1,71 @@
+{
+  "note": "288 configurations. Six feature engines, 4h/8h holding, time vs 1.2% stop/3.5% target, separate directions, confidence and trend gates. Empirical conditional net payoffs, 40 pseudo-observations shrinkage, >=60 state observations, monthly refit trailing 730 days with 7d embargo. Both cost scenarios use same double-cost-selected signals. Hourly next-open proxy, 25% notional, actual funding rate with traded open mark, intraday flat. Reused historical data, not untouched OOS; no orderbook, full project multiplicity, or Kelly. Heuristic uncertainty not formal confidence due overlapping training events. No deployment.",
+  "count": 288,
+  "bars": 727488,
+  "event_count": 52395,
+  "windows": {
+    "dev": [
+      731,
+      1089
+    ],
+    "validation": [
+      1103,
+      1820
+    ],
+    "recent": [
+      1834,
+      2526
+    ]
+  },
+  "shortlist": [],
+  "reality": {
+    "dev": {
+      "7": 1.0,
+      "30": 1.0
+    },
+    "validation": {
+      "7": 1.0,
+      "30": 1.0
+    },
+    "recent": {
+      "7": 1.0,
+      "30": 1.0
+    }
+  },
+  "bootstrap": {},
+  "passes": [],
+  "leaders": [],
+  "active_by_engine": {
+    "bottom": {
+      "dev": 0,
+      "validation": 0,
+      "recent": 0
+    },
+    "top": {
+      "dev": 0,
+      "validation": 0,
+      "recent": 0
+    },
+    "combined": {
+      "dev": 0,
+      "validation": 0,
+      "recent": 0
+    },
+    "sequence": {
+      "dev": 0,
+      "validation": 0,
+      "recent": 0
+    },
+    "flow": {
+      "dev": 0,
+      "validation": 0,
+      "recent": 0
+    },
+    "shock": {
+      "dev": 0,
+      "validation": 0,
+      "recent": 0
+    }
+  },
+  "positive_all": []
+}
