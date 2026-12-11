@@ -1,0 +1,1616 @@
+{
+  "note": "156 configs. 4/24h linear and nonlinear forecast, separate top/bottom/equal combination; monthly trailing 2y refit, 7d+horizon embargo. Roundtrip control vs netted, hysteresis and incremental exposure; can carry overnight. Fixed entry threshold 10bp, not proof of edge; incremental max 25%, same nominal cap as other policies, tiers 6.25/12.5/25%, 6.25pp adjustment band; realized drift and active exposure differ. Pair uses long spot and equal BTC-unit short perp; 25% max entry leg notional each, charges both legs, realized funding at traded open proxy. Historical missing spot days excluded with pre-gap flatten, uses availability known retrospectively; report missing days. 0/40/80bp per side per instrument. Hourly OHLC not actual simultaneous fills, no liquidation/margin model, not untouched OOS, within-batch multiplicity only. No deployment.",
+  "count": 156,
+  "hours": 60624,
+  "missing_spot_hours": 31,
+  "effects": {
+    "netting": {
+      "dev": {
+        "pairs": 36,
+        "alpha_delta": 0.73011091885149,
+        "turnover_delta": -90.21149521121986,
+        "active_fraction_delta": 0.0,
+        "gross_alpha_delta": -0.0016483807934455114
+      },
+      "validation": {
+        "pairs": 36,
+        "alpha_delta": 0.47282377375526924,
+        "turnover_delta": -116.54124437295076,
+        "active_fraction_delta": 0.0,
+        "gross_alpha_delta": 0.00021105909455983293
+      },
+      "recent": {
+        "pairs": 36,
+        "alpha_delta": 0.44323557644767025,
+        "turnover_delta": -105.70777072956771,
+        "active_fraction_delta": 0.0,
+        "gross_alpha_delta": -0.001389475517444419
+      }
+    },
+    "persistence": {
+      "dev": {
+        "pairs": 36,
+        "alpha_delta": 0.3318654555643702,
+        "turnover_delta": -43.80624826843354,
+        "active_fraction_delta": 0.2791356300434512,
+        "gross_alpha_delta": -0.02532590470085108
+      },
+      "validation": {
+        "pairs": 36,
+        "alpha_delta": 0.2303455406225566,
+        "turnover_delta": -55.18266868323171,
+        "active_fraction_delta": 0.36854951185495116,
+        "gross_alpha_delta": 0.005565197859897336
+      },
+      "recent": {
+        "pairs": 36,
+        "alpha_delta": 0.20223376194006643,
+        "turnover_delta": -49.50736440809071,
+        "active_fraction_delta": 0.37643377820657126,
+        "gross_alpha_delta": -0.006750918536747199
+      }
+    },
+    "incremental": {
+      "dev": {
+        "pairs": 36,
+        "alpha_delta": 0.1809740737663659,
+        "turnover_delta": -24.00980021938587,
+        "active_fraction_delta": 0.1950005172770536,
+        "gross_alpha_delta": -0.014762217758793316
+      },
+      "validation": {
+        "pairs": 36,
+        "alpha_delta": 0.060282234760084354,
+        "turnover_delta": -15.962925138512349,
+        "active_fraction_delta": 0.23964306007541714,
+        "gross_alpha_delta": -0.0036795425343554033
+      },
+      "recent": {
+        "pairs": 36,
+        "alpha_delta": 0.05039059053237649,
+        "turnover_delta": -11.704120618387453,
+        "active_fraction_delta": 0.22986010612638688,
+        "gross_alpha_delta": 0.0010428876455477372
+      }
+    },
+    "nonlinearity": {
+      "dev": {
+        "pairs": 72,
+        "alpha_delta": -0.2076321975869093,
+        "turnover_delta": 33.10912428315598,
+        "active_fraction_delta": 0.04939349265466583,
+        "gross_alpha_delta": 0.06069080146519087
+      },
+      "validation": {
+        "pairs": 72,
+        "alpha_delta": -0.2624214329530464,
+        "turnover_delta": 67.18038097725169,
+        "active_fraction_delta": 0.057266646004442374,
+        "gross_alpha_delta": 0.011477444046053718
+      },
+      "recent": {
+        "pairs": 72,
+        "alpha_delta": -0.16386238433130623,
+        "turnover_delta": 41.94767862617836,
+        "active_fraction_delta": 0.03986774401029105,
+        "gross_alpha_delta": 0.01273933801340132
+      }
+    },
+    "pair_persistence": {
+      "dev": {
+        "pairs": 6,
+        "alpha_delta": 0.0,
+        "turnover_delta": 0.0,
+        "active_fraction_delta": 0.0,
+        "gross_alpha_delta": 0.0
+      },
+      "validation": {
+        "pairs": 6,
+        "alpha_delta": 0.037486505598459785,
+        "turnover_delta": -8.948569345582088,
+        "active_fraction_delta": 0.03552611188594452,
+        "gross_alpha_delta": 0.0023365283399656473
+      },
+      "recent": {
+        "pairs": 6,
+        "alpha_delta": 0.0,
+        "turnover_delta": 0.0,
+        "active_fraction_delta": 0.0,
+        "gross_alpha_delta": 0.0
+      }
+    }
+  },
+  "passes": [],
+  "shortlist": [],
+  "bootstrap": {},
+  "reality": {
+    "dev": {
+      "7": 1.0,
+      "30": 1.0
+    },
+    "validation": {
+      "7": 1.0,
+      "30": 1.0
+    },
+    "recent": {
+      "7": 0.949,
+      "30": 0.978
+    }
+  },
+  "leaders": {
+    "dir-": [
+      {
+        "name": "dir-24h-linear-top-hysteresis-both",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.21631042904036013,
+            "alpha": -0.1942634274211785,
+            "beta": 0.0461139051125924,
+            "max_dd": 0.22777387636391988,
+            "sharpe": -1.5210946788945023,
+            "sortino": -2.0121764725425875,
+            "calmar": -0.9496718082575707,
+            "dd_aware_cagr": -0.16704056411989468,
+            "hac7": -1.4768822365732552,
+            "hac30": -1.49367909810694,
+            "positive_days": 0.49441340782122906,
+            "annual_return": -0.2320151452574918,
+            "treynor": -5.031348889039005,
+            "entries": 30,
+            "changes": 31,
+            "reductions": 12,
+            "turnover": 14.841023154164896,
+            "funding_paid": 0.0007384922896889311,
+            "intrahour_dd_upper": 0.235985904082458,
+            "active_fraction": 0.9998836126629422,
+            "gross_pnl_sum": -0.10871958999392844,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.00121044441091267,
+            "alpha": -0.10256544007040215,
+            "beta": 0.10827313506851871,
+            "max_dd": 0.21928019836266965,
+            "sharpe": 0.05718209228242171,
+            "sortino": 0.0833029286874359,
+            "calmar": -0.005520080791384109,
+            "dd_aware_cagr": -0.0009450179203807548,
+            "hac7": -1.1670151489733647,
+            "hac30": -1.2478991486179838,
+            "positive_days": 0.48535564853556484,
+            "annual_return": 0.007590929782205182,
+            "treynor": 0.07010907901947605,
+            "entries": 44,
+            "changes": 45,
+            "reductions": 32,
+            "turnover": 22.51444940689669,
+            "funding_paid": 0.021818152156214746,
+            "intrahour_dd_upper": 0.24012936831303988,
+            "active_fraction": 0.9999418874941888,
+            "gross_pnl_sum": 0.2175524704327948,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": 0.04003708107918347,
+            "alpha": 0.0746211956768359,
+            "beta": 0.18360316797762785,
+            "max_dd": 0.15216857223290525,
+            "sharpe": 0.4160008844006798,
+            "sortino": 0.6004412144144584,
+            "calmar": 0.26311005282946176,
+            "dd_aware_cagr": 0.033944695614991055,
+            "hac7": 1.2130389060115652,
+            "hac30": 1.011692256349815,
+            "positive_days": 0.5007235890014472,
+            "annual_return": 0.04514838865055713,
+            "treynor": 0.2459020132814837,
+            "entries": 14,
+            "changes": 15,
+            "reductions": 8,
+            "turnover": 6.903617555776971,
+            "funding_paid": 0.01430980075721954,
+            "intrahour_dd_upper": 0.16069503089940862,
+            "active_fraction": 0.9970453449107574,
+            "gross_pnl_sum": 0.15523886187361752,
+            "batch_p": 1.0
+          }
+        }
+      },
+      {
+        "name": "dir-24h-linear-top-incremental-short",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.15488253549287145,
+            "alpha": -0.20457453854959834,
+            "beta": -0.04648199572534871,
+            "max_dd": 0.15648766925889146,
+            "sharpe": -2.8460929711386913,
+            "sortino": -3.281668279242742,
+            "calmar": -0.9897427460347403,
+            "dd_aware_cagr": -0.13064532850468447,
+            "hac7": -4.309702108211143,
+            "hac30": -3.7134423629049746,
+            "positive_days": 0.19553072625698323,
+            "annual_return": -0.16652147878795814,
+            "treynor": 3.5824941719777867,
+            "entries": 30,
+            "changes": 116,
+            "reductions": 55,
+            "turnover": 13.403851793659056,
+            "funding_paid": -0.0025411089495187135,
+            "intrahour_dd_upper": 0.15913787902657228,
+            "active_fraction": 0.43843109869646185,
+            "gross_pnl_sum": -0.05898189549789392,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.08786058994309942,
+            "alpha": -0.05987551025864299,
+            "beta": -0.03106699460251519,
+            "max_dd": 0.16527212282239556,
+            "sharpe": -2.991460577619111,
+            "sortino": -3.6932141996879113,
+            "calmar": -0.5316116743869503,
+            "dd_aware_cagr": -0.07333968373077536,
+            "hac7": -2.9694714794393615,
+            "hac30": -2.9452581797347226,
+            "positive_days": 0.14225941422594143,
+            "annual_return": -0.09148286461739433,
+            "treynor": 2.944696318001351,
+            "entries": 55,
+            "changes": 170,
+            "reductions": 84,
+            "turnover": 16.51974078205119,
+            "funding_paid": -0.0054419999832928225,
+            "intrahour_dd_upper": 0.16551701509198868,
+            "active_fraction": 0.38493723849372385,
+            "gross_pnl_sum": -0.05356839624725027,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.021991747490202163,
+            "alpha": -0.02423171737276165,
+            "beta": -0.013198213519140915,
+            "max_dd": 0.06169097008014801,
+            "sharpe": -1.4077394098537055,
+            "sortino": -1.9200863108150557,
+            "calmar": -0.3564824391905461,
+            "dd_aware_cagr": -0.020635055253773932,
+            "hac7": -2.057049276306521,
+            "hac30": -1.9571148439732995,
+            "positive_days": 0.07380607814761216,
+            "annual_return": -0.02211308072598733,
+            "treynor": 1.675460144201902,
+            "entries": 47,
+            "changes": 105,
+            "reductions": 51,
+            "turnover": 7.381711324629368,
+            "funding_paid": -0.0012865656428423418,
+            "intrahour_dd_upper": 0.0658488923186028,
+            "active_fraction": 0.1822841292812349,
+            "gross_pnl_sum": 0.015826776154537876,
+            "batch_p": 1.0
+          }
+        }
+      },
+      {
+        "name": "dir-4h-linear-combined-hysteresis-short",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.11287328943511721,
+            "alpha": -0.17027575986750842,
+            "beta": -0.06541529893015537,
+            "max_dd": 0.11445186412066188,
+            "sharpe": -1.502147888106591,
+            "sortino": -1.923685567339443,
+            "calmar": -0.9862075231568055,
+            "dd_aware_cagr": -0.09995473104983703,
+            "hac7": -3.340773783542483,
+            "hac30": -3.927245090334498,
+            "positive_days": 0.17318435754189945,
+            "annual_return": -0.11672271764825494,
+            "treynor": 1.7843336277172879,
+            "entries": 24,
+            "changes": 48,
+            "reductions": 24,
+            "turnover": 12.044476547383155,
+            "funding_paid": -0.0034389888301286455,
+            "intrahour_dd_upper": 0.1235243205462978,
+            "active_fraction": 0.336475791433892,
+            "gross_pnl_sum": -0.021957092599169697,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.09437739815415003,
+            "alpha": 0.01662275922430942,
+            "beta": -0.11019471124138125,
+            "max_dd": 0.22805106567166977,
+            "sharpe": -1.1213260446654132,
+            "sortino": -1.4770773185231953,
+            "calmar": -0.41384326741111255,
+            "dd_aware_cagr": -0.07285453192977663,
+            "hac7": 0.3461592716146357,
+            "hac30": 0.3600187623376057,
+            "positive_days": 0.20920502092050208,
+            "annual_return": -0.09548860948802287,
+            "treynor": 0.8665443959361653,
+            "entries": 13,
+            "changes": 26,
+            "reductions": 13,
+            "turnover": 6.711615008407778,
+            "funding_paid": -0.020338266196957177,
+            "intrahour_dd_upper": 0.2352348026779466,
+            "active_fraction": 0.43375174337517436,
+            "gross_pnl_sum": -0.15811272648098793,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.02181251247547278,
+            "alpha": -0.024805774988431836,
+            "beta": -0.020193837212403816,
+            "max_dd": 0.05030958281663178,
+            "sharpe": -0.6903293807836391,
+            "sortino": -0.8713306159147629,
+            "calmar": -0.43356575933008545,
+            "dd_aware_cagr": -0.020715134072649168,
+            "hac7": -1.2457101703926718,
+            "hac30": -1.2934583502607786,
+            "positive_days": 0.05499276410998553,
+            "annual_return": -0.021564169335125317,
+            "treynor": 1.0678589268749672,
+            "entries": 10,
+            "changes": 20,
+            "reductions": 10,
+            "turnover": 5.010785032048566,
+            "funding_paid": -0.002845797122198135,
+            "intrahour_dd_upper": 0.05856599801435425,
+            "active_fraction": 0.11119150988904969,
+            "gross_pnl_sum": -0.003666496475330296,
+            "batch_p": 1.0
+          }
+        }
+      },
+      {
+        "name": "dir-4h-linear-combined-netted-short",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.3041879099971311,
+            "alpha": -0.3740579540939798,
+            "beta": -0.015443991041332098,
+            "max_dd": 0.299331372352552,
+            "sharpe": -7.792781829712524,
+            "sortino": -7.265012847941136,
+            "calmar": -1.0162246195793303,
+            "dd_aware_cagr": -0.21313492544463525,
+            "hac7": -5.287401580299623,
+            "hac30": -4.564213394389199,
+            "positive_days": 0.025139664804469275,
+            "annual_return": -0.3614145401251267,
+            "treynor": 23.401628449400697,
+            "entries": 88,
+            "changes": 176,
+            "reductions": 88,
+            "turnover": 44.04879979934397,
+            "funding_paid": -0.0003107332443901786,
+            "intrahour_dd_upper": 0.299331372352552,
+            "active_fraction": 0.05772811918063315,
+            "gross_pnl_sum": -0.002908297830002738,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.13929699300375376,
+            "alpha": -0.1526107240425059,
+            "beta": 0.0031665944464807348,
+            "max_dd": 0.2552218393967367,
+            "sharpe": -4.380448085949981,
+            "sortino": -4.307234882438421,
+            "calmar": -0.5457879048791732,
+            "dd_aware_cagr": -0.10374535822690135,
+            "hac7": -5.09649079714486,
+            "hac30": -4.0800999485736185,
+            "positive_days": 0.00697350069735007,
+            "annual_return": -0.149389051844698,
+            "treynor": -47.17656598265207,
+            "entries": 61,
+            "changes": 122,
+            "reductions": 61,
+            "turnover": 30.595413350931974,
+            "funding_paid": -0.0017620937620165128,
+            "intrahour_dd_upper": 0.2552218393967369,
+            "active_fraction": 0.025569502556950254,
+            "gross_pnl_sum": -0.051444519625833976,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.024969575053830795,
+            "alpha": -0.025340009687107323,
+            "beta": -0.0006716552122264444,
+            "max_dd": 0.04674358489032726,
+            "sharpe": -2.4424891911211506,
+            "sortino": -2.422769922253145,
+            "calmar": -0.5341818585890659,
+            "dd_aware_cagr": -0.023802407602626658,
+            "hac7": -3.343152581647634,
+            "hac30": -3.140262806654413,
+            "positive_days": 0.0,
+            "annual_return": -0.025232192568937793,
+            "treynor": 37.56718046644283,
+            "entries": 12,
+            "changes": 24,
+            "reductions": 12,
+            "turnover": 6.005822891400894,
+            "funding_paid": -5.5511937546385156e-05,
+            "intrahour_dd_upper": 0.046743584890327705,
+            "active_fraction": 0.003859141341051616,
+            "gross_pnl_sum": 0.00017293844194074428,
+            "batch_p": 1.0
+          }
+        }
+      },
+      {
+        "name": "dir-4h-linear-top-netted-long",
+        "metrics": {
+          "dev": {
+            "days": 358,
+            "cagr": -0.1816425057962865,
+            "alpha": -0.18676331361220117,
+            "beta": 0.015381777742839452,
+            "max_dd": 0.1784903885243524,
+            "sharpe": -4.3823487861503025,
+            "sortino": -4.2998531027974,
+            "calmar": -1.0176598712008744,
+            "dd_aware_cagr": -0.14922106436417037,
+            "hac7": -3.4115031284885853,
+            "hac30": -3.204528056400707,
+            "positive_days": 0.0111731843575419,
+            "annual_return": -0.1993557958960316,
+            "treynor": -12.960517258080655,
+            "entries": 35,
+            "changes": 70,
+            "reductions": 35,
+            "turnover": 17.474695714907355,
+            "funding_paid": 7.493376839961878e-05,
+            "intrahour_dd_upper": 0.1831920283361399,
+            "active_fraction": 0.028398510242085662,
+            "gross_pnl_sum": -0.055887547258644754,
+            "batch_p": 1.0
+          },
+          "validation": {
+            "days": 717,
+            "cagr": -0.018026068273568674,
+            "alpha": -0.02219246943528718,
+            "beta": 0.004164218511897187,
+            "max_dd": 0.035123696068593335,
+            "sharpe": -0.8308427542028626,
+            "sortino": -1.0157302920289328,
+            "calmar": -0.5132167252092555,
+            "dd_aware_cagr": -0.017392926130216136,
+            "hac7": -1.4970919377486098,
+            "hac30": -1.4489235431361733,
+            "positive_days": 0.011157601115760111,
+            "annual_return": -0.017955821126790977,
+            "treynor": -4.311930576047135,
+            "entries": 16,
+            "changes": 32,
+            "reductions": 16,
+            "turnover": 8.030681208512897,
+            "funding_paid": 0.001583330443356622,
+            "intrahour_dd_upper": 0.05467213023814632,
+            "active_fraction": 0.01394700139470014,
+            "gross_pnl_sum": 0.030694525607026953,
+            "batch_p": 1.0
+          },
+          "recent": {
+            "days": 691,
+            "cagr": -0.034824777356218584,
+            "alpha": -0.032174589942919454,
+            "beta": 0.01696509742872308,
+            "max_dd": 0.06490195356626427,
+            "sharpe": -1.0583919995900721,
+            "sortino": -1.2676934782992832,
+            "calmar": -0.5365751790608709,
+            "dd_aware_cagr": -0.032564581273289796,
+            "hac7": -1.5056358379767176,
+            "hac30": -1.7625127799480538,
+            "positive_days": 0.01447178002894356,
+            "annual_return": -0.034897903751751454,
+            "treynor": -2.0570411633868306,
+            "entries": 11,
+            "changes": 22,
+            "reductions": 11,
+            "turnover": 5.488077760413628,
+            "funding_paid": 0.0004826451487917001,
+            "intrahour_dd_upper": 0.0676520749583448,
+            "active_fraction": 0.025566811384466957,
+            "gross_pnl_sum": -0.02175507181266046,
+            "batch_p": 1.0
+          }
+        }
+      }
+    ],
+    "pair-": []
+  },
+  "positive_all": [],
+  "pair_controls": {
+    "pair-basis-0.001-daily": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.00489409416442399,
+          "alpha": 0.004701836693408832,
+          "entries": 34,
+          "turnover": 34.00209621533319,
+          "funding_received": 0.005415607359433886,
+          "basis_pnl": 0.004220957163619014,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": -0.06244898735410642,
+          "alpha": -0.06086421265654531,
+          "entries": 34,
+          "turnover": 34.03615889853459,
+          "funding_received": 0.005036483266953896,
+          "basis_pnl": 0.003971409269808847,
+          "max_dd": 0.11897697997471346
+        },
+        "80bp": {
+          "cagr": -0.1255232259554,
+          "alpha": -0.12643026200649876,
+          "entries": 34,
+          "turnover": 34.07035825778746,
+          "funding_received": 0.004687242832142735,
+          "basis_pnl": 0.0037423406468294414,
+          "max_dd": 0.2316284481619464
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-basis-0.001-persistent": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.011826523102921094,
+          "alpha": 0.011711421713305773,
+          "entries": 7,
+          "turnover": 7.20980624491265,
+          "funding_received": 0.021038175877035794,
+          "basis_pnl": 0.0023261161864500286,
+          "max_dd": 5.8121093165941495e-05
+        },
+        "40bp": {
+          "cagr": -0.0029264273333561297,
+          "alpha": -0.001116278558024466,
+          "entries": 7,
+          "turnover": 7.217213422043815,
+          "funding_received": 0.02072081173663393,
+          "basis_pnl": 0.0022992945635035345,
+          "max_dd": 0.011289422625959888
+        },
+        "80bp": {
+          "cagr": -0.017524185482205024,
+          "alpha": -0.013970745211119413,
+          "entries": 7,
+          "turnover": 7.224650221041193,
+          "funding_received": 0.020407336632550694,
+          "basis_pnl": 0.0022728262521026017,
+          "max_dd": 0.03413327579560144
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-basis-0.003-daily": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-basis-0.003-persistent": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-basis-0.008-daily": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-basis-0.008-persistent": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-carry-0.001-daily": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.00489409416442399,
+          "alpha": 0.004701836693408832,
+          "entries": 34,
+          "turnover": 34.00209621533319,
+          "funding_received": 0.005415607359433886,
+          "basis_pnl": 0.004220957163619014,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": -0.06244898735410642,
+          "alpha": -0.06086421265654531,
+          "entries": 34,
+          "turnover": 34.03615889853459,
+          "funding_received": 0.005036483266953896,
+          "basis_pnl": 0.003971409269808847,
+          "max_dd": 0.11897697997471346
+        },
+        "80bp": {
+          "cagr": -0.1255232259554,
+          "alpha": -0.12643026200649876,
+          "entries": 34,
+          "turnover": 34.07035825778746,
+          "funding_received": 0.004687242832142735,
+          "basis_pnl": 0.0037423406468294414,
+          "max_dd": 0.2316284481619464
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-carry-0.001-persistent": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.011826523102921094,
+          "alpha": 0.011711421713305773,
+          "entries": 7,
+          "turnover": 7.20980624491265,
+          "funding_received": 0.021038175877035794,
+          "basis_pnl": 0.0023261161864500286,
+          "max_dd": 5.8121093165941495e-05
+        },
+        "40bp": {
+          "cagr": -0.0029264273333561297,
+          "alpha": -0.001116278558024466,
+          "entries": 7,
+          "turnover": 7.217213422043815,
+          "funding_received": 0.02072081173663393,
+          "basis_pnl": 0.0022992945635035345,
+          "max_dd": 0.011289422625959888
+        },
+        "80bp": {
+          "cagr": -0.017524185482205024,
+          "alpha": -0.013970745211119413,
+          "entries": 7,
+          "turnover": 7.224650221041193,
+          "funding_received": 0.020407336632550694,
+          "basis_pnl": 0.0022728262521026017,
+          "max_dd": 0.03413327579560144
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-carry-0.003-daily": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-carry-0.003-persistent": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-carry-0.008-daily": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    },
+    "pair-carry-0.008-persistent": {
+      "dev": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "validation": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      },
+      "recent": {
+        "0bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "40bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        },
+        "80bp": {
+          "cagr": 0.0,
+          "alpha": 0.0,
+          "entries": 0,
+          "turnover": 0.0,
+          "funding_received": 0.0,
+          "basis_pnl": 0.0,
+          "max_dd": 0.0
+        }
+      }
+    }
+  }
+}
