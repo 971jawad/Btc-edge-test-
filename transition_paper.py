@@ -244,7 +244,7 @@ def apply_funding(a,rates,snapshots,slot,b):
     last=a['last_ts']
     if last is None:return
     known=set(t for t in rates if last<t<=slot)
-    expected=set(range((int(last)//(8*H)+1)*8*H,slot+1,8*H))
+    expected=set(range((int(last)//(8*H)+1)*8*H,slot+1,8*H))|{int(k) for k in snapshots if last<int(k)<=slot}
     for t in sorted(known|expected):
         k=str(t)
         if k in a['funding_events'] or k in a['funding_pending']:continue
@@ -260,15 +260,16 @@ def apply_funding(a,rates,snapshots,slot,b):
         if t in rates:
             rate=rates[t];z=(p['carry_q']-p['direction_q'])*px*rate
             # Separate sleeve balances, remove any previously booked provisional estimate.
-            old=p['estimate'] or 0.;oldrate=p.get('estimate_rate',0.)
-            a['cash']-=p['direction_q']*px*(rate-oldrate);a['carry_cash']+=p['carry_q']*px*(rate-oldrate)
+            old=p['estimate'] or 0.;oldrate=p.get('estimate_rate',0.);oldpx=p.get('estimate_price',px)
+            a['cash']-=p['direction_q']*(px*rate-oldpx*oldrate);a['carry_cash']+=p['carry_q']*(px*rate-oldpx*oldrate)
             a['funding_estimate']-=old;a['funding_actual']+=z;a['funding_events'][k]={'rate':rate,'amount':z,'price':px,'status':'actual_rate_mark_proxy'};del a['funding_pending'][k]
         elif snap and p['estimate'] is None and 0<t-snap['ts']<=3600:
             rate=snap['rate_indicative'];z=(p['carry_q']-p['direction_q'])*px*rate
-            a['cash']-=p['direction_q']*px*rate;a['carry_cash']+=p['carry_q']*px*rate;a['funding_estimate']+=z;p['estimate']=z;p['estimate_rate']=rate
+            a['cash']-=p['direction_q']*px*rate;a['carry_cash']+=p['carry_q']*px*rate;a['funding_estimate']+=z;p['estimate']=z;p['estimate_rate']=rate;p['estimate_price']=px
 def observe(a,spec,slot,f,s,mark,rates,snapshots,b,now):
-    if a['last_slot']==slot:return False
+    if a['last_slot']==slot and not (a['observations'] and a['observations'][-1]['errors']):return False
     if not f or (spec['carry'] and not s):return False
+    if spec['carry'] and abs(f['received']-s['received'])>30:return False
     apply_funding(a,rates,snapshots,slot,b)
     w=spec['target'];errors=[];fills=[];fee=spec['fee']
     if w is None:errors.append('SIGNAL_INPUT_GAP')
@@ -324,7 +325,7 @@ def main():
     now=time.time()
     if int(now)//H*H!=slot:errors.append('hour changed during input acquisition');q['futures']=None
     for k in ('futures','spot','mark'):
-        if q[k] and now-q[k]['received']>60:q[k]=None;errors.append(k+' stale')
+        if q[k] and now-q[k]['received']>45:q[k]=None;errors.append(k+' stale')
     if q['mark']:
         z=q['mark'];k=str(z['next_funding'])
         if k not in snap or z['ts']>snap[k]['ts']:snap[k]=z
@@ -338,13 +339,17 @@ def main():
         write(p,a);page=DATA/(id+'.html')
         if not page.exists():page.write_text(account_page(id))
         last=a['observations'][-1] if a['observations'] else None
-        status=('; '.join(last['errors']) or 'OBSERVED') if last and last['slot']==slot else 'NO_CURRENT_OBSERVATION'
+        status=('; '.join(last['errors']) or ('OBSERVED_FUNDING_PROVISIONAL' if a['funding_pending'] else 'OBSERVED')) if last and last['slot']==slot else 'NO_CURRENT_OBSERVATION'
         summary.append({'id':id,'equity':last['equity'] if last else None,'fills':len(a['fills']),'dd':a['max_dd'],'status':status,'last_slot':last['slot'] if last else None,'pending_funding':len(a['funding_pending'])})
-    rec={'version':VERSION,'slot':slot,'utc':iso(now),'status':'OBSERVATION' if observed else 'NO_NEW_OBSERVATION','observed':observed,'new_accounts':new,'new_fills':fills,'errors':errors,'sources':ev,'quotes':q,'accounts':summary}
+    rec={'code_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),'version':VERSION,'slot':slot,'utc':iso(now),'status':'OBSERVATION' if observed else 'NO_NEW_OBSERVATION','observed':observed,'new_accounts':new,'new_fills':fills,'errors':errors,'sources':ev,'quotes':q,'accounts':summary}
     log=LOG/(iso(slot)[:10]+'.jsonl');prev=None
     if log.exists():
         lines=log.read_text().splitlines()
-        if lines:prev=json.loads(lines[-1])['sha256']
+        if lines:
+            for line in lines:
+                old=json.loads(line);h=old.pop('sha256')
+                if old['previous_daily_record_sha256']!=prev or digest(old)!=h:raise ValueError('observation ledger hash mismatch')
+                prev=h
     rec['previous_daily_record_sha256']=prev;rec['sha256']=digest(rec)
     with log.open('a') as f:f.write(json.dumps(rec,separators=(',',':'),allow_nan=False)+'\n')
     write(OUT/'summary.json',rec);(OUT/'index.html').write_text(dashboard())
