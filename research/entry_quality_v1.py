@@ -19,10 +19,10 @@ def build_outcomes(a,valid,events,fr,offset,exit_mode,penetration):
         if offset:
             p=ref*(1-d*offset)
             j=min(i+25,endday-12)
-            if j<=i+1:missed+=1;continue
+            if j<=i+1:missed+=1;rows.append((i,i,d,g,0.,1.,0.,0.,0.,False));continue
             hit=(l[i+1:j]<=p*(1-penetration)) if d>0 else (h[i+1:j]>=p*(1+penetration))
             ids=np.flatnonzero(hit)
-            if not len(ids):missed+=1;continue
+            if not len(ids):missed+=1;rows.append((i,j-1,d,g,0.,1.,0.,0.,0.,False));continue
             start=i+1+int(ids[0])
         end=min(start+96,endday-1);px=o[end]
         if exit_mode=='barrier':
@@ -40,8 +40,20 @@ def build_outcomes(a,valid,events,fr,offset,exit_mode,penetration):
         best=max(0.,float(np.max(h[start:endbar])/p-1)) if d>0 else max(0.,float(1-np.min(l[start:endbar])/p))
         worst=min(0.,float(np.min(l[start:endbar])/p-1)) if d>0 else min(0.,float(1-np.max(h[start:endbar])/p))
         # Reserve capital from signal submission until exit: no overlapping accepted intents.
-        rows.append((i,end,d,g,float(d*(px/p-1)),float(px/p),f,best,worst))
+        rows.append((i,end,d,g,float(d*(px/p-1)),float(px/p),f,best,worst,True))
     return rows,eligible,missed
+def replay(rows,side,gate,fee,nd):
+    y=np.zeros(nd);counts=np.zeros(nd,dtype=int);gross=[];net=[];prev=-1;eq=peak=1.;bound=0.;day=-1;dayeq=1.;nlong=nshort=accepted=missed=0
+    for i,e,d,g,r,ratio,f,best,worst,filled in rows:
+        if i<=prev or (side=='long' and d<0) or (side=='short' and d>0):continue
+        if gate=='trend' and g!=d:continue
+        prev=e;accepted+=1
+        if not filled:missed+=1;continue
+        k=i//DAY
+        if k!=day:day=k;dayeq=eq
+        ret=.25*(r-fee*(1+ratio)-f);peak=max(peak,eq*(1+.25*best));bound=max(bound,1-eq*(1+.25*(worst-fee-f))/peak)
+        eq*=1+ret;peak=max(peak,eq);bound=max(bound,1-eq/peak);y[k]=eq/dayeq-1;counts[k]+=1;gross.append(r);net.append(ret);nlong+=d>0;nshort+=d<0
+    return y,counts,{'entries':len(gross),'accepted_intents':accepted,'unfilled_intents':missed,'long_entries':nlong,'short_entries':nshort,'mean_gross_notional':float(np.mean(gross)) if gross else None,'mean_net_account':float(np.mean(net)) if net else None,'win_rate':float(np.mean(np.array(net)>0)) if net else None,'intraday_dd_envelope':bound}
 def main():
     t,a,valid,manifest=fs.acquire();rates,_=funding();fr=np.array([rates.get(int(x),0.) for x in t]);nd=len(t)//DAY;days=t[::DAY]
     bench=a[DAY-1::DAY,3]/a[::DAY,0]-1;good=valid.reshape(-1,DAY).all(1);bench=np.where(good,bench,0.)
@@ -58,13 +70,13 @@ def main():
             for mode in ('time8','barrier'):
                 rows,n,miss=build_outcomes(a,valid,ev,fr,offset,mode,.001)
                 label=f'{name}-offset{offset:g}-{mode}'
-                coverage[label]={'eligible_signals':n,'unfilled_signals':miss,'potential_filled_signals':len(rows),'fill_fraction':len(rows)/n if n else None}
+                coverage[label]={'eligible_signals':n,'unfilled_signals':miss,'potential_filled_signals':n-miss,'fill_fraction':(n-miss)/n if n else None}
                 for side in ('long','short','both'):
                     for gate in ('none','trend'):
                         key=f'{label}-{side}-{gate}';library[key]=(name,offset,mode,side,gate,rows);results[key]={}
                         for p,(s,e) in W.items():
-                            rr=[r for r in rows if s<=r[0]//DAY<e];y,z,m=fs.replay(rr,side,gate,.008,nd);results[key][p]={**stats(y[s:e],bench[s:e]),**m}
-                        y,z,_=fs.replay(rows,side,gate,.008,nd);series[key]=y;cnt[key]=z
+                            rr=[r for r in rows if s<=r[0]//DAY<e];y,z,m=replay(rr,side,gate,.008,nd);results[key][p]={**stats(y[s:e],bench[s:e]),**m}
+                        y,z,_=replay(rows,side,gate,.008,nd);series[key]=y;cnt[key]=z
         print('completed',name,flush=True)
     names=list(results);N=len(names);Y=np.array([series[k] for k in names]);C=np.array([cnt[k] for k in names])
     for v in results.values():
@@ -81,7 +93,7 @@ def main():
             rr=[r for r in rows if s<=r[0]//DAY<e];sr=[r for r in strict if s<=r[0]//DAY<e]
             zz={}
             for label,fee,source in [('gross',0.,rr),('normal',.004,rr),('strict_double',.008,sr)]:
-                y,n,m=fs.replay(source,side,gate,fee,nd);zz[label]={**stats(y[s:e],bench[s:e]),**m}
+                y,n,m=replay(source,side,gate,fee,nd);zz[label]={**stats(y[s:e],bench[s:e]),**m}
             diag[k][p]=zz
     for p,(s,e) in W.items():
         rc[p]=reality(Y[:,s:e],bench[s:e])
@@ -110,7 +122,7 @@ def main():
         choices.append(row)
     adaptive={k:{p:{**stats(y[s:e],bench[s:e]),'entries':int(n[s:e].sum()),'ci':boot(y[s:e],bench[s:e])} for p,(s,e) in W.items() if p!='dev'} for k,y,n in [('bottom',bu,bn),('top',td,tn),('equal-sleeves',(bu+td)/2,bn+tn)]}
     passes=[k for k in shortlist if all(results[k][p]['entries']>=30 and results[k][p]['alpha']>0 and results[k][p]['cagr']>0 and results[k][p]['batch_bonferroni_p'] is not None and results[k][p]['batch_bonferroni_p']<.05 and ci[k][p]['30'][0]>0 and diag[k][p]['strict_double']['cagr']>0 for p in ('validation','recent'))]
-    note='288 new retrospective entry/exit configurations; selected pattern families from earlier seen history, no untouched holdout. 5m next-open market versus 0.25/0.5/1% limit improvement, 2h expiry, 0.10% penetration required, 0.25% stress on controls and development shortlist. No profit target on limit-fill bar, stop-first ambiguity, time exit or 1.2% stop/3.5% TP, same-day flat. Actual settled funding with traded open proxy. Fixed 25% exposure, same 80bp per side for market and limit, not assumed maker discount. OHLC proxies cannot prove queue fills; missed intents unfilled, potential counts not execution rates. Filled events reserve capital from submission to exit; unfilled intents omitted and can overlap in research (optimistic assumption), must test actual pending queue before deployment. Monthly selection 365d trailing/7d embargo, prior daily trend. Within-batch correction only. No deployment.'
+    note='288 new retrospective entry/exit configurations; selected pattern families from earlier seen history, no untouched holdout. 5m next-open market versus 0.25/0.5/1% limit improvement, 2h expiry, 0.10% penetration required, 0.25% stress on controls and development shortlist. No profit target on limit-fill bar, stop-first ambiguity, time exit or 1.2% stop/3.5% TP, same-day flat. Actual settled funding with traded open proxy. Fixed 25% exposure, same 80bp per side for market and limit, not assumed maker discount. OHLC proxies cannot prove queue fills; missed intents unfilled, potential counts not execution rates. All accepted intents reserve capital from submission until expiry or exit, including unfilled intents. No overlapping orders or positions. Queue priority remains unobserved. Monthly selection 365d trailing/7d embargo, prior daily trend. Within-batch correction only. No deployment.'
     out={'note':note,'count':N,'bars':int(valid.sum()),'coverage':coverage,'shortlist':shortlist,'reality':rc,'passes':passes,'bootstrap':ci,'adaptive':adaptive,'results':results,'diagnostics':diag,'choices':choices}
     (ROOT/'entry_quality_v1.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
     summary={k:v for k,v in out.items() if k not in ('results','diagnostics','choices','coverage')}
