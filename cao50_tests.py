@@ -57,6 +57,29 @@ class Tests(unittest.TestCase):
                 p.unlink()
                 with self.assertRaises(ValueError):c.stream_futures(t+c.H,[],{})
         finally:c.P=old;c.now=old_now
+    def test_same_hour_recovery_retains_gap_without_credit(self):
+        old=c.LEDGER; t=c.START; spec='frozen'
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                c.LEDGER=pathlib.Path(d)/'ledger'
+                base={'slot':t,'registered_protocol_sha256':spec,'strict_required_sources':True}
+                gap=dict(base,status='DATA_GAP_NO_FILL',attempt_utc=c.utc(t+10),prev_sha256=None,coverage_credit=True)
+                gap['record_sha256']=c.sha(c.canonical(gap))
+                recovered=dict(base,status='RESUMED_AFTER_GAP',attempt_utc=c.utc(t+20),prev_sha256=gap['record_sha256'],same_hour_recovery_attempt=True,coverage_credit=False)
+                recovered['record_sha256']=c.sha(c.canonical(recovered))
+                c.LEDGER.write_text(json.dumps(gap)+'\n'+json.dumps(recovered)+'\n')
+                self.assertEqual(len(c.history()),2)
+                self.assertEqual(c.verified_coverage(c.history(),spec),0)
+                self.assertTrue(c.same_hour_retry(gap,t,spec))
+                self.assertFalse(c.same_hour_retry(recovered,t,spec))
+                self.assertFalse(c.same_hour_retry(gap,t+c.H,spec))
+                fresh=dict(base,slot=t+c.H,status='VERIFIED_OBSERVATION',coverage_credit=True)
+                self.assertEqual(c.verified_coverage([gap,recovered,fresh,fresh],spec),1)
+                bad=dict(recovered);bad.pop('record_sha256');bad['coverage_credit']=True
+                bad['record_sha256']=c.sha(c.canonical(bad))
+                c.LEDGER.write_text(json.dumps(gap)+'\n'+json.dumps(bad)+'\n')
+                with self.assertRaises(ValueError):c.history()
+        finally:c.LEDGER=old
     def test_ledger_tamper(self):
         old=c.LEDGER
         try:
