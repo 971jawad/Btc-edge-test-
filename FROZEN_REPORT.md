@@ -2,7 +2,7 @@
 
 Observed quote fills only. OFREV uses exact frozen signal and weekly allocation, with explicitly delayed observed-quote execution. BACM uses snapshots captured before the next UTC mark. No broker orders.
 
-Last quote: 2026-12-11T23:40:12+00:00
+Last quote: 2026-12-12T06:48:25+00:00
 
 | Strategy | Equity | Return | Max observed DD | Fills | Fees | Target |
 |---|---:|---:|---:|---:|---:|---:|
@@ -21,6 +21,6 @@ Last quote: 2026-12-11T23:40:12+00:00
 
 - **OFREV:** observed weekly decision; cash
 - **BACM:** daily mark missed or not yet eligible; next UTC day
-- **BACM inputs:** captured before next mark
+- **BACM inputs:** missing: {'macro': 'The read operation timed out'}
 
 Source timestamps and hashes, actual simulated fills and marks: frozen_state.json. Exact UDS-LS25 and OFAC-7 not recovered.
