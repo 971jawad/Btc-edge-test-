@@ -1,20 +1,20 @@
 # Paper performance and reconciliation
 
-Quote timestamp: 2026-12-13T10:00:42+00:00
+Quote timestamp: 2026-12-13T21:50:15+00:00
 
 Accounts: 24; fills: 12; closed trades: 0; reconciled: True
 
 | Strategy | Net P&L | Realized net | Unrealized net | Closed | Win rate | PF | Reconciled |
 |---|---:|---:|---:|---:|---:|---:|---|
-| CA-LS25-R10 | -64.11 | -3.41 | -60.70 | 0 | — | — | True |
-| CA-LS25-R10-normal | -54.11 | -3.41 | -50.70 | 0 | — | — | True |
-| CA-LS25-no-band | -64.11 | -3.41 | -60.70 | 0 | — | — | True |
-| ETX-1-quote-challenger | 70.18 | -2.64 | 72.82 | 0 | — | — | True |
-| WCO-7-price-challenger | -64.11 | -3.41 | -60.70 | 0 | — | — | True |
+| CA-LS25-R10 | -47.53 | -3.78 | -43.75 | 0 | — | — | True |
+| CA-LS25-R10-normal | -37.53 | -3.78 | -33.75 | 0 | — | — | True |
+| CA-LS25-no-band | -47.53 | -3.78 | -43.75 | 0 | — | — | True |
+| ETX-1-quote-challenger | 86.76 | -3.02 | 89.78 | 0 | — | — | True |
+| WCO-7-price-challenger | -47.53 | -3.78 | -43.75 | 0 | — | — | True |
 | ARM50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | Cycle50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| Short25-calendar | -64.11 | -3.41 | -60.70 | 0 | — | — | True |
-| BTC-buy-hold | 85.32 | 3.14 | 82.18 | 0 | — | — | True |
+| Short25-calendar | -47.53 | -3.78 | -43.75 | 0 | — | — | True |
+| BTC-buy-hold | 18.01 | 3.14 | 14.88 | 0 | — | — | True |
 | Cash | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-20bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
@@ -26,10 +26,10 @@ Accounts: 24; fills: 12; closed trades: 0; reconciled: True
 | BACM-cycle-macro | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-halving | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-buy-hold | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-40bp | -51.44 | -3.39 | -48.05 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-80bp | -61.37 | -3.39 | -57.98 | 0 | — | — | True |
-| OFAC-7-Recovered-v1-40bp | -7.13 | 0.00 | -7.13 | 0 | — | — | True |
-| OFAC-7-Recovered-v1-80bp | -46.78 | 0.00 | -46.78 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-40bp | -34.83 | -3.76 | -31.06 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-80bp | -44.77 | -3.76 | -41.01 | 0 | — | — | True |
+| OFAC-7-Recovered-v1-40bp | -74.09 | 0.00 | -74.09 | 0 | — | — | True |
+| OFAC-7-Recovered-v1-80bp | -113.48 | 0.00 | -113.48 | 0 | — | — | True |
 
 ## Methodology
 
