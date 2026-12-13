@@ -1,21 +1,21 @@
 # BTC prospective paper tournament
 
-Last observed quote: 2026-12-12T23:09:12+00:00 UTC (timestamp)
+Last observed quote: 2026-12-13T05:59:24+00:00 UTC (timestamp)
 
 All balances simulated; no real orders. Marks use observed bid/ask midpoint. Short funding is a stress proxy.
 
 | Account | Equity | Return | Observed max DD | Fills | Fees | Funding | Target | Pending |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| ETX-1-quote-challenger | $10,087.67 | 0.88% | 0.74% | 1 | $21.08 | $2.30 | -25.0% | no |
-| BTC-buy-hold | $10,017.29 | 0.17% | 7.07% | 2 | $80.65 | $0.00 | 100.0% | no |
+| BTC-buy-hold | $10,132.62 | 1.33% | 7.07% | 2 | $80.65 | $0.00 | 100.0% | no |
+| ETX-1-quote-challenger | $10,058.39 | 0.58% | 0.93% | 1 | $21.08 | $2.51 | -25.0% | no |
 | ARM50 | $10,000.00 | 0.00% | 0.00% | 0 | $0.00 | $0.00 | 0.0% | no |
 | Cycle50 | $10,000.00 | 0.00% | 0.00% | 0 | $0.00 | $0.00 | 0.0% | no |
 | Cash | $10,000.00 | 0.00% | 0.00% | 0 | $0.00 | $0.00 | 0.0% | no |
-| CA-LS25-R10-normal | $9,963.37 | -0.37% | 1.58% | 1 | $10.00 | $3.06 | -25.0% | no |
-| CA-LS25-R10 | $9,953.37 | -0.47% | 1.68% | 1 | $20.00 | $3.06 | -25.0% | no |
-| CA-LS25-no-band | $9,953.37 | -0.47% | 1.68% | 1 | $20.00 | $3.06 | -25.0% | no |
-| WCO-7-price-challenger | $9,953.37 | -0.47% | 1.68% | 1 | $20.00 | $3.06 | -25.0% | no |
-| Short25-calendar | $9,953.37 | -0.47% | 1.68% | 1 | $20.00 | $3.06 | -25.0% | no |
+| CA-LS25-R10-normal | $9,934.10 | -0.66% | 1.58% | 1 | $10.00 | $3.28 | -25.0% | no |
+| CA-LS25-R10 | $9,924.10 | -0.76% | 1.68% | 1 | $20.00 | $3.28 | -25.0% | no |
+| CA-LS25-no-band | $9,924.10 | -0.76% | 1.68% | 1 | $20.00 | $3.28 | -25.0% | no |
+| WCO-7-price-challenger | $9,924.10 | -0.76% | 1.68% | 1 | $20.00 | $3.28 | -25.0% | no |
+| Short25-calendar | $9,924.10 | -0.76% | 1.68% | 1 | $20.00 | $3.28 | -25.0% | no |
 
 ## Descriptive forward metrics
 
@@ -29,5 +29,5 @@ At least 30 daily return pairs required; annualized estimates are descriptive an
 
 ## Evidence
 
-Observed quotes: 26; gaps over 3 hours: 10.
+Observed quotes: 27; gaps over 3 hours: 11.
 No historical paper fills, no automatic live promotion. Full observed records: state.json.
