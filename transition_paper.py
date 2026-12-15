@@ -91,7 +91,7 @@ def quarter_archive_rows(raw,day,known):
     overlap=set(hourly)&set(known)
     if not overlap:raise ValueError('no independent hourly overlap for aggregation verification')
     for t in overlap:
-        if not np.allclose(known[t],hourly[t],rtol=1e-12,atol=1e-9):raise ValueError('15m aggregate disagrees with hourly record '+iso(t))
+        if tuple(known[t])!=hourly[t]:raise ValueError('15m aggregate disagrees with hourly record '+iso(t))
     return hourly,len(overlap)
 
 def archive_quarter_day(day,known):
@@ -160,7 +160,8 @@ def candles(slot,ev):
         try:
             a,h,n=archive_quarter_day(day,rows)
             added=sum(t not in rows for t in a)
-            for t,v in a.items():merge(rows,t,v)
+            for t,v in a.items():
+                if t not in rows:merge(rows,t,v)
             ev.append({'official_15m_archive_day':iso(day),'sha256':h,'verified_hourly_overlaps':n,'restored_hours':added})
         except Exception as e:ev.append({'official_15m_archive_day':iso(day),'error':str(e)[:200]})
     start=min(rows);assert start%DAY==0
