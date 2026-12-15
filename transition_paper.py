@@ -68,6 +68,51 @@ def recover_rest_evidence(record,rows,slot):
     added=sum(t not in rows for t in staged)
     rows.update(staged)
     return added
+def quarter_archive_rows(raw,day,known):
+    """Aggregate complete official 15m archive into exact 1h inputs.
+    Require agreement with at least one independent existing hourly row.
+    No interpolation, no use of unfinished days, no prospective coverage credit.
+    """
+    from decimal import Decimal
+    q=H//4;quarters={}
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        for r in csv.reader(io.TextIOWrapper(z.open(z.namelist()[0]),encoding='utf-8-sig')):
+            if not r or not r[0].isdigit():continue
+            t=int(r[0])//1000
+            if int(r[0])!=t*1000 or t%q or int(r[6])!=(t+q)*1000-1 or t in quarters:raise ValueError('bad 15m timestamp')
+            v=tuple(Decimal(r[i]) for i in (1,2,3,4,7,10))
+            if not all(x.is_finite() for x in v) or not 0<v[2]<=min(v[0],v[3])<=max(v[0],v[3])<=v[1] or not 0<=v[5]<=v[4]:raise ValueError('bad 15m values')
+            quarters[t]=v
+    if set(quarters)!=set(range(day,day+DAY,q)):raise ValueError('15m archive not complete')
+    hourly={}
+    for t in range(day,day+DAY,H):
+        x=[quarters[t+i*q] for i in range(4)]
+        hourly[t]=tuple(map(float,(x[0][0],max(v[1] for v in x),min(v[2] for v in x),x[-1][3],sum(v[4] for v in x),sum(v[5] for v in x))))
+    overlap=set(hourly)&set(known)
+    if not overlap:raise ValueError('no independent hourly overlap for aggregation verification')
+    for t in overlap:
+        if not np.allclose(known[t],hourly[t],rtol=1e-12,atol=1e-9):raise ValueError('15m aggregate disagrees with hourly record '+iso(t))
+    return hourly,len(overlap)
+
+def archive_quarter_day(day,known):
+    import base64
+    d=iso(day)[:10]
+    u='https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/15m/BTCUSDT-15m-'+d+'.zip'
+    name='futures-15m-'+d+'.json'
+    cache=OUT/'source-cache'/name
+    candidates=[cache,ROOT/'transition-coverage'/'source-cache'/name,ROOT/'live-transition'/'source-cache'/name]
+    source=next((p for p in candidates if p.exists()),None)
+    if source:
+        old=json.loads(source.read_text())
+        if old['url']!=u:raise ValueError('15m archive source mismatch')
+        raw=base64.b64decode(old['zip'],validate=True);sha=old['sha256']
+    else:
+        raw=get(u);sha=get(u+'.CHECKSUM').decode().split()[0].lower()
+    if hashlib.sha256(raw).hexdigest()!=sha:raise ValueError('15m archive checksum')
+    a,overlap=quarter_archive_rows(raw,day,known)
+    if not source:write(cache,{'url':u,'sha256':sha,'zip':base64.b64encode(raw).decode()})
+    return a,sha,overlap
+
 def candles(slot,ev):
     rows={int(r[0]):tuple(r[1:]) for r in ir.load() if r[0]<slot}
     if not rows:raise ValueError('no verified historical warmup')
@@ -108,6 +153,16 @@ def candles(slot,ev):
             write(OUT/'source-cache'/('rest-final-'+str(slot)+'-'+sha+'.json'),record)
             ev.append({'futures_rest_sha256':sha,'restored_hours':added,'received_utc':iso(received)})
         except Exception as e:ev.append({'futures_rest_error':str(e)[:200]})
+    # Same exchange, independent official interval: only complete prior UTC days.
+    # Verify every overlapping hourly row before accepting any reconstructed inputs.
+    for day in range(last//DAY*DAY,today,DAY):
+        if all(t in rows for t in range(day,day+DAY,H)):continue
+        try:
+            a,h,n=archive_quarter_day(day,rows)
+            added=sum(t not in rows for t in a)
+            for t,v in a.items():merge(rows,t,v)
+            ev.append({'official_15m_archive_day':iso(day),'sha256':h,'verified_hourly_overlaps':n,'restored_hours':added})
+        except Exception as e:ev.append({'official_15m_archive_day':iso(day),'error':str(e)[:200]})
     start=min(rows);assert start%DAY==0
     ts=np.arange(start,slot+H,H,dtype=np.int64);b=np.full((len(ts),7),np.nan);b[:,0]=ts
     for t,v in rows.items():
