@@ -47,6 +47,27 @@ def archive_day(day):
         import base64
         write(cache,{'url':u,'sha256':sha,'zip':base64.b64encode(raw).decode()})
     return a,sha
+def recover_rest_evidence(record,rows,slot):
+    """Revalidate archived official REST response; never count it as live execution."""
+    import base64
+    raw=base64.b64decode(record['raw_b64'],validate=True)
+    if hashlib.sha256(raw).hexdigest()!=record['sha256']:raise ValueError('REST cache checksum mismatch')
+    cutoff=int(record['closed_before'])
+    if cutoff%H or cutoff>slot or float(record['received_ts'])<cutoff:raise ValueError('REST cache cutoff')
+    u='https://fapi.binance.com/fapi/v1/klines?'+urllib.parse.urlencode(dict(symbol='BTCUSDT',interval='1h',endTime=cutoff*1000-1,limit=1000))
+    if record['url']!=u:raise ValueError('REST cache source mismatch')
+    staged={}
+    payload=json.loads(raw)
+    if not isinstance(payload,list) or not payload:raise ValueError('empty REST cache')
+    for r in payload:
+        t,v=parse_bar(r)
+        if t>=cutoff:raise ValueError('unfinalized REST row')
+        merge(staged,t,v)
+    for t,v in staged.items():
+        if t in rows and not np.allclose(rows[t],v,rtol=1e-12,atol=1e-9):raise ValueError('conflicting finalized REST candle '+iso(t))
+    added=sum(t not in rows for t in staged)
+    rows.update(staged)
+    return added
 def candles(slot,ev):
     rows={int(r[0]):tuple(r[1:]) for r in ir.load() if r[0]<slot}
     if not rows:raise ValueError('no verified historical warmup')
@@ -68,15 +89,24 @@ def candles(slot,ev):
             k=validate_record(r);v=tuple(map(float,[k['o'],k['h'],k['l'],k['c'],k['q'],k['Q']]))
             merge(rows,t,v);ev.append({'final_stream_hour':iso(t),'sha256':r['raw_sha256']})
         except Exception as e:ev.append({'stream_file':p.name,'error':str(e)[:200]})
+    # Retain authenticated-source response bytes across transient access failures.
+    # These are historical inputs only, never evidence of a timely paper observation.
+    cache_dirs={OUT/'source-cache',ROOT/'transition-coverage'/'source-cache',ROOT/'live-transition'/'source-cache'}
+    for p in sorted({p for d in cache_dirs for p in d.glob('rest-final-*.json')}):
+        try:
+            r=json.loads(p.read_text());added=recover_rest_evidence(r,rows,slot)
+            if added:ev.append({'rest_cache_file':p.name,'sha256':r['sha256'],'restored_hours':added})
+        except Exception as e:ev.append({'rest_cache_file':p.name,'error':str(e)[:200]})
     # Public REST if legally reachable. HTTP 451 is recorded, not bypassed.
     if any(t not in rows for t in range(max(last+H,slot-168*H),slot,H)):
         try:
             u='https://fapi.binance.com/fapi/v1/klines?'+urllib.parse.urlencode(dict(symbol='BTCUSDT',interval='1h',endTime=slot*1000-1,limit=1000))
-            raw=get(u)
-            for r in json.loads(raw):
-                t,v=parse_bar(r)
-                if t<slot:merge(rows,t,v)
-            ev.append({'futures_rest_sha256':hashlib.sha256(raw).hexdigest()})
+            import base64
+            raw=get(u);received=time.time();sha=hashlib.sha256(raw).hexdigest()
+            record={'url':u,'closed_before':slot,'received_ts':received,'sha256':sha,'raw_b64':base64.b64encode(raw).decode()}
+            added=recover_rest_evidence(record,rows,slot)
+            write(OUT/'source-cache'/('rest-final-'+str(slot)+'-'+sha+'.json'),record)
+            ev.append({'futures_rest_sha256':sha,'restored_hours':added,'received_utc':iso(received)})
         except Exception as e:ev.append({'futures_rest_error':str(e)[:200]})
     start=min(rows);assert start%DAY==0
     ts=np.arange(start,slot+H,H,dtype=np.int64);b=np.full((len(ts),7),np.nan);b[:,0]=ts
