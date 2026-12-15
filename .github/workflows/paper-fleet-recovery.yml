@@ -1,0 +1,80 @@
+name: BTC paper fleet recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/paper-fleet-recovery.yml']
+  schedule:
+    - cron: '23,53 * * * *'
+  workflow_run:
+    workflows: ['CAO50 independent health and recovery']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: btc-paper-fleet-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check ledger ages and restart idle existing runners
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, datetime as dt, pathlib, os, time
+          now=dt.datetime.now(dt.timezone.utc)
+          def ts(x):
+              if isinstance(x,(int,float)):
+                  return dt.datetime.fromtimestamp(x,dt.timezone.utc)
+              return dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+          def read(p):
+              return json.loads(pathlib.Path(p).read_text())
+          def age(fn):
+              try: return max(0,(now-ts(fn())).total_seconds())
+              except Exception as e:
+                  print('Ledger unreadable:',e)
+                  return float('inf')
+          def gh(*args):
+              return subprocess.check_output(['gh',*args,'--repo',os.environ['REPO']],text=True,timeout=40)
+          def dispatch(w):
+              rows=json.loads(gh('run','list','--workflow',w,'--branch','main','--limit','20','--json','status,createdAt,databaseId'))
+              active=[r for r in rows if r['status']!='completed']
+              if active: return 'already active '+str([(r['databaseId'],r['status']) for r in active])
+              if rows and (now-ts(rows[0]['createdAt'])).total_seconds()<900: return 'restart cooldown'
+              gh('workflow','run',w,'--ref','main')
+              return 'restart requested; fresh execution not yet verified'
+          checks=[
+              ('transition-paper.yml',lambda:read('live-transition/summary.json')['utc'],5400),
+              ('interrupted-paper.yml',lambda:read('research/interrupted_paper_state.json')['observations'][-1]['attempt_utc'],4500),
+              ('paper.yml',lambda:read('state.json')['last_ts'],5400),
+              ('cao50-paper.yml',lambda:read('cao50-summary.json')['latest']['attempt_utc'],5400),
+          ]
+          report=['## BTC paper fleet health','No strategy or trade state is edited by this job.']
+          errors=[]
+          for w,fn,limit in checks:
+              a=age(fn)
+              try:
+                  action=dispatch(w) if a>limit else 'fresh'
+                  report.append(f'- {w}: age {a/60:.1f} min; {action}')
+              except Exception as e:
+                  errors.append(w); report.append(f'- {w}: recovery error {e}')
+          # The independent transition collector is required for finalized candle coverage.
+          # It has its own bounded execution time; never start a competing copy here.
+          if age(checks[0][1])>5400:
+              for w in ('transition-feed.yml','transition-coverage.yml'):
+                  try: report.append(f'- {w}: {dispatch(w)}')
+                  except Exception as e: errors.append(w); report.append(f'- {w}: recovery error {e}')
+          print('\n'.join(report))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('\n'.join(report)+'\n')
+          if errors: raise SystemExit(1)
+          PY
