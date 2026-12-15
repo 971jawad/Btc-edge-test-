@@ -70,7 +70,19 @@ jobs:
                   errors.append(w); report.append(f'- {w}: recovery error {e}')
           # The independent transition collector is required for finalized candle coverage.
           # It has its own bounded execution time; never start a competing copy here.
-          if age(checks[0][1])>5400:
+          try:
+              transition=read('live-transition/summary.json')
+              coverage=read('transition-coverage/summary.json')
+              gaps=sum('SIGNAL_INPUT_GAP' in a.get('status','') for a in transition['accounts'])
+              missing=coverage['missing_closed_hours']
+              report.append(f'- Signal input gaps: {gaps}/{len(transition["accounts"])}; missing finalized hours: {missing}')
+              if missing or gaps:
+                  report.append('- Historical gaps cannot be filled until official data are available; no synthetic inputs or backdated fills.')
+              needs_recovery=bool(missing or gaps)
+          except Exception as e:
+              report.append(f'- Transition coverage unavailable: {e}')
+              needs_recovery=True
+          if needs_recovery or age(checks[0][1])>5400:
               for w in ('transition-feed.yml','transition-coverage.yml'):
                   try: report.append(f'- {w}: {dispatch(w)}')
                   except Exception as e: errors.append(w); report.append(f'- {w}: recovery error {e}')
