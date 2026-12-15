@@ -42,5 +42,25 @@ class TestPaper(unittest.TestCase):
         with self.assertRaises(ValueError):p.recover_rest_evidence(dict(r,sha256='bad'),{},slot)
         with self.assertRaises(ValueError):p.recover_rest_evidence(r,{},t)
         with self.assertRaises(ValueError):p.recover_rest_evidence(r,{t:(101.,101.,99.,100.,500.,200.)},slot)
+    def test_quarter_archive_recovery(self):
+        import io,zipfile
+        day=1797292800
+        def archive(n):
+            lines=[]
+            for i in range(n):
+                t=day+i*900
+                lines.append(','.join(map(str,[t*1000,'100','101','99','100','5',(t+900)*1000-1,'125.125',10,'2','50.25','0'])))
+            b=io.BytesIO()
+            with zipfile.ZipFile(b,'w') as z:z.writestr('BTCUSDT-15m.csv','\n'.join(lines))
+            return b.getvalue()
+        expected=(100.,101.,99.,100.,500.5,201.)
+        rows,n=p.quarter_archive_rows(archive(96),day,{day:expected})
+        self.assertEqual(n,1)
+        self.assertEqual(len(rows),24)
+        self.assertEqual(rows[day+3600],expected)
+        with self.assertRaises(ValueError):p.quarter_archive_rows(archive(95),day,{day:expected})
+        with self.assertRaises(ValueError):p.quarter_archive_rows(archive(96),day,{})
+        with self.assertRaises(ValueError):p.quarter_archive_rows(archive(96),day,{day:(100.,101.,99.,100.,500.,201.)})
 if __name__=='__main__':unittest.main()
+
 
