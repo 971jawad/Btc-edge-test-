@@ -10,6 +10,9 @@ on:
 permissions:
   contents: write
   actions: write
+concurrency:
+  group: transition-independent-feed-session
+  cancel-in-progress: false
 jobs:
   capture:
     runs-on: ubuntu-latest
@@ -28,6 +31,19 @@ jobs:
           git config user.name 'transition-feed-bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python -u transition_feed.py
+      - name: Queue successor collector after successful bounded session
+        if: success()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          active=$(gh run list --workflow transition-feed.yml --branch main --limit 30 --json databaseId,status --jq '[.[] | select(.databaseId != ('"$RUN_ID"'|tonumber) and .status != "completed")] | length')
+          if [ "$active" -eq 0 ]; then
+            gh workflow run transition-feed.yml --ref main
+            echo 'Queued successor feed session; separate backup collector remains scheduled.'
+          else
+            echo 'Successor already queued or running.'
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
