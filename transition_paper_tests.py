@@ -30,4 +30,17 @@ class TestPaper(unittest.TestCase):
         self.assertFalse(p.observe(a,spec,0,f,None,None,{}, {},b,101.))
         self.assertEqual(len(a['fills']),1);self.assertAlmostEqual(a['q'],-25.)
         self.assertAlmostEqual(a['observations'][-1]['equity'],9980.)
+    def test_official_rest_recovery(self):
+        import base64,hashlib,json,urllib.parse
+        t=1797292800;slot=t+3600
+        raw=json.dumps([[t*1000,'100','101','99','100','5',t*1000+3599999,'500',10,'2','200','0']]).encode()
+        r={'url':'https://fapi.binance.com/fapi/v1/klines?'+urllib.parse.urlencode(dict(symbol='BTCUSDT',interval='1h',endTime=slot*1000-1,limit=1000)),'closed_before':slot,'received_ts':slot+10,'sha256':hashlib.sha256(raw).hexdigest(),'raw_b64':base64.b64encode(raw).decode()}
+        rows={}
+        self.assertEqual(p.recover_rest_evidence(r,rows,slot),1)
+        self.assertEqual(rows[t],(100.,101.,99.,100.,500.,200.))
+        self.assertEqual(p.recover_rest_evidence(r,rows,slot),0)
+        with self.assertRaises(ValueError):p.recover_rest_evidence(dict(r,sha256='bad'),{},slot)
+        with self.assertRaises(ValueError):p.recover_rest_evidence(r,{},t)
+        with self.assertRaises(ValueError):p.recover_rest_evidence(r,{t:(101.,101.,99.,100.,500.,200.)},slot)
 if __name__=='__main__':unittest.main()
+
