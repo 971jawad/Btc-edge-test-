@@ -1,0 +1,69 @@
+name: BACM 08 UTC quote evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bacm-0800-evidence.yml']
+  schedule:
+    - cron: '0 8 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: bacm-0800-quote-evidence
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Capture official quote and audit time eligibility
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          import datetime as d, json, os, pathlib, urllib.request, hashlib, math
+          utc=d.timezone.utc
+          now=lambda:d.datetime.now(utc)
+          start=now()
+          mark=start.replace(hour=8,minute=0,second=0,microsecond=0)
+          url='https://www.bitstamp.net/api/v2/ticker/btcusd/'
+          result={'protocol':'BACM-v3-prospective-1','purpose':'quote evidence only; no trade or signal','mark_utc':mark.isoformat(),'request_utc':start.isoformat(),'source':url,'eligible':False}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'BACM-paper-evidence/1'}),timeout=15) as response:
+                  raw=response.read()
+              received=now()
+              q=json.loads(raw)
+              tick=d.datetime.fromtimestamp(int(q['timestamp']),utc)
+              bid,ask=float(q['bid']),float(q['ask'])
+              assert math.isfinite(bid) and math.isfinite(ask) and 0<bid<=ask
+              result.update(received_utc=received.isoformat(),source_timestamp=tick.isoformat(),bid=bid,ask=ask,raw_sha256=hashlib.sha256(raw).hexdigest())
+              # Conservative evidence gate; does not redefine the frozen strategy.
+              result['eligible']=abs((received-mark).total_seconds())<=300 and 0<=(received-tick).total_seconds()<=90 and abs((tick-mark).total_seconds())<=300
+              result['status']='CONTEMPORANEOUS_QUOTE_EVIDENCE' if result['eligible'] else 'OUTSIDE_WINDOW_OR_STALE'
+          except Exception as e:
+              result.update(received_utc=now().isoformat(),status='MISSING',error=str(e))
+          root=pathlib.Path('bacm-0800-evidence')
+          root.mkdir(exist_ok=True)
+          p=root/(start.strftime('%Y-%m-%d')+'-'+os.environ['RUN_ID']+'-'+os.environ['RUN_ATTEMPT']+'.json')
+          p.write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('BACM 08:00 UTC quote evidence only — '+result['status']+'\n\nNo paper fill, signal or existing strategy ledger was changed.\n')
+          PY
+      - name: Persist evidence independently of existing BTC strategy ledgers
+        run: |
+          git config user.name 'bacm-evidence[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add bacm-0800-evidence
+          git diff --cached --quiet && exit 0
+          git commit -m 'BACM: record independently timestamped 08 UTC quote evidence'
+          for delay in 1 2 4 8; do
+            git pull --rebase origin main || exit 1
+            git push && exit 0
+            sleep "$delay"
+          done
+          exit 1
