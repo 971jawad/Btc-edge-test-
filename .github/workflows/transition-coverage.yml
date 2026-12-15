@@ -3,9 +3,14 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '14,44 * * * *'
+  workflow_run:
+    workflows: ['Transition independent hourly market feed']
+    types: [completed]
+    branches: [main]
   push:
     paths:
       - transition_coverage.py
+      - transition_paper.py
       - .github/workflows/transition-coverage.yml
 permissions:
   contents: write
@@ -28,6 +33,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.2.6 scipy==1.15.2 websocket-client==1.8.0 scikit-learn==1.6.1
+      - name: Probe official publication of the UTC-day archive
+        run: |
+          python - <<'PY'
+          import datetime as dt, urllib.request, urllib.error
+          date=dt.datetime.now(dt.timezone.utc).date().isoformat()
+          u=f'https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-{date}.zip.CHECKSUM'
+          try:
+              with urllib.request.urlopen(u,timeout=12) as r:
+                  print('Current-day archive checksum response:',r.status,r.read(160).decode())
+          except urllib.error.HTTPError as e: print('Current-day archive checksum HTTP status:',e.code)
+          except Exception as e: print('Current-day archive checksum unavailable:',e)
+          print('Only completed UTC-day archives or verified finalized source rows enter signal history.')
+          PY
       - run: python -u transition_coverage.py
       - name: Publish verified source coverage
         run: |
