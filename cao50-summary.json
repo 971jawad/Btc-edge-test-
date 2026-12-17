@@ -6,10 +6,10 @@
     "strict_required_sources": true,
     "same_hour_recovery_attempt": false,
     "coverage_credit": true,
-    "slot": 1797498000,
-    "slot_utc": "2026-12-17T09:00:00+00:00",
-    "attempt_utc": "2026-12-17T09:00:19.008139+00:00",
-    "prev_sha256": "ffdf222161246202b2d0a36ae1a91e78fde947238e70110945444985acf3a0b5",
+    "slot": 1797501600,
+    "slot_utc": "2026-12-17T10:00:00+00:00",
+    "attempt_utc": "2026-12-17T10:00:15.345208+00:00",
+    "prev_sha256": "6538a38992fd6313e70186ea00be00c3187ba21b4d9c53afd0b908a7d1b9e552",
     "accounts": {
       "CAO50-40bp": {
         "btc": 0.026277469870569826,
@@ -136,25 +136,25 @@
     "sources": [
       {
         "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=3600&limit=48&start=1797292800&end=1797465599&exclude_current_candle=true",
-        "request_utc": "2026-12-17T09:00:19.043931+00:00",
-        "received_utc": "2026-12-17T09:00:19.557851+00:00",
-        "latency_s": 0.5139234066009521,
+        "request_utc": "2026-12-17T10:00:15.371886+00:00",
+        "received_utc": "2026-12-17T10:00:16.006220+00:00",
+        "latency_s": 0.6343369483947754,
         "http_status": 200,
         "sha256": "f95d23800f4b9345be9ec5d8070f220525803eda89640f26191b5c0deac3b7e1"
       },
       {
-        "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=3600&limit=1&start=1797494400&end=1797497999&exclude_current_candle=true",
-        "request_utc": "2026-12-17T09:00:19.822560+00:00",
-        "received_utc": "2026-12-17T09:00:19.933676+00:00",
-        "latency_s": 0.11112070083618164,
+        "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=3600&limit=1&start=1797498000&end=1797501599&exclude_current_candle=true",
+        "request_utc": "2026-12-17T10:00:16.210176+00:00",
+        "received_utc": "2026-12-17T10:00:16.376453+00:00",
+        "latency_s": 0.16627955436706543,
         "http_status": 200,
-        "sha256": "fb0fe1dac87bc0ae539b73ecab86bd2c3f9840f0e046e4e6a773401d97d8a2ac"
+        "sha256": "078886b0b191918e456e2ca46010bf5ffde56021d35d8bbd3a24999bd54e69e9"
       },
       {
-        "url": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&endTime=1797497999999&limit=200",
-        "request_utc": "2026-12-17T09:00:19.933777+00:00",
-        "received_utc": "2026-12-17T09:00:20.040367+00:00",
-        "latency_s": 0.10659337043762207,
+        "url": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&endTime=1797501599999&limit=200",
+        "request_utc": "2026-12-17T10:00:16.376528+00:00",
+        "received_utc": "2026-12-17T10:00:16.526456+00:00",
+        "latency_s": 0.14993023872375488,
         "error": "HTTP Error 451: "
       },
       {
@@ -977,12 +977,21 @@
         "sha256": "0464223e99b83cc4b804225aad4b0207252efdeb1fd0ff951dd85bdc76005407"
       },
       {
+        "url": "wss://fstream.binance.com/market/ws/btcusdt@kline_1h",
+        "transport": "final public websocket",
+        "candle_open_utc": "2026-12-17T09:00:00+00:00",
+        "exchange_event_utc": "2026-12-17T10:00:00.011000+00:00",
+        "request_utc": "2026-12-17T08:35:07.572220+00:00",
+        "received_utc": "2026-12-17T10:00:00.085454+00:00",
+        "sha256": "26b5609c1b8fe7945542acfed801b31f0a8be6dea5aea98300cabcc592eaae1a"
+      },
+      {
         "url": "https://www.bitstamp.net/api/v2/order_book/btcusd/",
-        "request_utc": "2026-12-17T09:00:20.049835+00:00",
-        "received_utc": "2026-12-17T09:00:20.070540+00:00",
-        "latency_s": 0.020708322525024414,
+        "request_utc": "2026-12-17T10:00:16.530496+00:00",
+        "received_utc": "2026-12-17T10:00:17.342509+00:00",
+        "latency_s": 0.8120162487030029,
         "http_status": 200,
-        "sha256": "dbac5593d1128734cb147d29442534e175df04bae3d5f50e99c4d4da4d4d2282"
+        "sha256": "69cc5e414ec94a5f09ebe18c7b0c18590f6a32baefc69eceffe4f79e624e8f42"
       }
     ],
     "errors": {},
@@ -1017,11 +1026,11 @@
       "peak_age_days": 436
     },
     "spot_hourly": [
-      45171.99,
-      45231.94,
-      44743.08,
-      44855.27,
-      55.30713119
+      44839.59,
+      45097.23,
+      44755.15,
+      44908.26,
+      109.1536088
     ],
     "binance_direct_rest_error": "HTTP Error 451: ",
     "binance_live_transport": "official final websocket",
@@ -1029,20 +1038,20 @@
     "ofac_replay_availability": "reconstructed from exact completed candles available at actual decision time; not certification of an earlier missed midnight decision",
     "binance_input_mode": "official live final kline plus exact required historical windows",
     "binance_latest_hour_verified": true,
-    "decision_utc": "2026-12-17T09:00:20.049829+00:00",
+    "decision_utc": "2026-12-17T10:00:16.530492+00:00",
     "quote": {
-      "quote_utc": "2026-12-17T09:00:19.114672+00:00",
-      "quote_ts": 1797498019.114672,
-      "receipt_utc": "2026-12-17T09:00:20.070665+00:00",
-      "bid": 44822.31,
-      "ask": 44822.32,
-      "bid_size": 0.1,
-      "ask_size": 0.826551,
-      "mid": 44822.315,
-      "spread_bps": 0.0022310315747942223,
-      "quote_age_s": 0.9559926986694336
+      "quote_utc": "2026-12-17T10:00:16.713355+00:00",
+      "quote_ts": 1797501616.713355,
+      "receipt_utc": "2026-12-17T10:00:17.342631+00:00",
+      "bid": 44911.92,
+      "ask": 44911.93,
+      "bid_size": 1.12268501,
+      "ask_size": 0.02269644,
+      "mid": 44911.925,
+      "spread_bps": 0.0022265801347943264,
+      "quote_age_s": 0.6292760372161865
     },
-    "decision_to_quote_receipt_s": 0.02083587646484375,
+    "decision_to_quote_receipt_s": 0.8121390342712402,
     "targets": {
       "CAO50": 0.125,
       "core-only": 0.0,
@@ -1051,10 +1060,10 @@
       "cash": 0.0
     },
     "observed_equity": {
-      "CAO50-40bp": 9923.444218348486,
-      "CAO50-80bp": 9918.487453004656,
-      "buy-hold-40bp": 9597.284273443503,
-      "buy-hold-80bp": 9559.199812040946,
+      "CAO50-40bp": 9925.79894242359,
+      "CAO50-80bp": 9920.841000893906,
+      "buy-hold-40bp": 9616.47142706873,
+      "buy-hold-80bp": 9578.31082616766,
       "cash-40bp": 10000.0,
       "cash-80bp": 10000.0,
       "core-only-40bp": 10000.0,
@@ -1062,16 +1071,16 @@
       "cycle-only-40bp": 10000.0,
       "cycle-only-80bp": 10000.0
     },
-    "completed_utc": "2026-12-17T09:00:20.073065+00:00",
-    "record_sha256": "6538a38992fd6313e70186ea00be00c3187ba21b4d9c53afd0b908a7d1b9e552"
+    "completed_utc": "2026-12-17T10:00:17.344476+00:00",
+    "record_sha256": "81e6864249a4545f9b2a1ff7091aac3063b0b776aac683e6ee7ae8afcd4e6172"
   },
-  "eligible_slots": 202,
-  "ledger_records": 84,
+  "eligible_slots": 203,
+  "ledger_records": 85,
   "same_hour_recovery_attempts": 10,
   "coverage_policy": "Unique eligible hours; previously failed hours receive no retroactive coverage credit. A new same-hour attempt can resume only at its actual observed time and quote.",
-  "verified_slots": 56,
+  "verified_slots": 57,
   "unverified_slots": 146,
-  "coverage": 0.27722772277227725,
+  "coverage": 0.28078817733990147,
   "ledger_chain_verified": true,
   "registered_protocol_sha256": "17dfa53dd2b5fe96620db5875ef1447dffde0133eb28fc2ad6a8ae1f50fe3089",
   "prior_nonconforming_adapter_records": 2,
