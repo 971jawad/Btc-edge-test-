@@ -1,16 +1,79 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BTC Edge Test | Paper tournament</title><style>
-:root{color-scheme:dark;--bg:#10151c;--panel:#171e28;--line:#2b3645;--muted:#a5b1c0;--green:#62d5a1;--red:#ff8c8c}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:var(--bg);color:#e6edf5;margin:0}main{max-width:1220px;margin:auto;padding:24px}h1{font-size:28px;margin-bottom:8px}h2{font-size:19px;margin-top:30px}p,small{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.num{font-size:26px;font-weight:650;margin-top:8px}.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:12px;text-align:right;border-bottom:1px solid var(--line)}th{background:var(--panel);color:var(--muted);font-weight:500}td:first-child,th:first-child{text-align:left}.pos{color:var(--green)}.neg{color:var(--red)}a{color:#91bdff}canvas{width:100%;height:320px}select,button{background:var(--panel);color:inherit;border:1px solid var(--line);padding:8px;border-radius:6px}#status{padding:12px;border:1px solid var(--line);border-radius:8px}.notice{color:#ffcb82}footer{margin-top:28px}</style></head><body><main>
-<h1>BTC Edge Test</h1><p><a href="performance.html">Open full performance, P&amp;L and trade audit dashboard</a></p><p>Prospective paper tournament · BTC/USD · Independent $10,000 accounts · No actual orders.</p><div id="status" role="status">Loading observed data…</div><section class="grid" id="cards" style="margin-top:18px"></section>
-<h2>Strategy leaderboard</h2><div class="scroll"><table><thead><tr><th>Strategy</th><th>Equity</th><th>Return</th><th>Max observed DD</th><th>Target</th><th>Fills</th><th>Fees</th><th>Funding</th><th>Pending</th></tr></thead><tbody id="leaders"></tbody></table></div>
-<h2>Equity history</h2><label>Strategy <select id="strategy"></select></label><div class="card" style="margin-top:10px"><canvas id="chart" aria-label="Observed equity history"></canvas></div>
-<h2>Recent simulated orders and events</h2><div class="scroll"><table><thead><tr><th>UTC time</th><th>Strategy</th><th>Event</th><th>BTC change</th><th>Price</th><th>Fee</th></tr></thead><tbody id="events"></tbody></table></div>
+:root{color-scheme:dark;--bg:#10151c;--panel:#171e28;--line:#2b3645;--muted:#a5b1c0;--green:#62d5a1;--red:#ff8c8c}*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:var(--bg);color:#e6edf5;margin:0}main{max-width:1220px;margin:auto;padding:24px}h1{font-size:28px;margin-bottom:8px}h2{font-size:19px;margin-top:30px}p,small{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.num{font-size:26px;font-weight:650;margin-top:8px}.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:12px;text-align:right;border-bottom:1px solid var(--line)}th{background:var(--panel);color:var(--muted);font-weight:500}td:first-child,th:first-child{text-align:left}.pos{color:var(--green)}.neg{color:var(--red)}a{color:#91bdff}canvas{width:100%;height:320px}select,button{background:var(--panel);color:inherit;border:1px solid var(--line);padding:8px;border-radius:6px}#status{padding:12px;border:1px solid var(--line);border-radius:8px}.notice{color:#ffcb82}footer{margin-top:28px}#positions{overflow-wrap:anywhere}
+#positions h2{margin:0}
+#positions p{margin:8px 0 0}
+#positions small{display:block;margin-top:8px}
+#position-counts{color:inherit;font-weight:600;font-variant-numeric:tabular-nums}
+#cards .num{overflow-wrap:anywhere}
+#strategy{max-width:100%}
+@media(max-width:540px){main{padding:16px}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#cards .num{font-size:20px}#cards .card:nth-child(3){grid-column:1/-1}}
+</style></head><body><main>
+<h1>BTC Edge Test</h1><p><a href="performance.html">Open full performance, P&amp;L and trade audit dashboard</a></p><p>Prospective paper tournament · BTC/USD · Independent $10,000 accounts · No actual orders.</p>
+<section class="card" id="positions" aria-labelledby="positions-title">
+  <h2 id="positions-title">Positions across all accounts</h2>
+  <p id="position-counts" aria-live="polite">Loading position totals…</p>
+  <p id="exit-review"></p>
+  <p>A trade closes when a fill brings the position to zero or reverses its direction. Partial exits and funding can change realized P&amp;L while a trade stays open.</p>
+  <p><a href="performance.html#reviews">Review exit rules and dates</a> · <a href="performance.html#closed-trades">View all closed trades</a></p>
+  <small id="position-mark"></small>
+</section>
+<h2>Core strategy leaderboard</h2>
+<div id="status" role="status">Loading observed data…</div><section class="grid" id="cards" style="margin-top:18px"></section>
+<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Strategy</th><th>Equity</th><th>Return</th><th>Max observed DD</th><th>Target</th><th>Fills</th><th>Fees</th><th>Funding</th><th>Pending</th></tr></thead><tbody id="leaders"></tbody></table></div>
+<h2>Core equity history</h2><label>Strategy <select id="strategy"></select></label><div class="card" style="margin-top:10px"><canvas id="chart" aria-label="Observed equity history"></canvas></div>
+<h2>Recent core orders and events</h2><div class="scroll"><table><thead><tr><th>UTC time</th><th>Strategy</th><th>Event</th><th>BTC change</th><th>Price</th><th>Fee</th></tr></thead><tbody id="events"></tbody></table></div>
 <h2>Recovered frozen strategy accounts</h2><p id="frozen-status">Loading frozen strategy observations…</p><div class="scroll"><table><thead><tr><th>Strategy</th><th>Equity</th><th>Return</th><th>Max DD</th><th>Target</th><th>Fills</th><th>Fees</th></tr></thead><tbody id="frozen-leaders"></tbody></table></div><p><a href="FROZEN_REPORT.md">Frozen strategy report</a> · <a href="frozen_state.json">Source timestamps and trading ledger</a></p><h2>UDS-LS25 and OFAC-7 recovered candidates</h2><p>Independent reconstructed strategies, not authenticated originals. Live-market paper execution only.</p><p id="recovered-status">Loading recovered candidate observations…</p><div class="scroll"><table><thead><tr><th>Strategy</th><th>Equity</th><th>Return</th><th>Max DD</th><th>Target</th><th>Fills</th><th>Fees</th><th>Funding</th></tr></thead><tbody id="recovered-leaders"></tbody></table></div><p><a href="RECOVERED_REPORT.md">Recovered strategy report</a> · <a href="recovered_state.json">Trading and data evidence</a></p><footer><p>Hourly best-effort observations, not a tick-level live exchange feed. Shorts use spot proxy prices and modeled funding. Historical performance does not establish prospective alpha. <a href="REPORT.md">Full performance report</a> · <a href="state.json">Raw ledger</a> · <a href="https://github.com/971jawad/Btc-edge-test-/actions">Workflow runs</a></p></footer></main>
 <script>
 'use strict';const $=id=>document.getElementById(id), usd=x=>Number.isFinite(x)?x.toLocaleString('en-US',{style:'currency',currency:'USD'}):'—',pct=x=>Number.isFinite(x)?(100*x).toFixed(2)+'%':'—',stamp=x=>new Date(x*1000).toISOString().replace('T',' ').replace('.000Z',' UTC');let data;
 function row(body,values){let tr=document.createElement('tr');for(let v of values){let td=document.createElement('td');td.textContent=v;tr.append(td)}body.append(tr);return tr}
 function card(label,value){let box=document.createElement('div');box.className='card';let a=document.createElement('small'),b=document.createElement('div');a.textContent=label;b.textContent=value;b.className='num';box.append(a,b);$('cards').append(box)}
+function nextReview(open){
+  if(!open.length)return 'All accounts are in cash.';
+  const dated=open.filter(a=>Number.isFinite(a.exit_plan?.review_ts));
+  if(!dated.length){
+    return open.every(a=>a.exit_plan)
+      ? 'No open position has a scheduled exit review.'
+      : 'Exit timing is unavailable for this snapshot.';
+  }
+  const time=Math.min(...dated.map(a=>a.exit_plan.review_ts));
+  const due=dated.filter(a=>a.exit_plan.review_ts===time);
+  const names=due.length<=2?due.map(a=>a.account).join(' and '):due.length+' accounts';
+  const when=Date.now()/1000>=time?'Exit review due since ':'Next exit review at ';
+  return when+stamp(time)+' for '+names+'. An exit depends on the strategy rules and an observed quote.';
+}
+
+async function loadPositions(){
+  try{
+    const res=await fetch('analytics.json?ts='+Date.now(),{cache:'no-store'});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const audit=await res.json();
+    const open=audit.accounts.filter(a=>a.position!=='cash');
+    const shorts=open.filter(a=>a.position==='short').length;
+    const cash=audit.accounts.length-open.length;
+    const age=Date.now()/1000-audit.generated_utc;
+    $('position-counts').textContent=[
+      audit.accounts.length+' accounts',
+      open.length+' open ('+(open.length-shorts)+' long, '+shorts+' short)',
+      cash+' in cash',
+      audit.fills.length+' fills',
+      audit.closed_trades.length+' closed trades'
+    ].join(' · ');
+    $('exit-review').textContent=nextReview(open);
+    $('position-mark').textContent='Latest market mark '+stamp(audit.generated_utc)
+      +(age>3*3600?' · STALE: check Actions':'')
+      +(audit.reconciled===false?' · Reconciliation failed':'');
+    $('position-mark').className=age>3*3600||audit.reconciled===false?'notice':'';
+  }catch(err){
+    $('position-counts').textContent='Could not refresh all-account totals. '+err.message;
+    $('exit-review').textContent='';
+    $('position-mark').textContent='';
+  }
+}
+loadPositions();
+setInterval(loadPositions,60000);
+
 function draw(){if(!data||!data.marks.length)return;let n=$('strategy').value,c=$('chart'),ctx=c.getContext('2d'),w=c.clientWidth,h=320,dpr=devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);let v=data.marks.map(x=>x.equity[n]),lo=Math.min(10000,...v),hi=Math.max(10000,...v);if(hi===lo){hi+=1;lo-=1}let margin=Math.max((hi-lo)*.1,1);hi+=margin;lo-=margin;let left=85,right=w-15,top=15,bottom=h-35;ctx.font='12px system-ui';ctx.strokeStyle='#2b3645';ctx.fillStyle='#a5b1c0';for(let i=0;i<=4;i++){let y=top+(bottom-top)*i/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText(usd(hi-(hi-lo)*i/4),3,y+4)}let x=i=>left+(right-left)*i/Math.max(1,v.length-1),y=a=>bottom-(bottom-top)*(a-lo)/(hi-lo);ctx.strokeStyle='#62d5a1';ctx.lineWidth=2;ctx.beginPath();v.forEach((a,i)=>i?ctx.lineTo(x(i),y(a)):ctx.moveTo(x(i),y(a)));ctx.stroke();if(v.length===1){ctx.beginPath();ctx.arc(x(0),y(v[0]),4,0,Math.PI*2);ctx.fillStyle='#62d5a1';ctx.fill()}ctx.fillStyle='#a5b1c0';ctx.fillText(stamp(data.marks[0].ts).slice(0,10),left,bottom+20);let label=stamp(data.marks.at(-1).ts).slice(0,10);ctx.fillText(label,right-ctx.measureText(label).width,bottom+20)}
-async function load(){try{let res=await fetch('state.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('No published observation yet (HTTP '+res.status+')');data=await res.json();if(!data.marks?.length)throw Error('Waiting for first observation');let age=(Date.now()/1000-data.last_ts)/3600;let s=$('status');s.textContent='Last observation: '+stamp(data.last_ts)+' · '+age.toFixed(1)+'h ago'+(age>3?' · STALE: check Actions':' · Paper mode');s.className=age>3?'notice':'';let prev=$('strategy').value;$('cards').replaceChildren();$('leaders').replaceChildren();$('events').replaceChildren();$('strategy').replaceChildren();let accounts=Object.entries(data.accounts).map(([n,a])=>[n,a,a.cash+a.units*data.last_mid]).sort((a,b)=>b[2]-a[2]);card('BTC midpoint',usd(data.last_mid));card('Paper accounts',accounts.length);card('Leader',accounts[0][0]);card('Leader return',pct(accounts[0][2]/10000-1));card('Observations',data.marks.length);for(let [n,a,e] of accounts){let t=row($('leaders'),[n,usd(e),pct(e/10000-1),pct(a.dd),pct(a.target),a.fills,usd(a.fees),usd(a.funding),a.pending?'Yes':'No']);t.children[2].className=e>=10000?'pos':'neg';let o=document.createElement('option');o.value=n;o.textContent=n;$('strategy').append(o)}if(accounts.some(x=>x[0]===prev))$('strategy').value=prev;else $('strategy').value='CA-LS25-R10';for(let e of data.events.slice(-100).reverse())row($('events'),[stamp(e.ts),e.account||'—',e.reason||e.kind,Number.isFinite(e.units)?e.units.toFixed(6):'—',usd(e.price),usd(e.fee)]);draw()}catch(e){$('status').textContent=e.message+' · Check GitHub Actions';$('status').className='notice'}}
+async function load(){try{let res=await fetch('state.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('No published observation yet (HTTP '+res.status+')');data=await res.json();if(!data.marks?.length)throw Error('Waiting for first observation');let age=(Date.now()/1000-data.last_ts)/3600;let s=$('status');s.textContent='Last observation: '+stamp(data.last_ts)+' · '+age.toFixed(1)+'h ago'+(age>3?' · STALE: check Actions':' · Paper mode');s.className=age>3?'notice':'';let prev=$('strategy').value;$('cards').replaceChildren();$('leaders').replaceChildren();$('events').replaceChildren();$('strategy').replaceChildren();let accounts=Object.entries(data.accounts).map(([n,a])=>[n,a,a.cash+a.units*data.last_mid]).sort((a,b)=>b[2]-a[2]);card('BTC midpoint',usd(data.last_mid));card('Core accounts',accounts.length);card('Leader',accounts[0][0]);card('Leader return',pct(accounts[0][2]/10000-1));card('Observations',data.marks.length);for(let [n,a,e] of accounts){let t=row($('leaders'),[n,usd(e),pct(e/10000-1),pct(a.dd),pct(a.target),a.fills,usd(a.fees),usd(a.funding),a.pending?'Yes':'No']);t.children[2].className=e>=10000?'pos':'neg';let o=document.createElement('option');o.value=n;o.textContent=n;$('strategy').append(o)}if(accounts.some(x=>x[0]===prev))$('strategy').value=prev;else $('strategy').value='CA-LS25-R10';for(let e of data.events.slice(-100).reverse())row($('events'),[stamp(e.ts),e.account||'—',e.reason||e.kind,Number.isFinite(e.units)?e.units.toFixed(6):'—',usd(e.price),usd(e.fee)]);draw()}catch(e){$('status').textContent=e.message+' · Check GitHub Actions';$('status').className='notice'}}
 $('strategy').addEventListener('change',draw);window.addEventListener('resize',draw);load();setInterval(load,60000);
 async function loadFrozen(){try{let res=await fetch('frozen_state.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('Waiting for first frozen observation');let f=await res.json();$('frozen-status').textContent='Last quote '+stamp(f.last_ts)+' · '+Object.entries(f.status).map(([k,v])=>k+': '+v).join(' | ');$('frozen-leaders').replaceChildren();for(let [n,a] of Object.entries(f.accounts)){let e=a.cash+a.units*f.last_mid;row($('frozen-leaders'),[n,usd(e),pct(e/10000-1),pct(a.dd),pct(a.target),a.fills,usd(a.fees)])}}catch(e){$('frozen-status').textContent=e.message}}loadFrozen();setInterval(loadFrozen,60000);
 async function loadRecovered(){try{let res=await fetch('recovered_state.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('Waiting for first candidate observation');let f=await res.json();$('recovered-status').textContent='Last quote '+stamp(f.last_ts)+' · '+Object.entries(f.status).map(([k,v])=>k+': '+v).join(' | ');$('recovered-leaders').replaceChildren();for(let [n,a] of Object.entries(f.accounts)){let e=a.cash+a.units*f.last_mid;row($('recovered-leaders'),[n,usd(e),pct(e/10000-1),pct(a.dd),pct(a.target),a.fills,usd(a.fees),usd(a.funding)])}}catch(e){$('recovered-status').textContent=e.message}}loadRecovered();setInterval(loadRecovered,60000);

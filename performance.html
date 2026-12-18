@@ -1,20 +1,260 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BTC Edge Test — Performance audit</title><style>
-:root{color-scheme:dark;--bg:#10151c;--panel:#171e28;--line:#303b48;--muted:#a5b1c0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e6edf5;font:14px system-ui,sans-serif}main{max-width:1450px;padding:22px;margin:auto}h1{font-size:27px}h2{font-size:19px;margin-top:28px}a{color:#91bdff}p,small{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px}.num{font-size:23px;font-weight:650;margin-top:5px}.scroll{overflow:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{background:var(--panel);color:var(--muted);font-weight:500}.pos{color:#62d5a1}.neg{color:#ff9292}select,button{background:var(--panel);color:inherit;border:1px solid var(--line);padding:9px;border-radius:6px}#status{border:1px solid var(--line);padding:12px;border-radius:8px}label{display:inline-block;margin:0 10px 10px 0}canvas{width:100%;height:300px}td button{font-size:inherit}dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}</style></head>
+:root{color-scheme:dark;--bg:#10151c;--panel:#171e28;--line:#303b48;--muted:#a5b1c0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e6edf5;font:14px system-ui,sans-serif}main{max-width:1450px;padding:22px;margin:auto}h1{font-size:27px}h2{font-size:19px;margin-top:28px}a{color:#91bdff}p,small{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px}.num{font-size:23px;font-weight:650;margin-top:5px}.scroll{overflow:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{background:var(--panel);color:var(--muted);font-weight:500}.pos{color:#62d5a1}.neg{color:#ff9292}select,button{background:var(--panel);color:inherit;border:1px solid var(--line);padding:9px;border-radius:6px}#status{border:1px solid var(--line);padding:12px;border-radius:8px}label{display:inline-block;margin:0 10px 10px 0}canvas{width:100%;height:300px}td button{font-size:inherit}dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+h2[id],section[id]{scroll-margin-top:20px}
+button,select,summary{cursor:pointer}
+a:hover,button:hover,summary:hover{color:#d1e8ff}
+button:hover{border-color:#91bdff}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #91bdff;outline-offset:2px}
+main{margin:0 auto}
+#summary{grid-template-columns:repeat(7,minmax(0,1fr))}
+#summary .num{font-size:clamp(17px,1.6vw,23px)}
+#summary small,.review-top{font-size:13px}
+#reviews-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.review{display:flex;flex-direction:column;min-height:100%;padding:16px}
+.review-top,.bar{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.review-top{color:#91bdff;font-weight:600}
+.review-top span:last-child{color:var(--muted);font-weight:400}
+.review h3,#timing h3{margin:8px 0 0;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.review p,#timing p{margin:7px 0 12px}
+.review details{margin-top:auto}
+.review details[open] summary{margin-bottom:10px}
+.review summary{color:#91bdff}
+.review button{padding:6px 9px;margin:4px 5px 0 0;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+.bar h2{margin-bottom:8px}
+.bar+ p{margin:0 0 12px}
+#exposure{margin-top:0}
+#timing{border-left:3px solid #91bdff;margin:4px 0 14px;padding:12px 16px}
+#timing p:last-child{margin-bottom:0}
+#timing .bar{color:var(--muted)}
+#timing #entry-info{color:inherit;font-variant-numeric:tabular-nums}
+#closed-note{margin:8px 0}
+#closed-note.card{font-size:14px}
+#closed-scope{padding:6px 9px;max-width:100%}
+#closed-trades label{margin:0}
+#accounts td:nth-child(5),#accounts td:nth-child(6){color:var(--muted);font-variant-numeric:tabular-nums}
+#strategy-details{grid-template-columns:repeat(3,minmax(0,1fr))}
+#strategy-details .card{min-width:0}
+dd,dt{overflow-wrap:anywhere}
+select,label{max-width:100%}
+@media(max-width:1120px){
+  #summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #strategy-details{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+}
+@media(max-width:650px){
+  main{padding:14px}h1{font-size:24px}
+  #summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #summary .card{padding:10px}
+  #summary .card:nth-child(3){grid-column:1/-1}
+  #summary .card:nth-child(3) .num{font-size:22px}
+  #summary .num{font-size:16px}
+  #summary small{font-size:12px}
+  #reviews-grid{grid-template-columns:1fr}
+  .bar{align-items:flex-start}
+  #reviews .bar{display:block;margin-bottom:8px}
+  #closed-trades .bar{display:grid;gap:4px}
+  #closed-trades label{max-width:100%;min-width:0}
+  #closed-scope{display:block;margin:5px 0}
+  .review{padding:13px}
+  #timing .bar a{display:block}
+  #accounts button{white-space:normal;max-width:154px;text-align:left;overflow-wrap:anywhere}
+  td,th{padding:9px 7px}
+}
+</style></head>
 <body><main><p><a href="index.html">← Main dashboard</a></p><h1>Performance &amp; trade attribution</h1><p>Independent paper accounts · realized and unrealized P&amp;L · execution audit · forward statistical diagnostics.</p><div id="status" role="status">Loading published analytics…</div><div class="grid" id="summary" style="margin-top:12px"></div>
-<h2>All accounts</h2><label>Group <select id="group"><option value="all">All accounts</option><option value="core">Core</option><option value="frozen">Frozen</option><option value="recovered">Recovered</option></select></label><label>Sort <select id="sort"><option value="net_pnl">Net P&amp;L</option><option value="max_dd">Lowest drawdown</option><option value="fills">Most fills</option><option value="account">Name</option></select></label><div class="scroll"><table><thead><tr><th>Strategy</th><th>Position</th><th>Equity</th><th>Net P&amp;L</th><th>Realized net</th><th>Unrealized net</th><th>Fees</th><th>Funding</th><th>Max DD</th><th>Fills</th><th>Closed trades</th><th>Win rate</th><th>PF</th><th>Audit</th></tr></thead><tbody id="accounts"></tbody></table></div>
-<h2>Individual strategy</h2><label>Account <select id="account"></select></label><div class="grid"><div class="card"><h3>Position &amp; attribution</h3><dl id="details"></dl></div><div class="card"><h3>Risk and return</h3><dl id="risk"></dl></div><div class="card"><h3>Trade quality</h3><dl id="quality"></dl></div></div><p id="warnings"></p>
+<section id="reviews" aria-labelledby="reviews-title">
+  <div class="bar">
+    <h2 id="reviews-title">Exit reviews</h2>
+    <a id="download-open" download="open_positions.csv" hidden>Download open positions CSV</a>
+  </div>
+  <p id="exposure"></p>
+  <div id="reviews-grid"></div>
+</section>
+<section id="closed-trades" aria-labelledby="history-title">
+  <div class="bar">
+    <h2 id="history-title">Closed trades</h2>
+    <label>History <select id="closed-scope"><option value="all">All accounts</option></select></label>
+    <a href="closed_trades.csv">Download all closed trades CSV</a>
+  </div>
+  <p id="closed-note"></p>
+  <div class="scroll" id="history-table" hidden>
+    <table>
+      <thead><tr><th>Strategy</th><th>Direction</th><th>Entry UTC</th><th>Exit UTC</th><th>Held</th><th>Entry price</th><th>Final exit price</th><th>Reason</th><th>Net P&amp;L</th><th>Fees</th><th>Funding</th><th>Observed MFE</th><th>Observed MAE</th></tr></thead>
+      <tbody id="closed"></tbody>
+    </table>
+  </div>
+</section>
+<h2>All accounts</h2><label>Group <select id="group"><option value="all">All accounts</option><option value="core">Core</option><option value="frozen">Frozen</option><option value="recovered">Recovered</option></select></label><label>Sort <select id="sort"><option value="net_pnl">Net P&amp;L</option><option value="max_dd">Lowest drawdown</option><option value="fills">Most fills</option><option value="account">Name</option></select></label><div class="scroll"><table><thead><tr><th>Strategy</th><th>Position</th><th>Equity</th><th>Net P&amp;L</th><th>Held</th><th>Exit review (UTC)</th><th>Realized net</th><th>Unrealized net</th><th>Fees</th><th>Funding</th><th>Max DD</th><th>Fills</th><th>Closed trades</th><th>Win rate</th><th>PF</th><th>Audit</th></tr></thead><tbody id="accounts"></tbody></table></div>
+<h2 id="individual">Individual strategy</h2><label>Account <select id="account"></select></label>
+<div class="card" id="timing">
+  <div class="bar"><span id="entry-info"></span><a id="view-history" href="#closed-trades">View this account’s closed trades</a></div>
+  <h3 id="exit-time"></h3>
+  <p id="exit-rule"></p>
+</div>
+<div class="grid" id="strategy-details"><div class="card"><h3>Position &amp; attribution</h3><dl id="details"></dl></div><div class="card"><h3>Risk and return</h3><dl id="risk"></dl></div><div class="card"><h3>Trade quality</h3><dl id="quality"></dl></div></div><p id="warnings"></p>
 <h2>Observed equity and P&amp;L</h2><div class="card"><canvas id="curve" aria-label="Selected account observed equity chart"></canvas></div>
-<h2>Selected account fill audit</h2><p>Entry and exit execution prices, fees, midpoint cost, and post-fill equity. <a href="fills.csv">Download all fills CSV</a></p><div class="scroll"><table><thead><tr><th>UTC time</th><th>Side</th><th>Reason</th><th>BTC change</th><th>Price</th><th>Fee</th><th>Midpoint cost (bp)</th><th>Latency (s)</th><th>Net realized on fill*</th><th>Post-fill P&amp;L</th></tr></thead><tbody id="fills"></tbody></table></div>
-<h2>Closed position episodes</h2><p>Flat-to-flat trades, including fees and allocated funding. <a href="closed_trades.csv">Download closed trades CSV</a></p><div class="scroll"><table><thead><tr><th>Entry UTC</th><th>Exit UTC</th><th>Direction</th><th>Entry price</th><th>Net P&amp;L</th><th>Fees</th><th>Funding</th><th>Observed MFE</th><th>Observed MAE</th></tr></thead><tbody id="closed"></tbody></table></div><p>*Per-fill realized P&amp;L excludes funding. Total account realized P&amp;L includes posted funding. Open entry fees remain in unrealized net P&amp;L. Profit factor is undefined without losses. MFE/MAE are based on observed marks and fills, not intrahour extremes. Short funding and execution costs are modeled, not verified real executions.</p><p><a href="ANALYTICS.md">Full methodology</a> · <a href="analytics.json">Machine-readable audit</a> · <a href="https://github.com/971jawad/Btc-edge-test-/actions">Workflow status</a></p></main>
+<h2>Selected account fill audit</h2><p>Entry and exit execution prices, fees, midpoint cost, and post-fill equity. <a href="fills.csv">Download all fills CSV</a></p><div class="scroll"><table><thead><tr><th>UTC time</th><th>Side</th><th>Effect</th><th>Reason</th><th>BTC change</th><th>BTC after</th><th>Price</th><th>Fee</th><th>Midpoint cost (bp)</th><th>Latency (s)</th><th>Net realized on fill*</th><th>Post-fill P&amp;L</th></tr></thead><tbody id="fills"></tbody></table></div>
+
+<p>*Per-fill realized P&amp;L excludes funding. Total account realized P&amp;L includes posted funding. Open entry fees remain in unrealized net P&amp;L. Profit factor is undefined without losses. MFE/MAE are based on observed marks and fills, not intrahour extremes. The simulation models short funding and execution costs. Only a full exit or reversal adds a closed trade. Its net P&amp;L includes partial fills, fees and allocated funding.</p><p><a href="ANALYTICS.md">Full methodology</a> · <a href="analytics.json">Machine-readable audit</a> · <a href="https://github.com/971jawad/Btc-edge-test-/actions">Workflow status</a></p></main>
 <script>
 'use strict';const $=x=>document.getElementById(x), num=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):'—', usd=x=>Number.isFinite(x)?x.toLocaleString('en-US',{style:'currency',currency:'USD'}):'—',pct=x=>Number.isFinite(x)?(100*x).toFixed(2)+'%':'—',utc=x=>Number.isFinite(x)?new Date(x*1000).toISOString().replace('T',' ').replace('.000Z',' UTC'):'—';let d,states={};
 function row(id,vals){let tr=document.createElement('tr');for(let v of vals){let td=document.createElement('td');td.textContent=v;tr.append(td)}$(id).append(tr);return tr}
 function card(k,v){let c=document.createElement('div'),a=document.createElement('small'),b=document.createElement('div');c.className='card';a.textContent=k;b.className='num';b.textContent=v;c.append(a,b);$('summary').append(c)}
 function dl(id,entries){$(id).replaceChildren();for(let [k,v] of entries){let a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;$(id).append(a,b)}}
-function table(){let g=$('group').value,k=$('sort').value;let list=d.accounts.filter(a=>g==='all'||a.group===g);list.sort((a,b)=>k==='account'?a.account.localeCompare(b.account):k==='max_dd'?a[k]-b[k]:b[k]-a[k]);$('accounts').replaceChildren();for(let a of list){let t=row('accounts',[a.account,a.position,usd(a.equity),usd(a.net_pnl),usd(a.net_realized),usd(a.net_unrealized),usd(a.fees),usd(a.funding),pct(a.max_dd),a.fills,a.closed_trades,pct(a.win_rate),num(a.profit_factor),a.reconciled?'PASS':'FAIL']);t.children[3].className=a.net_pnl>=0?'pos':'neg';t.lastChild.className=a.reconciled?'pos':'neg';let b=document.createElement('button');b.textContent=a.account;b.onclick=()=>{$('account').value=a.account;detail();$('account').scrollIntoView({block:'center',behavior:'smooth'})};t.firstChild.replaceChildren(b)}}
-function detail(){let a=d.accounts.find(a=>a.account===$('account').value);if(!a)return;let r=a.risk,e=a.open_episode;dl('details',[['Observed',utc(a.asof)],['Position',a.position],['BTC quantity',num(a.units,8)],['Target',pct(a.target)],['Average entry',usd(a.average_entry)],['Cash',usd(a.cash)],['Equity',usd(a.equity)],['Total P&L',usd(a.net_pnl)],['Realized net',usd(a.net_realized)],['Unrealized net',usd(a.net_unrealized)],['Fees',usd(a.fees)],['Funding',usd(a.funding)],['Pending order',a.pending?'Yes':'No']]);dl('risk',[['Completed daily pairs',r.daily_pairs],['Elapsed days',num(r.elapsed_days)],['Return',pct(a.return)],['CAGR',pct(r.cagr)],['Annual arithmetic return',pct(r.annual_return)],['Annual volatility',pct(r.annual_volatility)],['Sharpe',num(r.sharpe)],['Sortino',num(r.sortino)],['Calmar',num(r.calmar)],['Max drawdown',pct(a.max_dd)],['DD-aware CAGR',pct(r.drawdown_aware_cagr)],['Annual alpha',pct(r.alpha_annual)],['Beta',num(r.beta)],['Treynor',num(r.treynor)],['HAC t (7 days)',num(r.hac7?.t)],['HAC t (30 days)',num(r.hac30?.t)],['Alpha 95% CI',r.alpha_ci_95?r.alpha_ci_95.map(pct).join(' to '):'—'],['Robust quarter Kelly',pct(r.robust_quarter_kelly)],['Deflated Sharpe',num(r.deflated_sharpe)]]);dl('quality',[['Fills',a.fills],['Closed trades',a.closed_trades],['Wins / losses / flat',[a.wins,a.losses,a.flat_trades].join(' / ')],['Win rate',pct(a.win_rate)],['Profit factor',num(a.profit_factor)],['Average win',usd(a.average_win)],['Average loss',usd(a.average_loss)],['Average closed P&L',usd(a.average_trade)],['Average MFE',usd(a.average_mfe)],['Average MAE',usd(a.average_mae)],['Open MFE',usd(e?.mfe_usd)],['Open MAE',usd(e?.mae_usd)],['Traded notional',usd(a.turnover_notional)],['Avg quote execution cost (bp)',num(a.average_execution_vs_mid_bps)],['Reconciliation',a.reconciled?'PASS':'FAIL']]);$('warnings').textContent='Statistical thresholds: 30 daily pairs for basic ratios; 90 for HAC7; 180 for HAC30 and bootstrap CI; 365 for conservative Kelly. '+r.deflated_sharpe_reason+'. '+r.kelly_reason+'.';$('fills').replaceChildren();let f=d.fills.filter(e=>e.account===a.account).reverse();for(let e of f)row('fills',[utc(e.ts),e.side,e.reason,num(e.quantity,8),usd(e.price),usd(e.fee),num(e.execution_vs_mid_bps),num(e.decision_latency_seconds,0),usd(e.net_realized_on_fill),usd(e.pnl_after_fill)]);if(!f.length)row('fills',['No simulated fills yet']);$('closed').replaceChildren();let c=d.closed_trades.filter(e=>e.account===a.account).reverse();for(let e of c)row('closed',[utc(e.entry_ts),utc(e.exit_ts),e.direction,usd(e.entry_price),usd(e.net_pnl),usd(e.fees),usd(e.funding),usd(e.mfe_usd),usd(e.mae_usd)]);if(!c.length)row('closed',['No closed trades yet']);draw()}
+function duration(seconds){
+  if(!Number.isFinite(seconds)) return '—';
+  const days=Math.floor(seconds/86400), hours=Math.floor(seconds/3600)%24;
+  const mins=Math.floor(seconds/60)%60;
+  if(days) return days+'d '+hours+'h '+mins+'m';
+  if(hours) return hours+'h '+mins+'m';
+  return mins ? mins+'m' : Math.floor(seconds)+'s';
+}
+function reviewTime(a){
+  const plan=a.exit_plan;
+  if(!a.open_episode) return '—';
+  if(Number.isFinite(plan?.review_ts)) return utc(plan.review_ts).slice(0,19);
+  if(plan?.kind==='no_exit') return 'No planned exit';
+  return plan?.label || 'Unavailable';
+}
+function relativeTime(ts){
+  const seconds=ts-Date.now()/1000;
+  return seconds>0 ? 'In '+duration(seconds) : 'Due · awaiting an update';
+}
+function accountButton(a){
+  const b=document.createElement('button');
+  b.textContent=a.account;
+  b.onclick=()=>{
+    $('account').value=a.account;
+    detail();
+    $('individual').scrollIntoView({block:'start'});
+    $('account').focus({preventScroll:true});
+  };
+  return b;
+}
+function showTiming(a){
+  const e=a.open_episode, plan=a.exit_plan;
+  $('entry-info').textContent=e
+    ? 'Opened '+utc(e.entry_ts)+' · Held '+duration(e.held_seconds)+' as of the last quote'
+    : 'In cash · '+a.closed_trades+' closed trades';
+  $('exit-time').textContent=(plan?.label||'Exit timing unavailable')+
+    (Number.isFinite(plan?.review_ts) ? ' · '+utc(plan.review_ts)+' · '+relativeTime(plan.review_ts) : '');
+  $('exit-rule').textContent=plan?.rule||'';
+  $('view-history').onclick=()=>{
+    $('closed-scope').value=a.account;
+    showHistory();
+  };
+}
+function addText(parent,tag,value){
+  const node=document.createElement(tag);
+  node.textContent=value;
+  parent.append(node);
+  return node;
+}
+function showReviews(){
+  const open=d.accounts.filter(a=>a.open_episode);
+  const longs=open.filter(a=>a.position==='long').length;
+  $('exposure').textContent=longs+' long · '+(open.length-longs)+' short · '+(d.accounts.length-open.length)+
+    ' in cash. Each review is conditional. A trade closes only when a fill reduces the position to zero or reverses it.';
+  const groups=new Map();
+  for(const a of open){
+    const t=a.exit_plan?.review_ts;
+    const key=Number.isFinite(t) ? a.exit_plan.kind+'-'+t : 'undated';
+    if(!groups.has(key)) groups.set(key,{key,time:t,accounts:[]});
+    groups.get(key).accounts.push(a);
+  }
+  const grid=$('reviews-grid');
+  const expanded=new Set(Array.from(grid.querySelectorAll('details[open]'),el=>el.dataset.key));
+  grid.replaceChildren();
+  for(const {key,time,accounts} of [...groups.values()].sort((a,b)=>(a.time??Infinity)-(b.time??Infinity))){
+    const plan=accounts[0].exit_plan;
+    const dated=Number.isFinite(time);
+    const box=document.createElement('article');
+    box.className='card review';
+    const top=addText(box,'div','');
+    top.className='review-top';
+    addText(top,'span',dated ? plan.label : 'Other holdings');
+    if(dated) addText(top,'span',relativeTime(time));
+    addText(box,'h3',dated ? utc(time) : 'No fixed exit date');
+    let rule=plan?.rule || 'Exit timing is unavailable for this snapshot.';
+    if(dated && plan.kind==='calendar' && accounts.length>1){
+      rule='The first valid quote in the new year closes or reverses the calendar shorts.';
+      if(accounts.some(a=>a.account.startsWith('ETX-1-'))) rule+=' ETX uses a 24-hour limit order when moving to cash.';
+    } else if(!dated && accounts.length>1){
+      rule='Select an account below to check its exit conditions.';
+      if(accounts.some(a=>a.account==='BACM-halving')&&accounts.every(a=>a.exit_plan?.kind==='no_exit'||a.account==='BACM-halving')){
+        rule='Buy-and-hold benchmarks stay invested. BACM-halving has no upcoming exit window on its current calendar.';
+      }
+    }
+    addText(box,'p',rule);
+    const list=addText(box,'details','');
+    list.dataset.key=key;
+    list.open=expanded.has(key);
+    addText(list,'summary',accounts.length+(accounts.length===1?' position':' positions')+' · view accounts');
+    for(const a of accounts) list.append(accountButton(a));
+    grid.append(box);
+  }
+  exportOpenPositions(open);
+}
+function exportOpenPositions(open){
+  const link=$('download-open');
+  if(link.href) URL.revokeObjectURL(link.href);
+  const rows=[['account','group','as_of_utc','direction','opened_utc','held_seconds','btc','average_entry','review_utc','review','exit_rule']];
+  for(const a of open){
+    const p=a.exit_plan;
+    rows.push([a.account,a.group,utc(a.asof),a.position,utc(a.open_episode.entry_ts),
+      a.open_episode.held_seconds,a.units,a.average_entry,Number.isFinite(p?.review_ts)?utc(p.review_ts):'',p?.label,p?.rule]);
+  }
+  const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+  link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  link.hidden=false;
+}
+let firstSnapshot=true;
+function setupHistory(){
+  const scope=$('closed-scope'), previous=scope.value;
+  scope.replaceChildren(new Option('All accounts','all'));
+  for(const a of d.accounts) scope.add(new Option(a.account,a.account));
+  if(previous==='all'||d.accounts.some(a=>a.account===previous)) scope.value=previous;
+  showHistory();
+  if(firstSnapshot && ['#reviews','#closed-trades'].includes(location.hash)){
+    $(location.hash.slice(1)).scrollIntoView();
+  }
+  firstSnapshot=false;
+}
+function showHistory(){
+  const account=$('closed-scope').value;
+  const matches=r=>account==='all'||r.account===account;
+  const closed=d.closed_trades.filter(matches).reverse();
+  const fills=d.fills.filter(matches);
+  const note=$('closed-note');
+  $('history-table').hidden=!closed.length;
+  $('closed').replaceChildren();
+  note.className=closed.length?'':'card';
+  if(!closed.length){
+    const reductions=fills.filter(f=>f.position_effect==='reduce');
+    const entries=fills.filter(f=>f.position_effect==='open').length;
+    const adds=fills.filter(f=>f.position_effect==='add').length;
+    const counts=[];
+    if(entries) counts.push(entries+(entries===1?' entry':' entries'));
+    if(adds) counts.push(adds+(adds===1?' increase':' increases'));
+    if(reductions.length) counts.push(reductions.length===1?'1 partial reduction in '+reductions[0].account:reductions.length+' partial reductions');
+    note.textContent=fills.length
+      ? 'No position has fully closed or reversed yet. '+(counts.length?counts.join(' · ')+'. ':'')+
+        'Partial reductions and funding can change realized P&L while a position stays open.'
+      : 'No fills yet. There is no position to close.';
+    return;
+  }
+  note.textContent='A full exit or reversal completes a trade. Net P&L includes all partial fills, fees and funding.';
+  for(const e of closed){
+    row('closed',[e.account,e.direction,utc(e.entry_ts),utc(e.exit_ts),duration(e.held_seconds),usd(e.entry_price),
+      usd(e.exit_price),e.exit_reason||'—',usd(e.net_pnl),usd(e.fees),usd(e.funding),usd(e.mfe_usd),usd(e.mae_usd)]);
+  }
+}
+
+function table(){let g=$('group').value,k=$('sort').value;let list=d.accounts.filter(a=>g==='all'||a.group===g);list.sort((a,b)=>k==='account'?a.account.localeCompare(b.account):k==='max_dd'?a[k]-b[k]:b[k]-a[k]);$('accounts').replaceChildren();for(let a of list){let t=row('accounts',[a.account,a.position,usd(a.equity),usd(a.net_pnl),
+  duration(a.open_episode?.held_seconds),reviewTime(a),usd(a.net_realized),usd(a.net_unrealized),usd(a.fees),usd(a.funding),pct(a.max_dd),a.fills,a.closed_trades,pct(a.win_rate),num(a.profit_factor),a.reconciled?'PASS':'FAIL']);t.children[3].className=a.net_pnl>=0?'pos':'neg';t.lastChild.className=a.reconciled?'pos':'neg';t.firstChild.replaceChildren(accountButton(a))}}
+function detail(){let a=d.accounts.find(a=>a.account===$('account').value);if(!a)return;let r=a.risk,e=a.open_episode;showTiming(a);dl('details',[['Observed',utc(a.asof)],['Position',a.position],['BTC quantity',num(a.units,8)],['Target',pct(a.target)],['Average entry',usd(a.average_entry)],['Cash',usd(a.cash)],['Equity',usd(a.equity)],['Total P&L',usd(a.net_pnl)],['Realized net',usd(a.net_realized)],['Unrealized net',usd(a.net_unrealized)],['Fees',usd(a.fees)],['Funding',usd(a.funding)],['Pending order',a.pending?'Yes':'No']]);dl('risk',[['Completed daily pairs',r.daily_pairs],['Elapsed days',num(r.elapsed_days)],['Return',pct(a.return)],['CAGR',pct(r.cagr)],['Annual arithmetic return',pct(r.annual_return)],['Annual volatility',pct(r.annual_volatility)],['Sharpe',num(r.sharpe)],['Sortino',num(r.sortino)],['Calmar',num(r.calmar)],['Max drawdown',pct(a.max_dd)],['DD-aware CAGR',pct(r.drawdown_aware_cagr)],['Annual alpha',pct(r.alpha_annual)],['Beta',num(r.beta)],['Treynor',num(r.treynor)],['HAC t (7 days)',num(r.hac7?.t)],['HAC t (30 days)',num(r.hac30?.t)],['Alpha 95% CI',r.alpha_ci_95?r.alpha_ci_95.map(pct).join(' to '):'—'],['Robust quarter Kelly',pct(r.robust_quarter_kelly)],['Deflated Sharpe',num(r.deflated_sharpe)]]);dl('quality',[['Fills',a.fills],['Closed trades',a.closed_trades],['Wins / losses / flat',[a.wins,a.losses,a.flat_trades].join(' / ')],['Win rate',pct(a.win_rate)],['Profit factor',num(a.profit_factor)],['Average win',usd(a.average_win)],['Average loss',usd(a.average_loss)],['Average closed P&L',usd(a.average_trade)],['Average MFE',usd(a.average_mfe)],['Average MAE',usd(a.average_mae)],['Open MFE',usd(e?.mfe_usd)],['Open MAE',usd(e?.mae_usd)],['Traded notional',usd(a.turnover_notional)],['Avg quote execution cost (bp)',num(a.average_execution_vs_mid_bps)],['Reconciliation',a.reconciled?'PASS':'FAIL']]);$('warnings').textContent='Statistical thresholds: 30 daily pairs for basic ratios; 90 for HAC7; 180 for HAC30 and bootstrap CI; 365 for conservative Kelly. '+r.deflated_sharpe_reason+'. '+r.kelly_reason+'.';$('fills').replaceChildren();let f=d.fills.filter(e=>e.account===a.account).reverse();for(let e of f)row('fills',[utc(e.ts),e.side,e.position_effect||'—',e.reason,num(e.quantity,8),num(e.quantity_after,8),usd(e.price),usd(e.fee),num(e.execution_vs_mid_bps),num(e.decision_latency_seconds,0),usd(e.net_realized_on_fill),usd(e.pnl_after_fill)]);if(!f.length)row('fills',['No simulated fills yet']).firstChild.colSpan=12;draw()}
 function draw(){let a=d?.accounts.find(x=>x.account===$('account').value),m=states[a?.group]?.marks;if(!m?.length)return;let c=$('curve'),w=c.clientWidth,h=300,dp=devicePixelRatio||1;c.width=w*dp;c.height=h*dp;let g=c.getContext('2d');g.scale(dp,dp);let v=m.map(x=>x.equity[a.account]),lo=v.reduce((x,y)=>Math.min(x,y),10000),hi=v.reduce((x,y)=>Math.max(x,y),10000),pad=Math.max((hi-lo)*.1,1);lo-=pad;hi+=pad;let l=83,r=w-15,t=15,b=h-35;g.font='11px system-ui';g.fillStyle='#a5b1c0';g.strokeStyle='#303b48';for(let i=0;i<=4;i++){let y=t+(b-t)*i/4;g.beginPath();g.moveTo(l,y);g.lineTo(r,y);g.stroke();g.fillText(usd(hi-(hi-lo)*i/4),2,y+4)}let start=m[0].ts,end=m.at(-1).ts,x=i=>l+(r-l)*(m[i].ts-start)/Math.max(1,end-start),y=z=>b-(b-t)*(z-lo)/(hi-lo);g.strokeStyle='#62d5a1';g.lineWidth=2;g.beginPath();v.forEach((z,i)=>i?g.lineTo(x(i),y(z)):g.moveTo(x(i),y(z)));g.stroke();g.fillStyle='#a5b1c0';g.fillText(utc(start).slice(0,10),l,b+20);let label=utc(end).slice(0,10);g.fillText(label,r-g.measureText(label).width,b+20)}
 async function get(p){let r=await fetch(p+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json()}
-async function load(){try{let [a,b,c,e]=await Promise.all([get('analytics.json'),get('state.json'),get('frozen_state.json'),get('recovered_state.json')]);d=a;states={core:b,frozen:c,recovered:e};let prev=$('account').value;let age=(Date.now()/1000-d.generated_utc)/3600;$('status').textContent='Latest observed market mark: '+utc(d.generated_utc)+' · '+age.toFixed(1)+'h ago · '+(d.reconciled?'All account balances reconcile':'WARNING: reconciliation failed')+(age>3?' · STALE: check Actions':'');$('status').className=d.reconciled&&age<=3?'pos':'neg';$('summary').replaceChildren();card('Accounts',d.accounts.length);card('Simulated capital',usd(d.accounts.reduce((s,a)=>s+a.initial,0)));card('Combined paper P&L',usd(d.accounts.reduce((s,a)=>s+a.net_pnl,0)));card('Total fills',d.fills.length);card('Closed trades',d.closed_trades.length);card('Reconciled accounts',d.accounts.filter(a=>a.reconciled).length+'/'+d.accounts.length);$('account').replaceChildren();for(let a of d.accounts){let o=document.createElement('option');o.value=a.account;o.textContent=a.account;$('account').append(o)}if(d.accounts.some(a=>a.account===prev))$('account').value=prev;table();detail()}catch(e){$('status').textContent=e.message+' · Check Actions';$('status').className='neg'}}
-$('group').onchange=table;$('sort').onchange=table;$('account').onchange=detail;window.addEventListener('resize',draw);load();setInterval(load,60000);
+async function load(){try{let [a,b,c,e]=await Promise.all([get('analytics.json'),get('state.json'),get('frozen_state.json'),get('recovered_state.json')]);d=a;states={core:b,frozen:c,recovered:e};let prev=$('account').value;let age=(Date.now()/1000-d.generated_utc)/3600;$('status').textContent='Latest observed market mark: '+utc(d.generated_utc)+' · '+age.toFixed(1)+'h ago · '+(d.reconciled?'All account balances reconcile':'WARNING: reconciliation failed')+(age>3?' · STALE: check Actions':'');$('status').className=d.reconciled&&age<=3?'pos':'neg';$('summary').replaceChildren();card('Accounts',d.accounts.length);card('Simulated capital',usd(d.accounts.reduce((s,a)=>s+a.initial,0)));card('Combined paper P&L',usd(d.accounts.reduce((s,a)=>s+a.net_pnl,0)));card('Total fills',d.fills.length);card('Open positions',d.accounts.filter(a=>a.open_episode).length);card('Closed trades',d.closed_trades.length);card('Reconciled accounts',d.accounts.filter(a=>a.reconciled).length+'/'+d.accounts.length);$('account').replaceChildren();for(let a of d.accounts){let o=document.createElement('option');o.value=a.account;o.textContent=a.account;$('account').append(o)}if(d.accounts.some(a=>a.account===prev))$('account').value=prev;table();detail();showReviews();setupHistory()}catch(e){$('status').textContent=e.message+' · Check Actions';$('status').className='neg'}}
+$('closed-scope').onchange=showHistory;$('group').onchange=table;$('sort').onchange=table;$('account').onchange=detail;window.addEventListener('resize',draw);load();setInterval(load,60000);
 </script></body></html>
