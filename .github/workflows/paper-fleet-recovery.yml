@@ -7,7 +7,10 @@ on:
   schedule:
     - cron: '23,53 * * * *'
   workflow_run:
-    workflows: ['CAO50 independent health and recovery']
+    workflows:
+      - 'CAO50 independent health and recovery'
+      # The hourly feed dispatches this observer even when scheduled jobs are delayed.
+      - 'Prospective transition paper laboratory'
     types: [completed]
     branches: [main]
 permissions:
@@ -23,6 +26,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
+      TRIGGER_WORKFLOW: ${{ github.event.workflow_run.name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,21 +57,35 @@ jobs:
               if rows and (now-ts(rows[0]['createdAt'])).total_seconds()<900: return 'restart cooldown'
               gh('workflow','run',w,'--ref','main')
               return 'restart requested; fresh execution not yet verified'
-          checks=[
-              ('transition-paper.yml',lambda:read('live-transition/summary.json')['utc'],5400),
-              ('interrupted-paper.yml',lambda:read('research/interrupted_paper_state.json')['observations'][-1]['attempt_utc'],4500),
-              ('paper.yml',lambda:read('state.json')['last_ts'],5400),
-              ('cao50-paper.yml',lambda:read('cao50-summary.json')['latest']['attempt_utc'],5400),
-          ]
           report=['## BTC paper fleet health','No strategy or trade state is edited by this job.']
           errors=[]
-          for w,fn,limit in checks:
+          def check(w,fn,limit):
               a=age(fn)
               try:
                   action=dispatch(w) if a>limit else 'fresh'
                   report.append(f'- {w}: age {a/60:.1f} min; {action}')
               except Exception as e:
                   errors.append(w); report.append(f'- {w}: recovery error {e}')
+          def finish():
+              print('\n'.join(report))
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('\n'.join(report)+'\n')
+              if errors: raise SystemExit(1)
+
+          # Allow five minutes of jitter between hourly checks. Use the oldest
+          # observed group, not the deployment time of the shared Pages site.
+          def tournament_ts():
+              return min(read(p)['last_ts'] for p in ('state.json','frozen_state.json','recovered_state.json'))
+          check('paper.yml',tournament_ts,55*60)
+          if os.environ.get('TRIGGER_WORKFLOW')=='Prospective transition paper laboratory':
+              # Never dispatch the transition workflow from its own completion.
+              finish()
+              raise SystemExit(0)
+
+          def transition_ts():
+              return read('live-transition/summary.json')['utc']
+          check('transition-paper.yml',transition_ts,5400)
+          check('interrupted-paper.yml',lambda:read('research/interrupted_paper_state.json')['observations'][-1]['attempt_utc'],4500)
+          check('cao50-paper.yml',lambda:read('cao50-summary.json')['latest']['attempt_utc'],5400)
           # The independent transition collector is required for finalized candle coverage.
           # It has its own bounded execution time; never start a competing copy here.
           try:
@@ -82,11 +100,9 @@ jobs:
           except Exception as e:
               report.append(f'- Transition coverage unavailable: {e}')
               needs_recovery=True
-          if needs_recovery or age(checks[0][1])>5400:
+          if needs_recovery or age(transition_ts)>5400:
               for w in ('transition-feed.yml','transition-coverage.yml'):
                   try: report.append(f'- {w}: {dispatch(w)}')
                   except Exception as e: errors.append(w); report.append(f'- {w}: recovery error {e}')
-          print('\n'.join(report))
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('\n'.join(report)+'\n')
-          if errors: raise SystemExit(1)
+          finish()
           PY

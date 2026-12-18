@@ -1,6 +1,8 @@
 # BTC Edge Test — independent prospective paper tournament
 
-Paper only. No broker credentials, real orders or automatic live promotion. GitHub Actions observes public Bitstamp BTC/USD quotes every hour at minute 17 UTC. Read [REPORT.md](REPORT.md) for the leaderboard and state.json for observed quotes, targets, simulated fills and accounting after the first successful run.
+Paper only. No broker credentials, real orders or automatic live promotion. GitHub Actions requests public Bitstamp BTC/USD quotes on an hourly schedule at minute 17 UTC. Read [REPORT.md](REPORT.md) for the leaderboard and state.json for observed quotes, targets, simulated fills and accounting after the first successful run.
+
+The fleet recovery workflow also checks the three tournament ledgers when the hourly transition observer finishes. If the oldest quote is over 55 minutes old, it requests a fresh tournament run unless one is active or started in the last 15 minutes. The observer always fetches new quotes. Publishing retries reuse the same observation. The [performance dashboard](performance.html) flags a latest mark older than three hours, even if another workflow recently republished the site.
 
 Ten independent USD 10,000 simulated accounts: CA-LS25-R10, normal cost, no-band control, ETX-1 quote challenger, WCO-7 price challenger, ARM50, Cycle50, Short25-calendar, BTC buy-and-hold and Cash.
 
