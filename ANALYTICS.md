@@ -1,20 +1,20 @@
 # Paper performance and reconciliation
 
-Quote timestamp: 2026-12-18T08:24:45+00:00
+Quote timestamp: 2026-12-18T08:34:54+00:00
 
 Accounts: 24; fills: 14; closed trades: 0; reconciled: True
 
 | Strategy | Net P&L | Realized net | Unrealized net | Closed | Win rate | PF | Reconciled |
 |---|---:|---:|---:|---:|---:|---:|---|
-| CA-LS25-R10 | 116.33 | -6.96 | 123.29 | 0 | — | — | True |
-| CA-LS25-R10-normal | 126.33 | -6.96 | 133.29 | 0 | — | — | True |
-| CA-LS25-no-band | 116.33 | -6.96 | 123.29 | 0 | — | — | True |
-| ETX-1-quote-challenger | 250.62 | -6.20 | 256.82 | 0 | — | — | True |
-| WCO-7-price-challenger | 116.33 | -6.96 | 123.29 | 0 | — | — | True |
+| CA-LS25-R10 | 121.60 | -6.97 | 128.56 | 0 | — | — | True |
+| CA-LS25-R10-normal | 131.60 | -6.97 | 138.56 | 0 | — | — | True |
+| CA-LS25-no-band | 121.60 | -6.97 | 128.56 | 0 | — | — | True |
+| ETX-1-quote-challenger | 255.89 | -6.20 | 262.09 | 0 | — | — | True |
+| WCO-7-price-challenger | 121.60 | -6.97 | 128.56 | 0 | — | — | True |
 | ARM50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | Cycle50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| Short25-calendar | 116.33 | -6.96 | 123.29 | 0 | — | — | True |
-| BTC-buy-hold | -645.04 | 3.14 | -648.17 | 0 | — | — | True |
+| Short25-calendar | 121.60 | -6.97 | 128.56 | 0 | — | — | True |
+| BTC-buy-hold | -665.97 | 3.14 | -669.11 | 0 | — | — | True |
 | Cash | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-20bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
@@ -24,19 +24,43 @@ Accounts: 24; fills: 14; closed trades: 0; reconciled: True
 | BACM-v3-100bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-cycle | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-cycle-macro | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| BACM-halving | -583.80 | 0.00 | -583.80 | 0 | — | — | True |
-| BACM-buy-hold | -583.80 | 0.00 | -583.80 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-40bp | 129.06 | -6.94 | 136.00 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-80bp | 118.95 | -6.93 | 125.88 | 0 | — | — | True |
-| OFAC-7-Recovered-v1-40bp | -732.49 | 0.00 | -732.49 | 0 | — | — | True |
-| OFAC-7-Recovered-v1-80bp | -769.27 | 0.00 | -769.27 | 0 | — | — | True |
+| BACM-halving | -604.87 | 0.00 | -604.87 | 0 | — | — | True |
+| BACM-buy-hold | -604.87 | 0.00 | -604.87 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-40bp | 133.95 | -6.95 | 140.90 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-80bp | 123.84 | -6.94 | 130.78 | 0 | — | — | True |
+| OFAC-7-Recovered-v1-40bp | -751.80 | 0.00 | -751.80 | 0 | — | — | True |
+| OFAC-7-Recovered-v1-80bp | -788.50 | 0.00 | -788.50 | 0 | — | — | True |
+
+## Open positions and exit reviews
+
+13 open positions and 11 cash accounts. Review times are UTC. The trade history changes only when the strategy records a fill.
+
+| Strategy | Side | Opened (UTC) | Review (UTC) | Exit rule |
+|---|---|---|---|---|
+| OFAC-7-Recovered-v1-40bp | long | 2026-12-12T14:54:35+00:00 | 2026-12-19T14:54:37+00:00 | The hold lasts seven days from the observed signal. The first valid quote at or after expiry closes the long unless a fresh signal renews the hold. |
+| OFAC-7-Recovered-v1-80bp | long | 2026-12-12T14:54:35+00:00 | 2026-12-19T14:54:37+00:00 | The hold lasts seven days from the observed signal. The first valid quote at or after expiry closes the long unless a fresh signal renews the hold. |
+| CA-LS25-R10 | short | 2026-12-08T22:00:18+00:00 | 2027-01-01T00:00:00+00:00 | The first valid quote in the new UTC year closes the short. The new signal determines whether the account holds cash or goes long. |
+| CA-LS25-R10-normal | short | 2026-12-08T22:00:18+00:00 | 2027-01-01T00:00:00+00:00 | The first valid quote in the new UTC year closes the short. The new signal determines whether the account holds cash or goes long. |
+| CA-LS25-no-band | short | 2026-12-08T22:00:18+00:00 | 2027-01-01T00:00:00+00:00 | The first valid quote in the new UTC year closes the short. The new signal determines whether the account holds cash or goes long. |
+| ETX-1-quote-challenger | short | 2026-12-09T22:03:05+00:00 | 2027-01-01T00:00:00+00:00 | At the first valid quote after the calendar change, a long target reverses the short immediately. A cash target places a limit exit with a 24-hour deadline. It can fill earlier, or at the first quote at or after the deadline. |
+| Short25-calendar | short | 2026-12-08T22:00:18+00:00 | 2027-01-01T00:00:00+00:00 | The first valid quote in the new UTC year closes the calendar short and moves this account to cash. |
+| UDS-LS25-Recovered-v1-40bp | short | 2026-12-08T22:17:24+00:00 | 2027-01-01T00:00:00+00:00 | The first valid quote in the new UTC year closes the short. The new signal determines whether the account holds cash or goes long. |
+| UDS-LS25-Recovered-v1-80bp | short | 2026-12-08T22:17:24+00:00 | 2027-01-01T00:00:00+00:00 | The first valid quote in the new UTC year closes the short. The new signal determines whether the account holds cash or goes long. |
+| WCO-7-price-challenger | short | 2026-12-08T22:00:18+00:00 | 2027-01-01T00:00:00+00:00 | The first valid quote in the new UTC year closes the short. The new signal determines whether the account holds cash or goes long. The seven-day rule adjusts size and does not set an exit date. |
+| BACM-buy-hold | long | 2026-12-14T01:56:50+00:00 | No fixed date | This benchmark has no scheduled exit. A partial sale leaves the position open. |
+| BACM-halving | long | 2026-12-14T01:56:50+00:00 | No fixed date | This account exits only on days 540 through 904 after a listed halving, at the first eligible quote from 00:00 to 02:00 UTC. The current calendar has no upcoming exit window. |
+| BTC-buy-hold | long | 2026-12-08T22:00:18+00:00 | No fixed date | This benchmark has no scheduled exit. A partial sale leaves the position open. |
+
+## Closed trades
+
+No position has fully closed or reversed yet.
 
 ## Methodology
 
-Average-cost fills; flat-to-flat episodes; all funding treated as realized cash expense; observed mark excursions only; zero risk-free rate; BTC raw midpoint benchmark; no actual fills or market impact.
+A position closes when a fill takes its BTC quantity to zero or reverses direction. A reversal also opens a new position. Partial reductions and posted funding can realize P&L while the position stays open. Exit reviews are conditional. Only observed fills count toward closed trades and win rate. The audit uses average cost, observed marks, a zero risk-free rate and a raw BTC midpoint benchmark. All fills are simulated.
 
-Net realized includes all posted funding and fees allocated to closed quantity; net unrealized includes remaining opening fees. Their sum reconciles to total P&L. Closed trades are flat-to-flat position episodes, not individual fills. MFE/MAE use observed marks and fills, not intrahour highs/lows. Execution versus midpoint is modeled quote cost, not measured live slippage.
+Realized net includes funding and fees allocated to the closed quantity. Unrealized net includes remaining opening fees. Their sum reconciles to total P&L. The entry and final exit prices are the first and last fills of a position. Net P&L includes all intervening fills, fees and funding. MFE and MAE use observed marks and fills. Execution cost versus midpoint is modeled.
 
-Risk metrics: minimum 30 completed daily pairs and elapsed days; HAC7 at 90 contiguous pairs, HAC30 and 30-day paired bootstrap CI at 180, conservative quarter-Kelly diagnostic at 365. Deflated Sharpe withheld without complete trial registry. No claim of statistically validated alpha.
+Basic ratios require 30 completed daily pairs and 30 elapsed days. HAC7 requires 90 contiguous pairs, HAC30 and the bootstrap interval require 180, and conservative quarter Kelly requires 365. Deflated Sharpe requires a complete trial registry. These statistics do not establish predictive performance.
 
-Machine-readable analytics.json; fill audit fills.csv; closed-trade ledger closed_trades.csv.
+[Machine-readable audit](analytics.json) · [Fill audit](fills.csv) · [Closed trades](closed_trades.csv)
