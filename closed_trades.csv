@@ -1,1 +1,3 @@
 account,group,entry_ts,exit_ts,direction,entry_price,gross_realized,fees,funding,net_pnl,mfe_usd,mae_usd,exit_price,exit_reason,held_seconds
+OFAC-7-Recovered-v1-40bp,recovered,1797087275,1797702264,long,48025.01,-248.2147932564064,78.68841572737279,0.0,-326.9032089837792,39.10540466725965,-1155.7588240724024,46828.19,target_change,614989
+OFAC-7-Recovered-v1-80bp,recovered,1797087275,1797702264,long,48025.01,-247.2298139180873,156.75232021881402,0.0,-403.9821341369013,0.0,-1190.855019214972,46828.19,target_change,614989
