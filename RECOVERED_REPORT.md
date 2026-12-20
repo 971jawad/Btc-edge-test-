@@ -2,12 +2,12 @@
 
 Not original authenticated strategies. Spot-price proxy for UDS shorts; adverse funding estimate, no actual derivatives fills. OFAC uses observed quote entry and seven-day hold from observation, not historical opening mark.
 
-Last quote: 2026-12-20T06:30:46+00:00
+Last quote: 2026-12-20T08:03:08+00:00
 
 | Account | Equity | Return | Max observed DD | Target | Fills | Fees | Funding |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| UDS-LS25-Recovered-v1-40bp | $10024.72 | 0.25% | 2.42% | -25.0% | 1 | $9.99 | $8.34 |
-| UDS-LS25-Recovered-v1-80bp | $10014.72 | 0.15% | 2.42% | -25.0% | 1 | $19.96 | $8.34 |
+| UDS-LS25-Recovered-v1-40bp | $10032.82 | 0.33% | 2.42% | -25.0% | 1 | $9.99 | $8.39 |
+| UDS-LS25-Recovered-v1-80bp | $10022.81 | 0.23% | 2.42% | -25.0% | 1 | $19.96 | $8.38 |
 | OFAC-7-Recovered-v1-40bp | $9673.10 | -3.27% | 11.90% | 0.0% | 2 | $78.69 | $0.00 |
 | OFAC-7-Recovered-v1-80bp | $9596.02 | -4.04% | 11.91% | 0.0% | 2 | $156.75 | $0.00 |
 
