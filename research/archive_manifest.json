@@ -1,6 +1,6 @@
 {
-  "date_utc": "2026-12-14",
-  "verified": 283,
+  "date_utc": "2026-12-21",
+  "verified": 304,
   "missing": 5,
   "sources": [
     {
@@ -2226,75 +2226,243 @@
       "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-10.zip"
     },
     {
-      "name": "klines-2026-12-11",
-      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-11.zip",
-      "sha256": "9ab88a9cf2af6e23d83556bb2bb876a32c38e7ebb730fa8226605af98f491c67",
       "bytes": 1569,
+      "name": "klines-2026-12-11",
       "observed_utc": "2026-12-14T19:31:47.286185+00:00",
-      "status": "verified"
+      "sha256": "9ab88a9cf2af6e23d83556bb2bb876a32c38e7ebb730fa8226605af98f491c67",
+      "status": "verified",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-11.zip"
     },
     {
-      "name": "markPriceKlines-2026-12-11",
-      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-11.zip",
-      "sha256": "ecbaf2da615ea194f4aa3ab5ea12821bd17ff817b686ca7253dfdd74dee1c9a9",
       "bytes": 1006,
+      "name": "markPriceKlines-2026-12-11",
       "observed_utc": "2026-12-14T19:31:47.473606+00:00",
-      "status": "verified"
+      "sha256": "ecbaf2da615ea194f4aa3ab5ea12821bd17ff817b686ca7253dfdd74dee1c9a9",
+      "status": "verified",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-11.zip"
     },
     {
-      "name": "metrics-2026-12-11",
-      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-11.zip",
-      "sha256": "9f986eeb7bfd1c74f3d0aa8d1e336dd78781c607415790a9253d05a3ec5fa740",
       "bytes": 11662,
+      "name": "metrics-2026-12-11",
       "observed_utc": "2026-12-14T19:31:47.352139+00:00",
-      "status": "verified"
+      "sha256": "9f986eeb7bfd1c74f3d0aa8d1e336dd78781c607415790a9253d05a3ec5fa740",
+      "status": "verified",
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-11.zip"
     },
     {
-      "name": "klines-2026-12-12",
-      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-12.zip",
-      "sha256": "f9796a52104ea666b009ee6ac037a3bceb2f434acebb6ab7e9143ba16bd47eca",
       "bytes": 1539,
+      "name": "klines-2026-12-12",
       "observed_utc": "2026-12-14T19:31:47.780688+00:00",
-      "status": "verified"
+      "sha256": "f9796a52104ea666b009ee6ac037a3bceb2f434acebb6ab7e9143ba16bd47eca",
+      "status": "verified",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-12.zip"
     },
     {
-      "name": "markPriceKlines-2026-12-12",
-      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-12.zip",
-      "sha256": "191679f7ac3060ec93e308316b19449edacf131c5b6ad3b22c2896e76b903913",
       "bytes": 995,
+      "name": "markPriceKlines-2026-12-12",
       "observed_utc": "2026-12-14T19:31:47.762699+00:00",
-      "status": "verified"
+      "sha256": "191679f7ac3060ec93e308316b19449edacf131c5b6ad3b22c2896e76b903913",
+      "status": "verified",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-12.zip"
     },
     {
-      "name": "metrics-2026-12-12",
-      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-12.zip",
-      "sha256": "584e11ef583e0b92580c6eaa24152125bf112dbd66708ea6732e507622954849",
       "bytes": 11577,
+      "name": "metrics-2026-12-12",
       "observed_utc": "2026-12-14T19:31:47.579879+00:00",
-      "status": "verified"
+      "sha256": "584e11ef583e0b92580c6eaa24152125bf112dbd66708ea6732e507622954849",
+      "status": "verified",
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-12.zip"
     },
     {
-      "name": "klines-2026-12-13",
-      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-13.zip",
-      "sha256": "b0530883394adf666da0183cd55df286c20f809be990c5a7d0b222fc562251c1",
       "bytes": 1540,
+      "name": "klines-2026-12-13",
       "observed_utc": "2026-12-14T19:31:47.804508+00:00",
-      "status": "verified"
+      "sha256": "b0530883394adf666da0183cd55df286c20f809be990c5a7d0b222fc562251c1",
+      "status": "verified",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-13.zip"
     },
     {
-      "name": "markPriceKlines-2026-12-13",
-      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-13.zip",
-      "sha256": "daa2b637768a61ba6793e4d4892d93d12f44943f17e8c81aede7ed4e4b82f51d",
       "bytes": 1020,
+      "name": "markPriceKlines-2026-12-13",
       "observed_utc": "2026-12-14T19:31:47.885622+00:00",
+      "sha256": "daa2b637768a61ba6793e4d4892d93d12f44943f17e8c81aede7ed4e4b82f51d",
+      "status": "verified",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-13.zip"
+    },
+    {
+      "bytes": 11564,
+      "name": "metrics-2026-12-13",
+      "observed_utc": "2026-12-14T19:31:47.813885+00:00",
+      "sha256": "755ece88ff7d0dcef612fd6967a068630a3d0c47103f282fb8d23bed9d7d41fc",
+      "status": "verified",
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-13.zip"
+    },
+    {
+      "name": "klines-2026-12-14",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-14.zip",
+      "sha256": "b3ad0a2c95f1b11ab24e498ecb71730bd4417fb784818b2d00cc0dd72dc12c2d",
+      "bytes": 1567,
+      "observed_utc": "2026-12-21T10:47:16.210155+00:00",
       "status": "verified"
     },
     {
-      "name": "metrics-2026-12-13",
-      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-13.zip",
-      "sha256": "755ece88ff7d0dcef612fd6967a068630a3d0c47103f282fb8d23bed9d7d41fc",
-      "bytes": 11564,
-      "observed_utc": "2026-12-14T19:31:47.813885+00:00",
+      "name": "markPriceKlines-2026-12-14",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-14.zip",
+      "sha256": "aa6ba328900309e91cf8b026834a6fe3c61c5d78c4bdfec837e273a220e7f66f",
+      "bytes": 1012,
+      "observed_utc": "2026-12-21T10:47:16.326877+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "metrics-2026-12-14",
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-14.zip",
+      "sha256": "a2a78dbbf2ffe0bf06906190d89eaedd4079bb36e594e881055894ff3e970e5a",
+      "bytes": 11607,
+      "observed_utc": "2026-12-21T10:47:16.185396+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "klines-2026-12-15",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-15.zip",
+      "sha256": "ae51f5a222dface3bbf7feeb96d37ad0c76bc569d8f09ef60819457b56ac92a7",
+      "bytes": 1591,
+      "observed_utc": "2026-12-21T10:47:16.756422+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "markPriceKlines-2026-12-15",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-15.zip",
+      "sha256": "2bc61c81206119eb8c2f703606b787eb5de5e60c83e89e14cfb9e9fff68d1047",
+      "bytes": 1039,
+      "observed_utc": "2026-12-21T10:47:16.964289+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "metrics-2026-12-15",
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-15.zip",
+      "sha256": "277b827b9b5b35ea3c37965b58cafb7f61cec43c759a2eb5dfc2f4acac5df042",
+      "bytes": 11803,
+      "observed_utc": "2026-12-21T10:47:16.956934+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "klines-2026-12-16",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-16.zip",
+      "sha256": "49521a8dbe2558ac64ef28cd2456b26ba8a04727e2758b16d15a06d90ff647ee",
+      "bytes": 1580,
+      "observed_utc": "2026-12-21T10:47:16.981794+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "markPriceKlines-2026-12-16",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-16.zip",
+      "sha256": "f856f407b466878203b6c5251fe5650aec0bb7bd1769128f76792756a5542e99",
+      "bytes": 1014,
+      "observed_utc": "2026-12-21T10:47:16.981653+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "metrics-2026-12-16",
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-16.zip",
+      "sha256": "8e0fa836a3189834680c5a692082a03fb36b3960765865b52d5beb3b0daacef1",
+      "bytes": 11865,
+      "observed_utc": "2026-12-21T10:47:16.965209+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "klines-2026-12-17",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-17.zip",
+      "sha256": "a77e7425bef41a77ceaa67e976cdb10943bcca1d658164a65be5314c6925d397",
+      "bytes": 1573,
+      "observed_utc": "2026-12-21T10:47:17.256410+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "markPriceKlines-2026-12-17",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-17.zip",
+      "sha256": "ea46e30208823b80fddf21b0d6b379a5af8298c557ccb71bd5c2a6d2239d8ff4",
+      "bytes": 1045,
+      "observed_utc": "2026-12-21T10:47:16.956722+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "metrics-2026-12-17",
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-17.zip",
+      "sha256": "e600508f5a636c37280aaf82f10ad2fb27abe5b20c9be5538599c6a57a7bdd0e",
+      "bytes": 11794,
+      "observed_utc": "2026-12-21T10:47:17.171009+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "klines-2026-12-18",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-18.zip",
+      "sha256": "8dfdc9dbdb84961c44cb80f13a7709686f9ff38a0758cc7cdc3c221f2a285e13",
+      "bytes": 1581,
+      "observed_utc": "2026-12-21T10:47:17.429931+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "markPriceKlines-2026-12-18",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-18.zip",
+      "sha256": "c6b172a91e9f0fd40ce29c9bd14f154740bba205764f423cf62afc47fc4a5772",
+      "bytes": 1071,
+      "observed_utc": "2026-12-21T10:47:17.416946+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "metrics-2026-12-18",
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-18.zip",
+      "sha256": "4ca825ab5c08b76e1cc56afda44f428df5225e561b14d7533fd86369edfa7800",
+      "bytes": 11769,
+      "observed_utc": "2026-12-21T10:47:17.414966+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "klines-2026-12-19",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-19.zip",
+      "sha256": "829cd291410c6ddda357a088954f6f116d8abceba1fa40ed62fba01d8dfe9afd",
+      "bytes": 1561,
+      "observed_utc": "2026-12-21T10:47:17.413203+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "markPriceKlines-2026-12-19",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-19.zip",
+      "sha256": "d18c118c41bd97a614f0327c32c730f1e677029e12eef95d7bfe3ad8b0728104",
+      "bytes": 1022,
+      "observed_utc": "2026-12-21T10:47:17.418908+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "metrics-2026-12-19",
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-19.zip",
+      "sha256": "89ab5d3129284e5b73c184f0138afe7e2f06e791fd25a40365f9e4db7d4b23ee",
+      "bytes": 11581,
+      "observed_utc": "2026-12-21T10:47:17.428268+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "klines-2026-12-20",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-20.zip",
+      "sha256": "5a82aee271b854fc75948149d8b194f3cfbce72cab17c8a970f4b50a750653c4",
+      "bytes": 1542,
+      "observed_utc": "2026-12-21T10:47:17.642193+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "markPriceKlines-2026-12-20",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-12-20.zip",
+      "sha256": "001230419fe492bf36591180be9b4c173f1b06ca15dda275f6e3101b7cc5575a",
+      "bytes": 1026,
+      "observed_utc": "2026-12-21T10:47:17.777192+00:00",
+      "status": "verified"
+    },
+    {
+      "name": "metrics-2026-12-20",
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-20.zip",
+      "sha256": "6ad499ea1d7196a71c7ab50cbde9e101e6dad706271fc12b39c14708fce20e38",
+      "bytes": 11578,
+      "observed_utc": "2026-12-21T10:47:17.885081+00:00",
       "status": "verified"
     }
   ],
