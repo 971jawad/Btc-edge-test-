@@ -2,18 +2,18 @@
 
 Not original authenticated strategies. Spot-price proxy for UDS shorts; adverse funding estimate, no actual derivatives fills. OFAC uses observed quote entry and seven-day hold from observation, not historical opening mark.
 
-Last quote: 2026-12-21T07:31:31+00:00
+Last quote: 2026-12-21T09:06:34+00:00
 
 | Account | Equity | Return | Max observed DD | Target | Fills | Fees | Funding |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| UDS-LS25-Recovered-v1-40bp | $10060.29 | 0.60% | 2.42% | -25.0% | 1 | $9.99 | $9.11 |
-| UDS-LS25-Recovered-v1-80bp | $10050.25 | 0.50% | 2.42% | -25.0% | 1 | $19.96 | $9.10 |
+| UDS-LS25-Recovered-v1-40bp | $10091.03 | 0.91% | 2.42% | -25.0% | 1 | $9.99 | $9.15 |
+| UDS-LS25-Recovered-v1-80bp | $10080.96 | 0.81% | 2.42% | -25.0% | 1 | $19.96 | $9.15 |
 | OFAC-7-Recovered-v1-40bp | $9673.10 | -3.27% | 11.90% | 0.0% | 2 | $78.69 | $0.00 |
 | OFAC-7-Recovered-v1-80bp | $9596.02 | -4.04% | 11.91% | 0.0% | 2 | $156.75 | $0.00 |
 
 ## Data status
 
 - weekly: verified cash
-- flow: awaiting source; HTTP Error 404: Not Found
+- flow: verified cash; decision 2026-12-21T00:00:00+00:00
 - direction: {'core': False, 'arm': False, 'cycle': False, 'bear': True}
 - targets: {'uds': -0.25, 'ofac': 0.0}
