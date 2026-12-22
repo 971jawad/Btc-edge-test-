@@ -1,0 +1,14 @@
+{
+  "protocol": "BACM-v3-prospective-1",
+  "purpose": "quote evidence only; no trade or signal",
+  "mark_utc": "2026-12-22T08:00:00+00:00",
+  "request_utc": "2026-12-22T15:22:35.960767+00:00",
+  "source": "https://www.bitstamp.net/api/v2/ticker/btcusd/",
+  "eligible": false,
+  "received_utc": "2026-12-22T15:22:36.036485+00:00",
+  "source_timestamp": "2026-12-22T15:22:34+00:00",
+  "bid": 45288.37,
+  "ask": 45288.53,
+  "raw_sha256": "1bb61e92d639753bf1e8c2026f1943e3f6acabe80fc0c942e0d36ffb22f72966",
+  "status": "OUTSIDE_WINDOW_OR_STALE"
+}
