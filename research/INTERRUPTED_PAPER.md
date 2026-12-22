@@ -1,23 +1,23 @@
 # Independent interrupted-research paper challengers
 
-2026-12-21T23:17:27.991821+00:00
+2026-12-22T01:34:58.485662+00:00
 
 Paper only. New explicit hypotheses, not original frozen strategies. Spot quote execution; short is synthetic, funding 3bp/day proxy. Price-only breakout is NOT the futures-flow-confirmed historical model. No backfilled trades.
 
 | Account | Equity at current observation | Target | Fills | Observed DD |
 |---|---:|---:|---:|---:|
-| MH-CAUSAL-SPOT-v1-40bp | 10028.31 | -0.25 | 1 | 2.44% |
-| MH-CAUSAL-SPOT-v1-80bp | 10018.31 | -0.25 | 1 | 2.44% |
+| MH-CAUSAL-SPOT-v1-40bp | 10039.64 | -0.25 | 1 | 2.44% |
+| MH-CAUSAL-SPOT-v1-80bp | 10029.64 | -0.25 | 1 | 2.44% |
 | BREAKOUT-PRICE-SPOT-v1-40bp | 9905.23 | 0.0 | 8 | 0.99% |
 | BREAKOUT-PRICE-SPOT-v1-80bp | 9826.11 | 0.0 | 8 | 1.74% |
 | SHORT4H1H-SPOT-v1-40bp | 9879.54 | 0.0 | 10 | 1.20% |
 | SHORT4H1H-SPOT-v1-80bp | 9780.82 | 0.0 | 10 | 2.19% |
 | ABSORB3D-FLOW-v1-40bp | 10001.23 | 0.0 | 2 | 1.11% |
 | ABSORB3D-FLOW-v1-80bp | 9981.14 | 0.0 | 2 | 1.21% |
-| FLOW7D-v1-40bp | 9941.89 | 0.25 | 1 | 1.40% |
-| FLOW7D-v1-80bp | 9931.89 | 0.25 | 1 | 1.40% |
-| BUYHOLD-SPOT-40bp | 9624.93 | 1.0 | 1 | 11.20% |
-| BUYHOLD-SPOT-80bp | 9586.74 | 1.0 | 1 | 11.20% |
+| FLOW7D-v1-40bp | 9930.52 | 0.25 | 1 | 1.40% |
+| FLOW7D-v1-80bp | 9920.52 | 0.25 | 1 | 1.40% |
+| BUYHOLD-SPOT-40bp | 9580.27 | 1.0 | 1 | 11.20% |
+| BUYHOLD-SPOT-80bp | 9542.25 | 1.0 | 1 | 11.20% |
 | CASH-40bp | 10000.00 | 0.0 | 0 | 0.00% |
 | CASH-80bp | 10000.00 | 0.0 | 0 | 0.00% |
 
