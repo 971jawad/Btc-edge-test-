@@ -1,0 +1,40 @@
+name: BACM independent prior input evidence
+on:
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'bacm_input_evidence.py'
+      - '.github/workflows/bacm-input-evidence.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bacm-input-evidence
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Capture exact public input series with observation timestamps
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: python -u bacm_input_evidence.py
+      - name: Persist independent input evidence
+        run: |
+          git config user.name 'bacm-evidence[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add bacm-input-evidence
+          git diff --cached --quiet && exit 0
+          git commit -m 'BACM: record prospective raw inputs independently'
+          for delay in 1 2 4 8; do
+            git pull --rebase origin main || exit 1
+            git push && exit 0
+            sleep "$delay"
+          done
+          exit 1
