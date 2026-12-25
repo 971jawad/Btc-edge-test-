@@ -65,6 +65,13 @@ def flush_pending(pending):
             r=json.loads(p.read_text()); status=publish(r)
             print(json.dumps({'status':status,'open_utc':iso(r['open_ts']),'received_utc':r['received_utc'],'sha256':r['raw_sha256']}),flush=True)
             p.unlink()
+            # This hook only runs in the actual 08:00–08:05 UTC window.
+            # It uses independent Bitstamp bid/ask evidence, not Binance price proxies.
+            try:
+                import bacm_live_evidence
+                print('BACM quote evidence: '+bacm_live_evidence.capture_if_due(run_git),flush=True)
+            except Exception as e:
+                print('BACM evidence unavailable; other observers unaffected: '+str(e),flush=True)
             notify_observer()
         except Exception as e:print(json.dumps({'status':'publication_pending','path':p.name,'error':str(e)}),flush=True)
 def capture_session(hours):
