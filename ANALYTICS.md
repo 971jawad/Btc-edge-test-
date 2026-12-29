@@ -1,20 +1,20 @@
 # Paper performance and reconciliation
 
-Quote timestamp: 2026-12-29T04:19:50+00:00
+Quote timestamp: 2026-12-29T04:41:04+00:00
 
 Accounts: 24; fills: 16; closed trades: 2; reconciled: True
 
 | Strategy | Net P&L | Realized net | Unrealized net | Closed | Win rate | PF | Reconciled |
 |---|---:|---:|---:|---:|---:|---:|---|
-| CA-LS25-R10 | -128.70 | -15.11 | -113.59 | 0 | — | — | True |
-| CA-LS25-R10-normal | -118.70 | -15.11 | -103.59 | 0 | — | — | True |
-| CA-LS25-no-band | -128.70 | -15.11 | -113.59 | 0 | — | — | True |
-| ETX-1-quote-challenger | 5.59 | -14.35 | 19.94 | 0 | — | — | True |
-| WCO-7-price-challenger | -128.70 | -15.11 | -113.59 | 0 | — | — | True |
+| CA-LS25-R10 | -125.68 | -15.13 | -110.56 | 0 | — | — | True |
+| CA-LS25-R10-normal | -115.68 | -15.13 | -100.56 | 0 | — | — | True |
+| CA-LS25-no-band | -125.68 | -15.13 | -110.56 | 0 | — | — | True |
+| ETX-1-quote-challenger | 8.61 | -14.36 | 22.97 | 0 | — | — | True |
+| WCO-7-price-challenger | -125.68 | -15.13 | -110.56 | 0 | — | — | True |
 | ARM50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | Cycle50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| Short25-calendar | -128.70 | -15.11 | -113.59 | 0 | — | — | True |
-| BTC-buy-hold | 295.25 | 3.14 | 292.12 | 0 | — | — | True |
+| Short25-calendar | -125.68 | -15.13 | -110.56 | 0 | — | — | True |
+| BTC-buy-hold | 283.21 | 3.14 | 280.07 | 0 | — | — | True |
 | Cash | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-20bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
@@ -24,10 +24,10 @@ Accounts: 24; fills: 16; closed trades: 2; reconciled: True
 | BACM-v3-100bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-cycle | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-cycle-macro | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| BACM-halving | 362.65 | 0.00 | 362.65 | 0 | — | — | True |
-| BACM-buy-hold | 362.65 | 0.00 | 362.65 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-40bp | -115.81 | -15.08 | -100.73 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-80bp | -125.67 | -15.06 | -110.61 | 0 | — | — | True |
+| BACM-halving | 350.52 | 0.00 | 350.52 | 0 | — | — | True |
+| BACM-buy-hold | 350.52 | 0.00 | 350.52 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-40bp | -114.81 | -15.09 | -99.73 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-80bp | -124.68 | -15.07 | -109.61 | 0 | — | — | True |
 | OFAC-7-Recovered-v1-40bp | -326.90 | -326.90 | 0.00 | 1 | 0.0% | 0.00 | True |
 | OFAC-7-Recovered-v1-80bp | -403.98 | -403.98 | 0.00 | 1 | 0.0% | 0.00 | True |
 
