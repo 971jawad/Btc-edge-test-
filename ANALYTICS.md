@@ -1,20 +1,20 @@
 # Paper performance and reconciliation
 
-Quote timestamp: 2026-12-29T04:41:04+00:00
+Quote timestamp: 2026-12-29T09:43:57+00:00
 
-Accounts: 24; fills: 16; closed trades: 2; reconciled: True
+Accounts: 24; fills: 18; closed trades: 2; reconciled: True
 
 | Strategy | Net P&L | Realized net | Unrealized net | Closed | Win rate | PF | Reconciled |
 |---|---:|---:|---:|---:|---:|---:|---|
-| CA-LS25-R10 | -125.68 | -15.13 | -110.56 | 0 | — | — | True |
-| CA-LS25-R10-normal | -115.68 | -15.13 | -100.56 | 0 | — | — | True |
-| CA-LS25-no-band | -125.68 | -15.13 | -110.56 | 0 | — | — | True |
-| ETX-1-quote-challenger | 8.61 | -14.36 | 22.97 | 0 | — | — | True |
-| WCO-7-price-challenger | -125.68 | -15.13 | -110.56 | 0 | — | — | True |
+| CA-LS25-R10 | -99.56 | -15.29 | -84.27 | 0 | — | — | True |
+| CA-LS25-R10-normal | -89.56 | -15.29 | -74.27 | 0 | — | — | True |
+| CA-LS25-no-band | -99.56 | -15.29 | -84.27 | 0 | — | — | True |
+| ETX-1-quote-challenger | 34.73 | -14.52 | 49.25 | 0 | — | — | True |
+| WCO-7-price-challenger | -99.56 | -15.29 | -84.27 | 0 | — | — | True |
 | ARM50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | Cycle50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| Short25-calendar | -125.68 | -15.13 | -110.56 | 0 | — | — | True |
-| BTC-buy-hold | 283.21 | 3.14 | 280.07 | 0 | — | — | True |
+| Short25-calendar | -99.56 | -15.29 | -84.27 | 0 | — | — | True |
+| BTC-buy-hold | 178.88 | 3.14 | 175.74 | 0 | — | — | True |
 | Cash | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-20bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
@@ -24,16 +24,16 @@ Accounts: 24; fills: 16; closed trades: 2; reconciled: True
 | BACM-v3-100bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-cycle | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-cycle-macro | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| BACM-halving | 350.52 | 0.00 | 350.52 | 0 | — | — | True |
-| BACM-buy-hold | 350.52 | 0.00 | 350.52 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-40bp | -114.81 | -15.09 | -99.73 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-80bp | -124.68 | -15.07 | -109.61 | 0 | — | — | True |
-| OFAC-7-Recovered-v1-40bp | -326.90 | -326.90 | 0.00 | 1 | 0.0% | 0.00 | True |
-| OFAC-7-Recovered-v1-80bp | -403.98 | -403.98 | 0.00 | 1 | 0.0% | 0.00 | True |
+| BACM-halving | 245.51 | 0.00 | 245.51 | 0 | — | — | True |
+| BACM-buy-hold | 245.51 | 0.00 | 245.51 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-40bp | -85.69 | -15.25 | -70.44 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-80bp | -95.59 | -15.23 | -80.35 | 0 | — | — | True |
+| OFAC-7-Recovered-v1-40bp | -365.44 | -326.90 | -38.54 | 1 | 0.0% | 0.00 | True |
+| OFAC-7-Recovered-v1-80bp | -480.14 | -403.98 | -76.16 | 1 | 0.0% | 0.00 | True |
 
 ## Open positions and exit reviews
 
-11 open positions and 13 cash accounts. Review times are UTC. The trade history changes only when the strategy records a fill.
+13 open positions and 11 cash accounts. Review times are UTC. The trade history changes only when the strategy records a fill.
 
 | Strategy | Side | Opened (UTC) | Review (UTC) | Exit rule |
 |---|---|---|---|---|
@@ -45,6 +45,8 @@ Accounts: 24; fills: 16; closed trades: 2; reconciled: True
 | UDS-LS25-Recovered-v1-40bp | short | 2026-12-08T22:17:24+00:00 | 2027-01-01T00:00:00+00:00 | The first valid quote in the new UTC year closes the short. The new signal determines whether the account holds cash or goes long. |
 | UDS-LS25-Recovered-v1-80bp | short | 2026-12-08T22:17:24+00:00 | 2027-01-01T00:00:00+00:00 | The first valid quote in the new UTC year closes the short. The new signal determines whether the account holds cash or goes long. |
 | WCO-7-price-challenger | short | 2026-12-08T22:00:18+00:00 | 2027-01-01T00:00:00+00:00 | The first valid quote in the new UTC year closes the short. The new signal determines whether the account holds cash or goes long. The seven-day rule adjusts size and does not set an exit date. |
+| OFAC-7-Recovered-v1-40bp | long | 2026-12-29T09:43:57+00:00 | 2027-01-05T09:43:57+00:00 | The hold lasts seven days from the observed signal. The first valid quote at or after expiry closes the long unless a fresh signal renews the hold. |
+| OFAC-7-Recovered-v1-80bp | long | 2026-12-29T09:43:57+00:00 | 2027-01-05T09:43:57+00:00 | The hold lasts seven days from the observed signal. The first valid quote at or after expiry closes the long unless a fresh signal renews the hold. |
 | BACM-buy-hold | long | 2026-12-14T01:56:50+00:00 | No fixed date | This benchmark has no scheduled exit. A partial sale leaves the position open. |
 | BACM-halving | long | 2026-12-14T01:56:50+00:00 | No fixed date | This account exits only on days 540 through 904 after a listed halving, at the first eligible quote from 00:00 to 02:00 UTC. The current calendar has no upcoming exit window. |
 | BTC-buy-hold | long | 2026-12-08T22:00:18+00:00 | No fixed date | This benchmark has no scheduled exit. A partial sale leaves the position open. |
