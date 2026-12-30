@@ -1,0 +1,44 @@
+name: Forward research books
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '4,34 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/forward-research.yml','forward/observe.mjs','forward/btc.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: forward-research-books
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install market data adapter
+        run: npm install --prefix forward --ignore-scripts --no-save --no-audit --no-fund --package-lock=false dukascopy-node@1.52.0
+      - name: Test and observe
+        run: |
+          node forward/observe.mjs --test
+          node forward/observe.mjs
+      - name: Persist observed results only
+        run: |
+          git config user.name 'forward-research[bot]'
+          git config user.email 'forward-research@users.noreply.github.com'
+          git add -f forward/results
+          git diff --cached --quiet && exit 0
+          git commit -m 'Record prospective research snapshot'
+          for i in 1 2 3 4; do
+            git push origin HEAD:main && exit 0
+            git fetch --depth=50 origin main
+            git rebase FETCH_HEAD || exit 1
+          done
+          exit 1
