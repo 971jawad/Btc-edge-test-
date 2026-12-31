@@ -1,24 +1,24 @@
 # Forward paper research
 
-Started 2026-12-30T23:38:50.325Z • latest attempt 2026-12-30T23:38:50.325Z
+Started 2026-12-30T23:38:50.325Z • latest attempt 2026-12-31T06:02:28.715Z
 
-BTC observed · Gold OBSERVED
+BTC UDS-LS25-Recovered-v1-40bp stale or halted, CA-LS25-no-band stale or halted · Gold OBSERVED
 
 Each book starts with $10,000 simulated. R1 means experimental reconstruction. DK1 uses the recovered equal-weight formula on Dukascopy. Mirrors follow existing paper targets. Historical performance does not transfer.
 
 |Book|Last quote UTC|Equity|Return|Sampled DD|Fills|Units|Fees + carry|
 |---|---|---:|---:|---:|---:|---:|---:|
-|Cycle + Shorts R1|2026-12-30T23:38:50.000Z|9960.16|-0.398%|0.398%|1|-0.199754|39.84|
-|Trend + Shorts + Vol R1|2026-12-30T23:38:50.000Z|9984.23|-0.158%|0.158%|1|-0.079073|15.77|
-|UDS-LS25 recovered mirror|2026-12-30T23:38:50.000Z|9990.01|-0.100%|0.100%|1|-0.050088|9.99|
-|Trend + Selective Rebalancing R1|2026-12-30T23:38:50.000Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
-|Reduced Long/Short R1|2026-12-30T23:38:50.000Z|9988.17|-0.118%|0.118%|1|-0.059328|11.83|
-|Trend Vol25 R1|2026-12-30T23:38:50.000Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
-|Conservative Trend R1|2026-12-30T23:38:50.000Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
-|CAH-50 hourly proxy R1|2026-12-30T23:38:50.000Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
-|CA-LS25 no-band mirror|2026-12-30T23:38:50.000Z|9980.04|-0.200%|0.200%|1|-0.050038|19.96|
-|XRM48 R1|2026-12-30T23:38:51.023Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
-|HYBRID-EQUAL48 DK1|2026-12-30T23:38:51.023Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
-|DTM48 R1|2026-12-30T23:38:51.023Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
+|Cycle + Shorts R1|2026-12-31T06:02:28.000Z|9616.82|-3.832%|3.832%|2|0.000000|81.68|
+|Trend + Shorts + Vol R1|2026-12-31T06:02:28.000Z|9848.32|-1.517%|1.517%|2|0.000000|32.33|
+|UDS-LS25 recovered mirror|2026-12-31T06:02:28.000Z|9914.21|-0.858%|0.858%|1|-0.050088|10.19|
+|Trend + Selective Rebalancing R1|2026-12-31T06:02:28.000Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
+|Reduced Long/Short R1|2026-12-31T06:02:28.000Z|9886.19|-1.138%|1.138%|2|0.000000|24.26|
+|Trend Vol25 R1|2026-12-31T06:02:28.000Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
+|Conservative Trend R1|2026-12-31T06:02:28.000Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
+|CAH-50 hourly proxy R1|2026-12-31T06:02:28.000Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
+|CA-LS25 no-band mirror|2026-12-31T06:02:28.000Z|9904.32|-0.957%|0.957%|1|-0.050038|20.16|
+|XRM48 R1|2026-12-31T06:02:29.584Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
+|HYBRID-EQUAL48 DK1|2026-12-31T06:02:29.584Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
+|DTM48 R1|2026-12-31T06:02:29.584Z|10000.00|0.000%|0.000%|0|0.000000|0.00|
 
 [Method](../README.md) · [Snapshot](state.json) · [Observations](observations.ndjson)
