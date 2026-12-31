@@ -2,7 +2,7 @@
 
 Observed quote fills only. OFREV uses exact frozen signal and weekly allocation, with explicitly delayed observed-quote execution. BACM uses snapshots captured before the next UTC mark. No broker orders.
 
-Last quote: 2026-12-30T23:41:54+00:00
+Last quote: 2026-12-31T02:58:17+00:00
 
 | Strategy | Equity | Return | Max observed DD | Fills | Fees | Target |
 |---|---:|---:|---:|---:|---:|---:|
@@ -14,13 +14,13 @@ Last quote: 2026-12-30T23:41:54+00:00
 | BACM-v3-100bp | $10000.00 | 0.00% | 0.00% | 0 | $0.00 | 0.0% |
 | BACM-cycle | $10000.00 | 0.00% | 0.00% | 0 | $0.00 | 0.0% |
 | BACM-cycle-macro | $10000.00 | 0.00% | 0.00% | 0 | $0.00 | 0.0% |
-| BACM-halving | $10495.06 | 4.95% | 10.12% | 1 | $39.84 | 100.0% |
-| BACM-buy-hold | $10495.06 | 4.95% | 10.12% | 1 | $39.84 | 100.0% |
+| BACM-halving | $10743.97 | 7.44% | 10.12% | 1 | $39.84 | 100.0% |
+| BACM-buy-hold | $10743.97 | 7.44% | 10.12% | 1 | $39.84 | 100.0% |
 
 ## Data and execution status
 
 - **OFREV:** observed weekly decision; cash
-- **BACM:** missing prior snapshot; primary cash
+- **BACM:** daily mark missed or not yet eligible; next UTC day
 - **BACM inputs:** missing: {'macro': 'The read operation timed out'}
 
 Source timestamps and hashes, actual simulated fills and marks: frozen_state.json. Exact UDS-LS25 and OFAC-7 not recovered.
