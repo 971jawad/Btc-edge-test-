@@ -1,8 +1,8 @@
 # Forward paper research
 
-Started 2026-12-30T23:38:50.325Z • latest attempt 2026-12-31T21:00:45.349Z
+Started 2026-12-30T23:38:50.325Z • latest attempt 2027-01-01T01:52:40.924Z
 
-BTC CA-LS25-no-band stale or halted · Gold OBSERVED
+BTC AssertionError [ERR_ASSERTION]: waiting for complete daily series · Gold WAIT_COMMON_BAR
 
 Each book starts with $10,000 simulated. R1 means experimental reconstruction. DK1 uses the recovered equal-weight formula on Dukascopy. Mirrors follow existing paper targets. Historical performance does not transfer.
 
