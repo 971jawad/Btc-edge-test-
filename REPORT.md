@@ -1,16 +1,16 @@
 # BTC prospective paper tournament
 
-Last observed quote: 2027-01-01T02:48:23+00:00 UTC (timestamp)
+Last observed quote: 2027-01-01T03:54:41+00:00 UTC (timestamp)
 
 All balances simulated; no real orders. Marks use observed bid/ask midpoint. Short funding is a stress proxy.
 
 | Account | Equity | Return | Observed max DD | Fills | Fees | Funding | Target | Pending |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| BTC-buy-hold | $10,296.85 | 2.97% | 15.02% | 2 | $80.65 | $0.00 | 100.0% | no |
-| ETX-1-quote-challenger | $10,002.90 | 0.03% | 4.44% | 1 | $21.08 | $16.63 | 0.0% | yes |
+| BTC-buy-hold | $10,292.46 | 2.92% | 15.02% | 2 | $80.65 | $0.00 | 100.0% | no |
+| ETX-1-quote-challenger | $10,003.97 | 0.04% | 4.44% | 1 | $21.08 | $16.67 | 0.0% | yes |
 | ARM50 | $10,000.00 | 0.00% | 0.00% | 0 | $0.00 | $0.00 | 0.0% | no |
 | Cash | $10,000.00 | 0.00% | 0.00% | 0 | $0.00 | $0.00 | 0.0% | no |
-| Cycle50 | $9,961.11 | -0.39% | 0.40% | 1 | $40.00 | $0.00 | 50.0% | no |
+| Cycle50 | $9,958.98 | -0.41% | 0.41% | 1 | $40.00 | $0.00 | 50.0% | no |
 | CA-LS25-R10-normal | $9,868.83 | -1.31% | 4.50% | 2 | $20.37 | $17.38 | 0.0% | no |
 | CA-LS25-R10 | $9,848.46 | -1.52% | 4.50% | 2 | $40.75 | $17.38 | 0.0% | no |
 | CA-LS25-no-band | $9,848.46 | -1.52% | 4.50% | 2 | $40.75 | $17.38 | 0.0% | no |
@@ -29,5 +29,5 @@ At least 30 daily return pairs required; annualized estimates are descriptive an
 
 ## Evidence
 
-Observed quotes: 217; gaps over 3 hours: 68.
+Observed quotes: 218; gaps over 3 hours: 68.
 No historical paper fills, no automatic live promotion. Full observed records: state.json.
