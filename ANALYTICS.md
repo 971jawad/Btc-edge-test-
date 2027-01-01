@@ -1,20 +1,20 @@
 # Paper performance and reconciliation
 
-Quote timestamp: 2027-01-01T18:16:22+00:00
+Quote timestamp: 2027-01-01T18:56:01+00:00
 
-Accounts: 24; fills: 26; closed trades: 9; reconciled: True
+Accounts: 24; fills: 27; closed trades: 10; reconciled: True
 
 | Strategy | Net P&L | Realized net | Unrealized net | Closed | Win rate | PF | Reconciled |
 |---|---:|---:|---:|---:|---:|---:|---|
 | CA-LS25-R10 | -151.54 | -151.54 | 0.00 | 1 | 0.0% | 0.00 | True |
 | CA-LS25-R10-normal | -131.17 | -131.17 | 0.00 | 1 | 0.0% | 0.00 | True |
 | CA-LS25-no-band | -151.54 | -151.54 | 0.00 | 1 | 0.0% | 0.00 | True |
-| ETX-1-quote-challenger | 11.46 | -17.14 | 28.60 | 0 | — | — | True |
+| ETX-1-quote-challenger | -11.26 | -11.26 | 0.00 | 1 | 0.0% | 0.00 | True |
 | WCO-7-price-challenger | -151.54 | -151.54 | 0.00 | 1 | 0.0% | 0.00 | True |
 | ARM50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| Cycle50 | -56.36 | 0.00 | -56.36 | 0 | — | — | True |
+| Cycle50 | -57.95 | 0.00 | -57.95 | 0 | — | — | True |
 | Short25-calendar | -151.54 | -151.54 | 0.00 | 1 | 0.0% | 0.00 | True |
-| BTC-buy-hold | 260.88 | 3.14 | 257.74 | 0 | — | — | True |
+| BTC-buy-hold | 257.61 | 3.14 | 254.47 | 0 | — | — | True |
 | Cash | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-20bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
@@ -24,20 +24,19 @@ Accounts: 24; fills: 26; closed trades: 9; reconciled: True
 | BACM-v3-100bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-cycle | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-cycle-macro | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| BACM-halving | 324.89 | 0.00 | 324.89 | 0 | — | — | True |
-| BACM-buy-hold | 324.89 | 0.00 | 324.89 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-40bp | -165.89 | -128.41 | -37.48 | 1 | 0.0% | 0.00 | True |
-| UDS-LS25-Recovered-v1-80bp | -205.56 | -148.61 | -56.95 | 1 | 0.0% | 0.00 | True |
-| OFAC-7-Recovered-v1-40bp | -286.56 | -326.90 | 40.34 | 1 | 0.0% | 0.00 | True |
-| OFAC-7-Recovered-v1-80bp | -402.20 | -403.98 | 1.78 | 1 | 0.0% | 0.00 | True |
+| BACM-halving | 324.75 | 0.00 | 324.75 | 0 | — | — | True |
+| BACM-buy-hold | 324.75 | 0.00 | 324.75 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-40bp | -166.12 | -128.41 | -37.70 | 1 | 0.0% | 0.00 | True |
+| UDS-LS25-Recovered-v1-80bp | -205.78 | -148.61 | -57.18 | 1 | 0.0% | 0.00 | True |
+| OFAC-7-Recovered-v1-40bp | -287.01 | -326.90 | 39.89 | 1 | 0.0% | 0.00 | True |
+| OFAC-7-Recovered-v1-80bp | -402.64 | -403.98 | 1.34 | 1 | 0.0% | 0.00 | True |
 
 ## Open positions and exit reviews
 
-9 open positions and 15 cash accounts. Review times are UTC. The trade history changes only when the strategy records a fill.
+8 open positions and 16 cash accounts. Review times are UTC. The trade history changes only when the strategy records a fill.
 
 | Strategy | Side | Opened (UTC) | Review (UTC) | Exit rule |
 |---|---|---|---|---|
-| ETX-1-quote-challenger | short | 2026-12-09T22:03:05+00:00 | 2027-01-02T02:13:03+00:00 | A qualifying quote can fill the limit early. Otherwise the first quote at or after the deadline executes the exit unless the target changes. |
 | OFAC-7-Recovered-v1-40bp | long | 2026-12-29T09:43:57+00:00 | 2027-01-05T09:43:57+00:00 | The hold lasts seven days from the observed signal. The first valid quote at or after expiry closes the long unless a fresh signal renews the hold. |
 | OFAC-7-Recovered-v1-80bp | long | 2026-12-29T09:43:57+00:00 | 2027-01-05T09:43:57+00:00 | The hold lasts seven days from the observed signal. The first valid quote at or after expiry closes the long unless a fresh signal renews the hold. |
 | BACM-buy-hold | long | 2026-12-14T01:56:50+00:00 | No fixed date | This benchmark has no scheduled exit. A partial sale leaves the position open. |
@@ -51,6 +50,7 @@ Accounts: 24; fills: 26; closed trades: 9; reconciled: True
 
 | Strategy | Side | Opened (UTC) | Closed (UTC) | Final fill price | Reason | Net P&L |
 |---|---|---|---|---:|---|---:|
+| ETX-1-quote-challenger | short | 2026-12-09T22:03:05+00:00 | 2027-01-01T18:55:40+00:00 | $49,057.50 | observed_limit | $-11.26 |
 | UDS-LS25-Recovered-v1-80bp | short | 2026-12-08T22:17:24+00:00 | 2027-01-01T02:13:26+00:00 | $49,183.63 | target_change | $-148.61 |
 | UDS-LS25-Recovered-v1-40bp | short | 2026-12-08T22:17:24+00:00 | 2027-01-01T02:13:26+00:00 | $49,183.63 | target_change | $-128.41 |
 | Short25-calendar | short | 2026-12-08T22:00:18+00:00 | 2027-01-01T02:13:03+00:00 | $49,180.46 | target_change | $-151.54 |
