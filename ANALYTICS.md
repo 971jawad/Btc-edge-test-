@@ -1,8 +1,8 @@
 # Paper performance and reconciliation
 
-Quote timestamp: 2027-01-01T23:50:42+00:00
+Quote timestamp: 2027-01-02T00:47:11+00:00
 
-Accounts: 24; fills: 27; closed trades: 10; reconciled: True
+Accounts: 24; fills: 28; closed trades: 10; reconciled: True
 
 | Strategy | Net P&L | Realized net | Unrealized net | Closed | Win rate | PF | Reconciled |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -12,9 +12,9 @@ Accounts: 24; fills: 27; closed trades: 10; reconciled: True
 | ETX-1-quote-challenger | -11.26 | -11.26 | 0.00 | 1 | 0.0% | 0.00 | True |
 | WCO-7-price-challenger | -151.54 | -151.54 | 0.00 | 1 | 0.0% | 0.00 | True |
 | ARM50 | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| Cycle50 | -225.93 | 0.00 | -225.93 | 0 | — | — | True |
+| Cycle50 | -291.25 | 0.00 | -291.25 | 0 | — | — | True |
 | Short25-calendar | -151.54 | -151.54 | 0.00 | 1 | 0.0% | 0.00 | True |
-| BTC-buy-hold | -88.25 | 3.14 | -91.39 | 0 | — | — | True |
+| BTC-buy-hold | -222.75 | 3.14 | -225.89 | 0 | — | — | True |
 | Cash | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | OFREV-20bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
@@ -22,24 +22,25 @@ Accounts: 24; fills: 27; closed trades: 10; reconciled: True
 | BACM-v3-20bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-v3-40bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
 | BACM-v3-100bp | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| BACM-cycle | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
+| BACM-cycle | -40.10 | 0.00 | -40.10 | 0 | — | — | True |
 | BACM-cycle-macro | 0.00 | 0.00 | 0.00 | 0 | — | — | True |
-| BACM-halving | -23.37 | 0.00 | -23.37 | 0 | — | — | True |
-| BACM-buy-hold | -23.37 | 0.00 | -23.37 | 0 | — | — | True |
-| UDS-LS25-Recovered-v1-40bp | -332.16 | -128.41 | -203.74 | 1 | 0.0% | 0.00 | True |
-| UDS-LS25-Recovered-v1-80bp | -371.15 | -148.61 | -222.55 | 1 | 0.0% | 0.00 | True |
-| OFAC-7-Recovered-v1-40bp | -615.61 | -326.90 | -288.71 | 1 | 0.0% | 0.00 | True |
-| OFAC-7-Recovered-v1-80bp | -727.33 | -403.98 | -323.35 | 1 | 0.0% | 0.00 | True |
+| BACM-halving | -158.74 | 0.00 | -158.74 | 0 | — | — | True |
+| BACM-buy-hold | -158.74 | 0.00 | -158.74 | 0 | — | — | True |
+| UDS-LS25-Recovered-v1-40bp | -386.91 | -128.41 | -258.50 | 1 | 0.0% | 0.00 | True |
+| UDS-LS25-Recovered-v1-80bp | -425.69 | -148.61 | -277.08 | 1 | 0.0% | 0.00 | True |
+| OFAC-7-Recovered-v1-40bp | -723.98 | -326.90 | -397.07 | 1 | 0.0% | 0.00 | True |
+| OFAC-7-Recovered-v1-80bp | -834.41 | -403.98 | -430.42 | 1 | 0.0% | 0.00 | True |
 
 ## Open positions and exit reviews
 
-8 open positions and 16 cash accounts. Review times are UTC. The trade history changes only when the strategy records a fill.
+9 open positions and 15 cash accounts. Review times are UTC. The trade history changes only when the strategy records a fill.
 
 | Strategy | Side | Opened (UTC) | Review (UTC) | Exit rule |
 |---|---|---|---|---|
 | OFAC-7-Recovered-v1-40bp | long | 2026-12-29T09:43:57+00:00 | 2027-01-05T09:43:57+00:00 | The hold lasts seven days from the observed signal. The first valid quote at or after expiry closes the long unless a fresh signal renews the hold. |
 | OFAC-7-Recovered-v1-80bp | long | 2026-12-29T09:43:57+00:00 | 2027-01-05T09:43:57+00:00 | The hold lasts seven days from the observed signal. The first valid quote at or after expiry closes the long unless a fresh signal renews the hold. |
 | BACM-buy-hold | long | 2026-12-14T01:56:50+00:00 | No fixed date | This benchmark has no scheduled exit. A partial sale leaves the position open. |
+| BACM-cycle | long | 2027-01-02T00:46:50+00:00 | No fixed date | The first eligible quote from 00:00 to 02:00 UTC closes the position if the daily target falls to zero. A missed window rolls to the next day. |
 | BACM-halving | long | 2026-12-14T01:56:50+00:00 | No fixed date | This account exits only on days 540 through 904 after a listed halving, at the first eligible quote from 00:00 to 02:00 UTC. The current calendar has no upcoming exit window. |
 | BTC-buy-hold | long | 2026-12-08T22:00:18+00:00 | No fixed date | This benchmark has no scheduled exit. A partial sale leaves the position open. |
 | Cycle50 | long | 2027-01-01T02:13:03+00:00 | No fixed date | The position closes when the target goes to cash or reverses direction. A change in size alone keeps it open. |
