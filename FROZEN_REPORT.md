@@ -2,7 +2,7 @@
 
 Observed quote fills only. OFREV uses exact frozen signal and weekly allocation, with explicitly delayed observed-quote execution. BACM uses snapshots captured before the next UTC mark. No broker orders.
 
-Last quote: 2027-01-02T06:28:41+00:00
+Last quote: 2027-01-02T07:48:36+00:00
 
 | Strategy | Equity | Return | Max observed DD | Fills | Fees | Target |
 |---|---:|---:|---:|---:|---:|---:|
@@ -12,10 +12,10 @@ Last quote: 2027-01-02T06:28:41+00:00
 | BACM-v3-20bp | $10000.00 | 0.00% | 0.00% | 0 | $0.00 | 0.0% |
 | BACM-v3-40bp | $10000.00 | 0.00% | 0.00% | 0 | $0.00 | 0.0% |
 | BACM-v3-100bp | $10000.00 | 0.00% | 0.00% | 0 | $0.00 | 0.0% |
-| BACM-cycle | $10013.08 | 0.13% | 0.66% | 1 | $39.84 | 100.0% |
+| BACM-cycle | $9973.16 | -0.27% | 1.06% | 1 | $39.84 | 100.0% |
 | BACM-cycle-macro | $10000.00 | 0.00% | 0.00% | 0 | $0.00 | 0.0% |
-| BACM-halving | $9893.80 | -1.06% | 10.12% | 1 | $39.84 | 100.0% |
-| BACM-buy-hold | $9893.80 | -1.06% | 10.12% | 1 | $39.84 | 100.0% |
+| BACM-halving | $9854.35 | -1.46% | 10.12% | 1 | $39.84 | 100.0% |
+| BACM-buy-hold | $9854.35 | -1.46% | 10.12% | 1 | $39.84 | 100.0% |
 
 ## Data and execution status
 

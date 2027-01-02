@@ -1,6 +1,6 @@
 # BTC prospective paper tournament
 
-Last observed quote: 2027-01-02T06:28:41+00:00 UTC (timestamp)
+Last observed quote: 2027-01-02T07:48:36+00:00 UTC (timestamp)
 
 All balances simulated; no real orders. Marks use observed bid/ask midpoint. Short funding is a stress proxy.
 
@@ -14,8 +14,8 @@ All balances simulated; no real orders. Marks use observed bid/ask midpoint. Sho
 | CA-LS25-no-band | $9,848.46 | -1.52% | 4.50% | 2 | $40.75 | $17.38 | 0.0% | no |
 | WCO-7-price-challenger | $9,848.46 | -1.52% | 4.50% | 2 | $40.75 | $17.38 | 0.0% | no |
 | Short25-calendar | $9,848.46 | -1.52% | 4.50% | 2 | $40.75 | $17.38 | 0.0% | no |
-| BTC-buy-hold | $9,829.45 | -1.71% | 15.02% | 2 | $80.65 | $0.00 | 100.0% | no |
-| Cycle50 | $9,734.10 | -2.66% | 2.91% | 1 | $40.00 | $0.00 | 50.0% | no |
+| BTC-buy-hold | $9,790.26 | -2.10% | 15.02% | 2 | $80.65 | $0.00 | 100.0% | no |
+| Cycle50 | $9,715.07 | -2.85% | 2.91% | 1 | $40.00 | $0.00 | 50.0% | no |
 
 ## Descriptive forward metrics
 
@@ -29,5 +29,5 @@ At least 30 daily return pairs required; annualized estimates are descriptive an
 
 ## Evidence
 
-Observed quotes: 229; gaps over 3 hours: 71.
+Observed quotes: 230; gaps over 3 hours: 71.
 No historical paper fills, no automatic live promotion. Full observed records: state.json.
